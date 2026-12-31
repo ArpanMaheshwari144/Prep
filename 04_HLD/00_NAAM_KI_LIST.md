@@ -226,7 +226,7 @@
 - **Iska naam:** READ-YOUR-WRITES (leader read). Trade-off: us der tak read primary pe = primary pe thoda bojh.
 - **Notes ki kahani:** "thodi der leader se padhwa do".
 - **Tere notes:**
-  - [Twitter: "thodi der leader se padhwa do" = read-your-writes / leader read, "leader pe bojh" = trade-off](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L505)
+  - [Twitter: "thodi der leader se padhwa do" = read-your-writes / leader read, "leader pe bojh" = trade-off](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L507)
 
 ---
 
