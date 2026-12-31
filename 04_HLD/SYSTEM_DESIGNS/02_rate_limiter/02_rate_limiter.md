@@ -547,6 +547,8 @@ ho gaye to sab ruko; 2-3 kaam karke nikle to agle 2-3 andar, 3-4 nikle to agle 3
 request khatam hui tabhi jagah khaali) · gate ka bouncer ginta kitni AAYI (ghadi se), bank ka guard dekhta abhi andar kitni
 CHAL rahi; dono saath khade hote · had bhari to 429.
 
+*Asli company:* Stripe me bhi dono saath hain: "second me kitni" aur "ek waqt pe kitni chal rahi" (concurrent limiter), kyunki bhaari endpoint pe user baar-baar retry karke aur dabata; upar se poore server ke load shedder (2017). Padh: https://stripe.com/blog/rate-limiters
+
 ```mermaid
 flowchart TB
     R["Ravi ka script:<br/>har second 5 PDF (had me)"]:::bad

@@ -400,6 +400,8 @@ Main bank ka guard hoon. 5-5 karke andar bhejta rahun aur andar bheed lag gayi, 
 
 *Technical me:* "andar kitne, jitne nikle utne andar" = concurrent limiter (ek bande ki ek waqt pe kitni request chal rahi, uski had; request khatam hui tabhi jagah khaali). Gate ka bouncer ginta kitni AAYI (ghadi se); bank ka guard dekhta abhi andar kitni CHAL rahi (ek nikli tabhi agli andar). Dono saath khade hote. Had bhari to 429.
 
+*Asli company:* Stripe me bhi dono saath hain: "second me kitni" aur "ek waqt pe kitni chal rahi" (concurrent limiter), kyunki bhaari endpoint pe user baar-baar retry karke aur dabata; upar se poore server ke load shedder (2017). Padh: https://stripe.com/blog/rate-limiters
+
 &nbsp;
 
 Poora design = [02_rate_limiter.md](02_rate_limiter.md)

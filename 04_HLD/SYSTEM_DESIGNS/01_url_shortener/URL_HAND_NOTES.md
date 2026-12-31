@@ -269,6 +269,8 @@ Shard kar do, chhote-chhote tukde bana do. 90 TB kab tak sambhaal loge, wo bhart
 
 *Technical me:* "hisse pehle se kate" = logical shards (pehle din hi bahut saare chhote hisse, token ka hissa = hash % hisse; ye ginti kabhi nahi badalti, to token ka hissa kabhi nahi badalta) · "paisa utna jitna use" = shuru me ek almari pe kai hisse · "agla hissa khol do" = nayi almari aayi to kuch POORE hisse utha ke wahan rakh do, bas "hissa kis almari pe" ki chhoti list badli. Kaam ka tab jab DB khud ring na chalaye (Postgres / MySQL); Cassandra ye khud karta.
 
+*Asli company:* Notion ka ek Postgres bhar gaya to yahi kiya: pehle din hi bahut saare logical shards, kai hisse ek almari pe; almari badhe to poore hisse uthao, hissa kabhi nahi badalta (2021). Padh: https://www.notion.com/blog/sharding-postgres-at-notion
+
 **▸ Arpan ka doosra jawab (hash ki jagah state ke hisaab se kaato)**
 
 **Arpan:** Register 100 page, phir 200, phir 10,000, phir 20,000; kitna mota karenge, ek limit to hogi. To mote register ko tod do: 50,000 page ka hai to 15,000 alag, 15,000 alag, 20,000 alag.

@@ -750,6 +750,8 @@ sakti hai, Instagram ka kaam hi engage rakhna, wo chalta hai.
 page ke saath aakhri dikhayi post lautao, agla uske theek baad se), thodi der yaad = ranked feed (kadam 17) me ranked
 list thodi der save, cursor usi list me aage.
 
+*Asli company:* Shopify me cursor speed ke liye bhi laga: page number me DB pehle ki saari row padh ke phenkta (page 25 ke liye 2500 padhi, 2400 phenki; offset 1 lakh pe 2.2 sec). Aakhri id yaad rakhi to index seedha wahin, ~5 ms. Title jaisi cheez pe sort ho to title + id dono yaad rakho, warna same title wale chhoot jaate. Nuksaan: seedha page 50 pe nahi kood sakte (2019). Padh: https://shopify.engineering/pagination-relative-cursors
+
 ```mermaid
 flowchart TB
     X["Page 1 dekha: #45 se #26,<br/>beech me upar 5 naye aaye"]:::bad

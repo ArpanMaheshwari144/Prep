@@ -402,6 +402,8 @@ badalti, to token ka hissa kabhi nahi badalta); shuru me ek almari pe kai hisse;
 utha ke wahan, bas "hissa kis almari pe" ki chhoti list badli. Kaam ka tab jab DB khud ring na chalaye (Postgres /
 MySQL); Cassandra ye khud karta.
 
+*Asli company:* Notion ka ek Postgres bhar gaya to yahi kiya: pehle din hi bahut saare logical shards, kai hisse ek almari pe; almari badhe to poore hisse uthao, hissa kabhi nahi badalta (2021). Padh: https://www.notion.com/blog/sharding-postgres-at-notion
+
 ```mermaid
 flowchart TB
     T["Token aB3x9"]:::card
