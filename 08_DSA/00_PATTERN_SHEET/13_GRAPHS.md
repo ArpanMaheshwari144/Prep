@@ -993,6 +993,7 @@ Upar DSU copy kar, bas do badlaav:
 DSU(n):   parent, rnk ka size n + 1            gaon 1 se n hain, 0 se nahi. size n me parent[n] bahar
           for i = 1 se n:  parent[i] = i
 
+n = edges.size()                               gaon kitne ye diya nahi. n gaon, n hi sadak
 har sadak pe, jodne se PEHLE:
     if (find(a) == find(b))  return sadak      dono ka leader pehle se ek = ye sadak faltu
     unite(a, b)                                pehle jod diya to har sadak faltu dikhegi
@@ -1050,40 +1051,52 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 Patthar `[row, col]` pe rakhe hain. Ek tabhi hatega jab usi row ya usi column me koi aur bacha ho. Zyada se zyada kitne hatenge?
 
 ```
-Input:  [0,0] [0,2] [1,1] [2,0] [2,2]
-Output: 3
+Input:  [0,0] [0,2] [1,3] [3,0] [3,2] [4,3]
+Output: 4
 
-        c0  c1  c2
-  r0    X   .   X           chaaron kone row / column se jude    1 tukda     1 bachega
-  r1    .   X   .           beech wala akela                     1 tukda     1 bachega
-  r2    X   .   X           5 patthar - 2 tukde = 3
+        c0  c1  c2  c3
+  r0    X   .   X   .
+  r1    .   .   .   X
+  r2    .   .   .   .          r2 aur c1 khaali
+  r3    X   .   X   .
+  r4    .   .   .   X
 ```
-
-Har tukde me aakhir me ek patthar bachta hai, baaki sab hat jaate hain.
 
 **Patthar khud node nahi, uski ROW aur COLUMN node hain.** Patthar unhe jodta hai.
 
 ```
-maxRow = 2,  maxCol = 2
+row   0 1 2 3 4
+col   0 1 2 3   ->   5 6 7 8       + maxRow + 1, warna row 0 aur col 0 ek hi node
 
-row     0  1  2
-col     0  1  2    ->    3  4  5          + maxRow + 1, warna row 0 aur col 0 ek hi node ban jaate
-sabse bada index = 5,  to size 6
+patthar    jodo     tukde
+[0,0]      0 - 5    {0,5}
+[0,2]      0 - 7    {0,5,7}
+[1,3]      1 - 8    {0,5,7}    {1,8}
+[3,0]      3 - 5    {0,5,7,3}  {1,8}
+[3,2]      3 - 7    pehle se saath
+[4,3]      4 - 8    {0,5,7,3}  {1,8,4}
+
+har tukde me 1 bachta hai:   6 patthar - 2 tukde = 4
 ```
 
 Upar DSU copy kar (size n + 1 wala), bas:
 
 ```diff
-- DSU ds(maxRow + maxCol + 1)              + 1 chhoota to index 5 bahar, code phat jaata
+  maxRow = 0,  maxCol = 0
+  har patthar pe:  dono ka max nikaalo         4 aur 3, grid ka size diya nahi tha
+
+- DSU ds(maxRow + maxCol + 1)                  sabse bada node 8, + 1 chhoota to phata
+  unordered_map<int, int> mp
 
   har patthar pe:
       nodeRow = it[0]
 -     nodeCol = it[1] + maxRow + 1
-      unite(nodeRow, nodeCol)
-      mp me dono daalo                     jis row / col me patthar hi nahi, wo tukda na gin jaaye
+      ds.unite(nodeRow, nodeCol)
+      mp[nodeRow] = 1,  mp[nodeCol] = 1        2 aur 6 nahi aayenge. aa gaye to 6 - 4 = 2, GALAT
 
+  count = 0
   mp ke har node pe:  if (find(node) == node)  count++
-  return n - count
+  return stones.size() - count
 ```
 
 [CODE](../13_GRAPHS/05_DSU/05_most_stones_removed.cpp)

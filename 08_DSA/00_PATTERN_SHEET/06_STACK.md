@@ -721,7 +721,8 @@ stack me 3 time = 3 fleet
 **TEMPLATE**
 
 ```
-cars = {position, speed} ki jodi,  bade position se chhote tak sort
+cars = {position, speed} ki jodi,  bade position se chhote tak sort      greater<pair<int, int>>()
+stack<double> st                                                         int liya to 1.5 ghante 1 ban jaata
 
 for har car
     timeTaken = (double)(target - pos) / speed
