@@ -62,6 +62,7 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 | sab jodne me kitni baar, naya taar nahi | DSU, faltu gino + leader - 1 | Network Connected |
 | ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
 | kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
+| har khaane se sabse PAAS wala X kitni door | saare X pehle queue me, BFS | 01 Matrix |
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
 | har raasta kahin jaake rukta hai? / gol me na phase | graph ulta + indegree | Safe States |
 | deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
@@ -73,7 +74,7 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 
 ---
 
-# PARIVAAR 1: BFS (1 se 6)
+# PARIVAAR 1: BFS (1 se 7)
 
 ## 1. FIND IF PATH EXISTS IN GRAPH ([LC-1971](https://leetcode.com/problems/find-if-path-exists-in-graph/))
 
@@ -111,7 +112,7 @@ daalte hi      :   0 ne 1, 2 daale, dono mark.    1 nikla: 2 pehle se mark      
 nikaalte waqt  :   0 ne 1, 2 daale.               1 nikla: 2 mark nahi, phir daala    2 queue me DO baar
 ```
 
-[CODE](../13_GRAPHS/01_path_exists.cpp)
+[CODE](../13_GRAPHS/01_BFS/01_path_exists.cpp)
 
 ---
 
@@ -145,7 +146,7 @@ for i = 0 se n - 1                     sirf 0 se chalte to 3, 4 dikhte hi nahi
 return count
 ```
 
-[CODE](../13_GRAPHS/03_connected_components.cpp)
+[CODE](../13_GRAPHS/01_BFS/02_connected_components.cpp)
 
 ---
 
@@ -181,7 +182,7 @@ return true
 
 BFS ko alag function banao to `color` `&` se bhejna, warna rang copy me lagega.
 
-[CODE](../13_GRAPHS/08_is_bipartite.cpp)
+[CODE](../13_GRAPHS/01_BFS/03_is_bipartite.cpp)
 
 ---
 
@@ -211,7 +212,7 @@ while (!q.empty())
 return mp[node]
 ```
 
-[CODE](../13_GRAPHS/07_clone_graph.cpp)
+[CODE](../13_GRAPHS/01_BFS/04_clone_graph.cpp)
 
 ---
 
@@ -252,11 +253,54 @@ koi 1 bacha   ->   return -1
 return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nahi, 0 - 1 = -1 galat hota
 ```
 
-[CODE](../13_GRAPHS/04_rotting_oranges.cpp)
+[CODE](../13_GRAPHS/01_BFS/05_rotting_oranges.cpp)
 
 ---
 
-## 6. WORD LADDER ([LC-127](https://leetcode.com/problems/word-ladder/))
+## 6. 01 MATRIX ([LC-542](https://leetcode.com/problems/01-matrix/))
+
+Grid me 0 aur 1. Har khaane ke liye batao: sabse PAAS wala 0 kitne kadam door hai? (Khaana khud 0 hai to 0.)
+
+```
+0 0 0            0 0 0
+0 1 0     ->     0 1 0
+1 1 1            1 2 1          neeche beech wala 1 : sabse paas ka 0 do kadam door
+```
+
+**Har 1 se 0 dhoondhne mat niklo, ULTA socho: saare 0 ek saath nikalte hain.** Jo 0 kisi 1 tak pehle pahuncha, wahi uska sabse paas wala.
+
+```
+shuru      saare 0 queue me                 dist 0
+phir       0 ke bagal wale 1                dist 1
+phir       unke bagal wale 1                dist 2
+```
+
+**Queue me 3 cheez dekh ke Dijkstra mat samajhna.** Teen isliye ki jagah hi do number ki hai: `row, col`, aur teesra `steps`. Har kadam ka daam 1 hai, to queue me paas wala apne aap pehle aata hai. Kadam ka daam alag-alag ho (4, 1, 7) tab Dijkstra.
+
+**TEMPLATE**
+
+```
+dist[n][m] sab 0,  vis[n][m] sab 0
+queue me {{row, col}, steps}
+
+har cell :   mat[i][j] == 0   ->   q.push({{i, j}, 0}),  vis[i][j] = 1        saare 0 PEHLE HI queue me
+
+while (!q.empty())
+    row, col, steps = front, pop
+    dist[row][col] = steps                                   nikla to uska jawab pakka
+    for (it : dirs)
+        newRow = row + it[0],  newCol = col + it[1]
+        if (grid ke andar hai && vis[newRow][newCol] == 0)
+            q.push({{newRow, newCol}, steps + 1})
+            vis[newRow][newCol] = 1                          push ke saath hi, warna wahi khaana do baar aata
+return dist
+```
+
+[CODE](../13_GRAPHS/01_BFS/06_01_matrix.cpp)
+
+---
+
+## 7. WORD LADDER ([LC-127](https://leetcode.com/problems/word-ladder/))
 
 Ek word se doosre tak jao. Har baar EK akshar badlo, bana hua word list me hona chahiye. Sabse chhote raaste me kitne word (shuru wala bhi gino)? Na pahunche to 0.
 
@@ -294,13 +338,13 @@ return 0
 
 **Wapas kyun rakhna:** `dot` me i = 0 ke baad `zot` reh jaata, i = 1 ke baad `zzt`. Phir aakhri akshar badalne pe `zzg` banta, `dog` kabhi nahi milta.
 
-[CODE](../13_GRAPHS/11_word_ladder.cpp)
+[CODE](../13_GRAPHS/01_BFS/07_word_ladder.cpp)
 
 ---
 
-# PARIVAAR 2: DFS, grid pe (7 se 10)
+# PARIVAAR 2: DFS, grid pe (8 se 11)
 
-## 7. NUMBER OF ISLANDS ([LC-200](https://leetcode.com/problems/number-of-islands/))
+## 8. NUMBER OF ISLANDS ([LC-200](https://leetcode.com/problems/number-of-islands/))
 
 1 = zameen, 0 = paani. Upar, neeche, left, right se judi zameen ek island. Kul kitne island?
 
@@ -332,11 +376,11 @@ void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DF
 
 **Interviewer bole "grid mat badlo":** grid jitna bada `vis` lo aur DFS ko dono bhejo. `grid` batata hai paani hai ya zameen, `vis` batata hai ghoom chuke ya nahi. `grid[i][j] = '0'` ki jagah `vis[i][j] = true`, aur jahan-jahan zameen dekhte ho wahan `vis` bhi dekho: DFS me `|| vis[i][j]` pe return (warna do khaane ek doosre ko bulaate rahenge), bahar loop me `&& !vis[i][j]` (warna wahi island dobara gina jaayega).
 
-[CODE](../13_GRAPHS/02_number_of_islands.cpp)
+[CODE](../13_GRAPHS/02_DFS_GRID/01_number_of_islands.cpp)
 
 ---
 
-## 8. MAX AREA OF ISLAND ([LC-695](https://leetcode.com/problems/max-area-of-island/))
+## 9. MAX AREA OF ISLAND ([LC-695](https://leetcode.com/problems/max-area-of-island/))
 
 Wahi naksha. Sabse BADE island me kitne khaane?
 
@@ -360,11 +404,11 @@ int DFS(i, j)                          ab size lautana hai, isliye void nahi
 
 Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
 
-[CODE](../13_GRAPHS/05_max_area_of_island.cpp)
+[CODE](../13_GRAPHS/02_DFS_GRID/02_max_area_of_island.cpp)
 
 ---
 
-## 9. SURROUNDED REGIONS ([LC-130](https://leetcode.com/problems/surrounded-regions/))
+## 10. SURROUNDED REGIONS ([LC-130](https://leetcode.com/problems/surrounded-regions/))
 
 Jo O chaaron taraf se X se ghire hain, unhe X bana do. Jo kinare tak pahunchte hain, unhe chhodo.
 
@@ -405,11 +449,11 @@ dfs(row, col)
             dfs(newRow, newCol)                   "andar" PEHLE dekho, warna crash
 ```
 
-[CODE](../13_GRAPHS/14_surrounded_regions.cpp)
+[CODE](../13_GRAPHS/02_DFS_GRID/03_surrounded_regions.cpp)
 
 ---
 
-## 10. PACIFIC ATLANTIC WATER FLOW ([LC-417](https://leetcode.com/problems/pacific-atlantic-water-flow/))
+## 11. PACIFIC ATLANTIC WATER FLOW ([LC-417](https://leetcode.com/problems/pacific-atlantic-water-flow/))
 
 Paani barabar ya neeche wali jagah behta hai. Kaunse cell se paani DONO samundar tak pahunchta hai? Pacific = upar + left, Atlantic = neeche + right.
 
@@ -450,13 +494,13 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
         DFS(newRow, newCol, heights[row][col], vis)                 ab meri deewar peeche wali ban gayi
 ```
 
-[CODE](../13_GRAPHS/15_pacific_atlantic.cpp)
+[CODE](../13_GRAPHS/02_DFS_GRID/04_pacific_atlantic.cpp)
 
 ---
 
-# PARIVAAR 3: TOPO, pehle ye phir wo (11 se 13)
+# PARIVAAR 3: TOPO, pehle ye phir wo (12 se 14)
 
-## 11. COURSE SCHEDULE ([LC-207](https://leetcode.com/problems/course-schedule/))
+## 12. COURSE SCHEDULE ([LC-207](https://leetcode.com/problems/course-schedule/))
 
 Kuch course doosre ke baad hi le sakte ho. `[1, 0]` = 1 lene se pehle 0. Kya saare course poore ho sakte hain?
 
@@ -501,11 +545,11 @@ return topo.size() == numCourses       chakkar wale kabhi 0 pe nahi aate, size c
 
 `vis` nahi chahiye: node ek hi baar 0 pe aata hai.
 
-[CODE](../13_GRAPHS/06_course_schedule.cpp)
+[CODE](../13_GRAPHS/03_TOPO/01_course_schedule.cpp)
 
 ---
 
-## 12. BUILD ORDER: ready me se SABSE CHHOTA pehle
+## 13. BUILD ORDER: ready me se SABSE CHHOTA pehle
 
 `0 -> 1` = 0 banne ke baad hi 1. Poora ORDER do. Ek saath kai ready hon to sabse chhota pehle. Chakkar ho to khaali list.
 
@@ -539,11 +583,11 @@ Build Order       [0, 1]     0 ke baad 1         pehle wala it[0] pe
 copy karte waqt it[1] reh gaya to 1 0 2 3 aata, sahi 0 1 2 3
 ```
 
-[CODE](../13_GRAPHS/12_build_order_smallest_first.cpp)
+[CODE](../13_GRAPHS/03_TOPO/02_build_order_smallest_first.cpp)
 
 ---
 
-## 13. FIND EVENTUAL SAFE STATES ([LC-802](https://leetcode.com/problems/find-eventual-safe-states/))
+## 14. FIND EVENTUAL SAFE STATES ([LC-802](https://leetcode.com/problems/find-eventual-safe-states/))
 
 Terminal node = jiske aage koi raasta nahi. Safe node = wahan se koi bhi raasta pakdo, terminal pe hi rukoge. Saare safe node do, chhote se bade.
 
@@ -580,17 +624,17 @@ sort(ans)                                queue se 5 6 2 4 nikla
 
 <ins>**`while` KE ANDAR `adj[node]` REH JAATA HAI, WAHAN `adjRev[node]`.**</ins>
 
-[CODE](../13_GRAPHS/21_find_eventual_safe_states.cpp)
+[CODE](../13_GRAPHS/03_TOPO/03_find_eventual_safe_states.cpp)
 
 ---
 
-# PARIVAAR 4: DIJKSTRA (14 se 18)
+# PARIVAAR 4: DIJKSTRA (15 se 19)
 
-## 14. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
+## 15. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
-> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (18)
+> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (19)
 
 ```
      4
@@ -666,11 +710,11 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 | kab chhodo | `wt > dist[node]` | `stops > k` | `vis[node]` |
 | push me kya | `wt + edge` | `distance + edge`, `stops + 1` | sirf `edge` |
 
-[CODE](../13_GRAPHS/09_dijkstra.cpp)
+[CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/01_dijkstra.cpp)
 
 ---
 
-## 15. NETWORK DELAY TIME ([LC-743](https://leetcode.com/problems/network-delay-time/))
+## 16. NETWORK DELAY TIME ([LC-743](https://leetcode.com/problems/network-delay-time/))
 
 `n` computer hain, 1 se n. Taar ek hi taraf jaata hai, har taar ka apna time hai. Computer `k` se ek signal chhoda, wo saare raaston pe **ek saath** badhta hai. Kitne second me har computer tak pahunch jaayega? Koi ek bhi chhoot jaaye to -1.
 
@@ -685,7 +729,7 @@ kab pahuncha  1    0    1    2          Output: 2
 
 **Jod kyun nahi, MAX kyun?** Signal 1 aur 3 ki taraf ek saath nikla, baari-baari nahi. To poora kaam tab khatam jab **sabse aakhri** wale (4) tak pahunche, 2 second me. Jod `1 + 1 + 2 = 4` galat hai.
 
-**Upar DIJKSTRA (14) copy kar, bas:**
+**Upar DIJKSTRA (15) copy kar, bas:**
 
 ```
 adj[u].push_back({v, w})            taar ek taraf hai, ulta wala push nahi
@@ -701,11 +745,11 @@ while loop ke BAAD:
 
 **`i = 1` se kyun, 0 se nahi?** Computer 0 hai hi nahi, `dist[0]` hamesha 1e9 rahega. 0 se chalaya to har baar -1 aayega.
 
-[CODE](../13_GRAPHS/22_network_delay_time.cpp)
+[CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/02_network_delay_time.cpp)
 
 ---
 
-## 16. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
+## 17. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
 
 Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
 
@@ -718,7 +762,7 @@ Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kada
 1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
 ```
 
-Upar DIJKSTRA (14) copy kar, bas:
+Upar DIJKSTRA (15) copy kar, bas:
 
 ```
 adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
@@ -734,11 +778,11 @@ har padosi pe:
 
 **Badli line, `+` ki jagah `max`:** Dijkstra me raasta JUDTA hai (wt + edge). Yahan sabse bada kadam yaad rakhna hai. `+` likha to 1, 2, 2, 2, 5 ka jod 4 sabse kam nikalta, jawab 4 aata, sahi 2.
 
-[CODE](../13_GRAPHS/20_path_with_minimum_effort.cpp)
+[CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/03_path_with_minimum_effort.cpp)
 
 ---
 
-## 17. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
+## 18. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
 
 Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
@@ -769,11 +813,11 @@ while (!q.empty())
 return dist[dst] == 1e9 ? -1 : dist[dst]
 ```
 
-[CODE](../13_GRAPHS/13_cheapest_flights_k_stops.cpp)
+[CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/04_cheapest_flights_k_stops.cpp)
 
 ---
 
-## 18. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
+## 19. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
@@ -840,13 +884,13 @@ Prim          har nikaalne pe sum badhta hai                     continue ZAROOR
 Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao to bhi jawab sahi, bas chakkar zyada
 ```
 
-[CODE](../13_GRAPHS/16_min_cost_connect_points.cpp)
+[CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/05_min_cost_connect_points.cpp)
 
 ---
 
-# PARIVAAR 5: DSU (19 se 22)
+# PARIVAAR 5: DSU (20 se 23)
 
-## 19. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+## 20. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -899,11 +943,11 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 `parent` sirf theek upar wala batata hai, `find` sabse upar wala leader.
 
-[CODE](../13_GRAPHS/10_dsu_components.cpp)
+[CODE](../13_GRAPHS/05_DSU/01_dsu_components.cpp)
 
 ---
 
-## 20. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
+## 21. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 
@@ -925,11 +969,11 @@ for i, for j:
         dsu.unite(i, j);              bhi jud jaate aur jawab hamesha 1
 ```
 
-[CODE](../13_GRAPHS/17_number_of_provinces.cpp)
+[CODE](../13_GRAPHS/05_DSU/02_number_of_provinces.cpp)
 
 ---
 
-## 21. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+## 22. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
 
 Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
 
@@ -953,11 +997,11 @@ har sadak pe, jodne se PEHLE:
     unite(a, b)                                pehle jod diya to har sadak faltu dikhegi
 ```
 
-[CODE](../13_GRAPHS/18_redundant_connection.cpp)
+[CODE](../13_GRAPHS/05_DSU/03_redundant_connection.cpp)
 
 ---
 
-## 22. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+## 23. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
 
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
@@ -996,4 +1040,4 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 [tukda] --- [tukda] --- [tukda]      3 tukde      2 taar
 ```
 
-[CODE](../13_GRAPHS/19_make_network_connected.cpp)
+[CODE](../13_GRAPHS/05_DSU/04_make_network_connected.cpp)
