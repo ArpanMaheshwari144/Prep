@@ -1,6 +1,6 @@
 # Stream methods cheatsheet
 
-Iski practice `01_JAVA/07_STREAM_API_WRITE` folder me hai (Q1 se Q17, aur REDO).
+Iski practice `STREAM_PRACTICE` folder me hai (Q1 se Q17, aur REDO).
 
 ## Scene
 
@@ -61,4 +61,4 @@ Kaam seedha ho (filter, map, group, ginti) to stream chhoti aur saaf padti hai. 
 
 ## Tera hands-on
 
-`07_STREAM_API_WRITE` me Q6 (`counting`), Q13 (`mapping`) aur Q14 (`summingInt`) tune khud likhe hain. Upar ke teen collector wahi teen sawaal hain.
+`STREAM_PRACTICE` me Q6 (`counting`), Q13 (`mapping`) aur Q14 (`summingInt`) tune khud likhe hain. Upar ke teen collector wahi teen sawaal hain.

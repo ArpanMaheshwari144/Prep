@@ -133,6 +133,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
   - **[demo/](01_JAVA/02_COLLECTIONS/demo)** — chala ke dekhne wala code: [hashmap](01_JAVA/02_COLLECTIONS/demo/hashmap) · [concurrenthashmap](01_JAVA/02_COLLECTIONS/demo/concurrenthashmap)
 
 - **[03_JAVA_8](01_JAVA/03_JAVA_8)** — functional style (har modern codebase me) — [01 lambda](01_JAVA/03_JAVA_8/01_lambda_expressions.md) · [02 functional-interface](01_JAVA/03_JAVA_8/02_functional_interface_pfcs.md) · [03 method-reference](01_JAVA/03_JAVA_8/03_method_reference.md) · [04 streams](01_JAVA/03_JAVA_8/04_streams_api.md) · [05 optional](01_JAVA/03_JAVA_8/05_optional.md) · [06 stream-cheatsheet](01_JAVA/03_JAVA_8/06_stream_methods_cheatsheet.md)
+  - **[STREAM_PRACTICE](01_JAVA/03_JAVA_8/STREAM_PRACTICE)** — khud likhe hue stream sawaal (Q1 se Q17 + REDO)
 
 - **[04_MULTITHREADING](01_JAVA/04_MULTITHREADING)** — *biggest grill-risk* (theory + runnable demos) — [01 basics](01_JAVA/04_MULTITHREADING/01_thread_basics.md) · [02 lifecycle](01_JAVA/04_MULTITHREADING/02_thread_lifecycle.md) · [03 join](01_JAVA/04_MULTITHREADING/03_join.md) · [04 synchronized](01_JAVA/04_MULTITHREADING/04_synchronized.md) · [05 volatile](01_JAVA/04_MULTITHREADING/05_volatile.md) · [06 atomic/CAS](01_JAVA/04_MULTITHREADING/06_atomic_integer_cas.md) · [07 deadlock](01_JAVA/04_MULTITHREADING/07_deadlock.md) · [08 wait-vs-sleep](01_JAVA/04_MULTITHREADING/08_wait_vs_sleep.md) · [09 notify](01_JAVA/04_MULTITHREADING/09_notify_deep_dive.md) · [10 executor/pool](01_JAVA/04_MULTITHREADING/10_executor_service_thread_pool.md) · [11 future-vs-completablefuture](01_JAVA/04_MULTITHREADING/11_future_vs_completablefuture.md) · [12 producer-consumer](01_JAVA/04_MULTITHREADING/12_producer_consumer.md) · [13 threadlocal](01_JAVA/04_MULTITHREADING/13_threadlocal.md) · [14 lock-toolkit](01_JAVA/04_MULTITHREADING/14_lock_toolkit.md)
   - **[practical/](01_JAVA/04_MULTITHREADING/practical)** — chala-ke-dekhe wale demos — [ThreadLocalDemo](01_JAVA/04_MULTITHREADING/practical/ThreadLocalDemo.java) · [SafePubDemo](01_JAVA/04_MULTITHREADING/practical/SafePubDemo.java) · [DeadlockDemo](01_JAVA/04_MULTITHREADING/practical/DeadlockDemo.java) · [RaceDemo](01_JAVA/04_MULTITHREADING/practical/RaceDemo.java) · [ProducerConsumer](01_JAVA/04_MULTITHREADING/practical/ProducerConsumer.java)
@@ -143,40 +144,79 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
   - **[practice](01_JAVA/06_DESIGN_PATTERNS/practice)** — chala ke dekhne wala code: [DP1 Singleton](01_JAVA/06_DESIGN_PATTERNS/practice/DP1_Singleton.java) · [DP2 Factory](01_JAVA/06_DESIGN_PATTERNS/practice/DP2_Factory.java) · [DP3 Observer](01_JAVA/06_DESIGN_PATTERNS/practice/DP3_Observer.java) · [DP4 Adapter](01_JAVA/06_DESIGN_PATTERNS/practice/DP4_Adapter.java) · [DP5 Strategy](01_JAVA/06_DESIGN_PATTERNS/practice/DP5_Strategy.java)
 
 
-- **[07_STREAM_API_WRITE](01_JAVA/07_STREAM_API_WRITE)** — streams write-to-learn (Q1-Q17 + REDO).
-
-- **[08_TESTING](01_JAVA/08_TESTING)** — [unit testing (JUnit + Mockito)](01_JAVA/08_TESTING/01_unit_testing_mockito.md)
-
-- **[09_SYSTEM_WRITE](01_JAVA/09_SYSTEM_WRITE)** — CodeSignal / Airbnb jaisa round: class ke method likho, tests pass karo — [L1 Wallet](01_JAVA/09_SYSTEM_WRITE/L1_Wallet.java) · [Autodesk Banking](01_JAVA/09_SYSTEM_WRITE/Autodesk_Banking.java) · [Autodesk Working Hours](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours.java) · [Working Hours L2](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours_L2.java) · syntax sheet = [OA syntax (C++ + Java)](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md)
-
+- **[07_SYSTEM_WRITE](01_JAVA/07_SYSTEM_WRITE)** — CodeSignal / Airbnb jaisa round: class ke method likho, tests pass karo — [L1 Wallet](01_JAVA/07_SYSTEM_WRITE/L1_Wallet.java) · [Autodesk Banking](01_JAVA/07_SYSTEM_WRITE/Autodesk_Banking.java) · [Autodesk Working Hours](01_JAVA/07_SYSTEM_WRITE/Autodesk_WorkingHours.java) · [Working Hours L2](01_JAVA/07_SYSTEM_WRITE/Autodesk_WorkingHours_L2.java) · syntax sheet = [OA syntax (C++ + Java)](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md)
 
 - **[00_NOTES_BOOK](01_JAVA/00_NOTES_BOOK)** — poore Java notes ek kitaab me ([PDF](01_JAVA/00_NOTES_BOOK/Arpan_Java_Notes_V90.pdf) · [DOCX](01_JAVA/00_NOTES_BOOK/Arpan_Java_Notes_V90.docx)).
 
 ### [02_SPRING](02_SPRING)
-**Kya:** Spring Boot internals + persistence + messaging + deployment. &nbsp; **Kyu:** backend role ka dil; proxy / @Transactional / Hibernate-N+1 / Kafka = deep-grill ke pasandeeda sawaal.
+**Kya:** Spring Boot, request ke raaste ke order me: bean bane -> API -> DB -> transaction -> security -> peeche ke kaam -> test. &nbsp; **Kyu:** backend role ka dil; proxy / @Transactional / N+1 = deep-grill ke pasandeeda sawaal.
 
-- **[01_basics](02_SPRING/01_basics)** — Spring ka andar-ka-jaadu (IoC/proxy) — [spring-kya-hai](02_SPRING/01_basics/01_spring_kya_hai.md) · [beans/IoC](02_SPRING/01_basics/02_beans_ioc_container.md) · [annotations/DI](02_SPRING/01_basics/03_annotations_di_types.md) · [proxy JDK-vs-CGLIB](02_SPRING/01_basics/04_proxy_jdk_cglib.md) · [auto-configuration](02_SPRING/01_basics/05_autoconfiguration.md) · demo: [ReflectionAnnotationDemo](02_SPRING/01_basics/practical/ReflectionAnnotationDemo.java)
+**Aaj kya padhna hai? Naam dhoondho, click karo:**
 
-- **[02_transactional](02_SPRING/02_transactional/01_transactional_complete.md)** — @Transactional complete.
+**[01_BASICS](02_SPRING/01_BASICS)** — bean kaise banti, kaun jodta
 
-- **[03_jwt_security](02_SPRING/03_jwt_security/01_jwt_complete.md)** — JWT + Spring Security + filter vs interceptor.
+| Kya padhna | File |
+|---|---|
+| Spring kya hai, kyun aaya | [01 spring kya hai](02_SPRING/01_BASICS/01_spring_kya_hai.md) |
+| Bean, IoC container, singleton | [02 beans](02_SPRING/01_BASICS/02_beans_ioc_container.md) |
+| @Autowired, @Service, constructor injection | [03 annotations + DI](02_SPRING/01_BASICS/03_annotations_di_types.md) |
+| Proxy, self call kyun nahi chalta | [04 proxy](02_SPRING/01_BASICS/04_proxy_jdk_cglib.md) |
+| Auto-configuration | [05 auto-config](02_SPRING/01_BASICS/05_autoconfiguration.md) |
+| Sab ek nazar me | [06 visual](02_SPRING/01_BASICS/06_spring_basics_visual.md) |
+| Profiles (local, prod ki alag setting) | [PROFILES folder](02_SPRING/01_BASICS/PROFILES) |
+| Chala ke dekhna: annotation andar se | [ReflectionAnnotationDemo](02_SPRING/01_BASICS/practical/ReflectionAnnotationDemo.java) |
 
-- **[04_profiles](02_SPRING/04_profiles)** — env-wise config — [basics](02_SPRING/04_profiles/01_basics.md) · [compose](02_SPRING/04_profiles/02_compose_integration.md) · [reference](02_SPRING/04_profiles/03_reference.md)
+**[02_API](02_SPRING/02_API)** — request aayi, jawab gaya
 
-- **[05_HIBERNATE](02_SPRING/05_HIBERNATE)** — ORM ki asli samajh (N+1/lazy = interview gold) — [jpa-vs-hibernate](02_SPRING/05_HIBERNATE/01_jpa_vs_hibernate.md) · [N+1](02_SPRING/05_HIBERNATE/02_n_plus_1_problem.md) · [lazy-vs-eager](02_SPRING/05_HIBERNATE/03_lazy_vs_eager.md) · [dirty-checking](02_SPRING/05_HIBERNATE/04_dirty_checking.md) · [1st-level-cache](02_SPRING/05_HIBERNATE/05_first_level_cache.md) · [cascade](02_SPRING/05_HIBERNATE/06_cascade_types.md) · [relationships](02_SPRING/05_HIBERNATE/07_relationship_mappings.md) · [optimistic-lock](02_SPRING/05_HIBERNATE/08_optimistic_locking.md)
+| Kya padhna | File |
+|---|---|
+| Request ka poora raasta (REST flow) | [01 rest flow](02_SPRING/02_API/01_rest_flow.md) |
+| GraphQL | [02 graphql](02_SPRING/02_API/02_graphql.md) |
 
-- **[06_DOCKER](02_SPRING/06_DOCKER)** — containerize + compose — [foundation](02_SPRING/06_DOCKER/01_foundation.md) · [spring+mysql](02_SPRING/06_DOCKER/02_spring_mysql_host.md) · [volumes](02_SPRING/06_DOCKER/03_volumes.md) · [transition](02_SPRING/06_DOCKER/04_transition.md) · [networks](02_SPRING/06_DOCKER/05_networks.md) · [compose](02_SPRING/06_DOCKER/06_docker_compose.md) · [reference](02_SPRING/06_DOCKER/07_reference.md) · [revision (visual)](02_SPRING/06_DOCKER/08_revision_visual.md) · [multistage](02_SPRING/06_DOCKER/09_multistage_builds.md) · [arg-vs-env](02_SPRING/06_DOCKER/10_arg_vs_env.md)
+**[03_DATABASE](02_SPRING/03_DATABASE)** — Java object se DB ki row
 
-- **[07_K8S](02_SPRING/07_K8S)** — orchestration basics — [why/arch](02_SPRING/07_K8S/01_why_k8s_and_architecture.md) · [pod](02_SPRING/07_K8S/02_pod.md) · [deployment](02_SPRING/07_K8S/03_deployment.md) · [service](02_SPRING/07_K8S/04_service.md) · [ingress](02_SPRING/07_K8S/05_ingress.md) · [configmap/secret](02_SPRING/07_K8S/06_configmap_secret.md) · [practical: usercrud ka asli deployment](02_SPRING/07_K8S/PRACTICAL/01_practical_journey.md)
+| Kya padhna | File |
+|---|---|
+| JPA aur Hibernate me farak | [01 jpa vs hibernate](02_SPRING/03_DATABASE/01_jpa_vs_hibernate.md) |
+| N+1 | [02 N+1](02_SPRING/03_DATABASE/02_n_plus_1_problem.md) |
+| LAZY, EAGER, LazyInitializationException | [03 lazy vs eager](02_SPRING/03_DATABASE/03_lazy_vs_eager.md) |
+| Dirty checking (bina save() ke save) | [04 dirty checking](02_SPRING/03_DATABASE/04_dirty_checking.md) |
+| First level cache | [05 first level cache](02_SPRING/03_DATABASE/05_first_level_cache.md) |
+| Cascade, orphanRemoval | [06 cascade](02_SPRING/03_DATABASE/06_cascade_types.md) |
+| @OneToMany, @ManyToOne, mappedBy | [07 relationships](02_SPRING/03_DATABASE/07_relationship_mappings.md) |
+| @Query, JPQL, native, DTO | [08 @Query + DTO](02_SPRING/03_DATABASE/08_custom_query_dto.md) |
+| QueryDSL (filter badalte rahein) | [09 querydsl](02_SPRING/03_DATABASE/09_querydsl.md) |
 
-- **[08_VISUAL](02_SPRING/08_VISUAL)** — basics · rest-flow · transactional · jwt · profiles — ek-nazar revise.
+**[04_TRANSACTION](02_SPRING/04_TRANSACTION)** — sab ho ya kuch na ho
 
-- **[09_QUERYDSL](02_SPRING/09_QUERYDSL/01_querydsl.md)** — type-safe dynamic queries (Q-classes).
-- **[10_SPRING_DATA_JPA](02_SPRING/10_SPRING_DATA_JPA/01_custom_queries_dto.md)** — custom @Query · DTO projection.
-- **[11_GRAPHQL](02_SPRING/11_GRAPHQL/01_graphql.md)** — schema · @QueryMapping · client-picks-fields.
-- **[12_ASYNC_SCHEDULING](02_SPRING/12_ASYNC_SCHEDULING/01_async_scheduled.md)** — @Async · @Scheduled · ShedLock.
-- **[13_CACHE](02_SPRING/13_CACHE/01_cache.md)** — @Cacheable · @CacheEvict.
-- **[14_SPRING_KAFKA](02_SPRING/14_SPRING_KAFKA/01_spring_kafka.md)** — KafkaTemplate · @KafkaListener · DLT · commit. Andar ki samajh = [kafka_concepts (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md)
+| Kya padhna | File |
+|---|---|
+| @Transactional | [01 transactional](02_SPRING/04_TRANSACTION/01_transactional_complete.md) |
+| Optimistic locking, @Version | [02 optimistic locking](02_SPRING/04_TRANSACTION/02_optimistic_locking.md) |
+| Propagation, isolation, rollback ek nazar me | [03 visual](02_SPRING/04_TRANSACTION/03_transactional_visual.md) |
+
+**[05_SECURITY](02_SPRING/05_SECURITY)** — andar kaun aayega
+
+| Kya padhna | File |
+|---|---|
+| JWT, filter, Spring Security | [01 jwt](02_SPRING/05_SECURITY/01_jwt_complete.md) |
+| Access / refresh token ek nazar me | [02 visual](02_SPRING/05_SECURITY/02_jwt_visual.md) |
+
+**[06_BACKGROUND](02_SPRING/06_BACKGROUND)** — user ruke nahi, kaam peeche
+
+| Kya padhna | File |
+|---|---|
+| @Async, @Scheduled | [01 async + scheduled](02_SPRING/06_BACKGROUND/01_async_scheduled.md) |
+| @Cacheable, @CacheEvict | [02 cache](02_SPRING/06_BACKGROUND/02_cache.md) |
+| KafkaTemplate, @KafkaListener | [03 spring kafka](02_SPRING/06_BACKGROUND/03_spring_kafka.md) |
+
+**[07_TESTING](02_SPRING/07_TESTING)** — sach me chal raha?
+
+| Kya padhna | File |
+|---|---|
+| JUnit, Mockito, @Mock, @InjectMocks | [01 unit testing](02_SPRING/07_TESTING/01_unit_testing_mockito.md) |
+
+Kafka andar se = [kafka_concepts (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md) · Docker aur K8s = neeche [05_INFRA_DEEP](05_INFRA_DEEP/DEVOPS)
 
 ### [07_PROJECTS](07_PROJECTS) — hands-on Spring Boot
 **Kya:** 6 chalne wale projects (5 Spring Boot + 1 plain Java). &nbsp; **Kyu:** resume-backing + "tumne kya banaya" ka live proof; **usercrud = saara Spring concept ek jagah hands-on**.
@@ -190,16 +230,16 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 
 | Concept | Live demo (usercrud me) | Theory note (kya+kyu) |
 |---------|-------------------------|-----------------------|
-| Proxy · singleton · prototype · BeanPostProcessor | [SpringInternalsDemo](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/demo/SpringInternalsDemo.java) `/internals` | [proxy JDK-vs-CGLIB](02_SPRING/01_basics/04_proxy_jdk_cglib.md) |
-| Lazy vs Eager · LazyInitException + 2 fix | [LazyDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/LazyDemoController.java) | [lazy-vs-eager](02_SPRING/05_HIBERNATE/03_lazy_vs_eager.md) |
-| N+1 problem (live) | [N1Controller](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/N1Controller.java) · [N1Seeder](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/N1Seeder.java) | [N+1](02_SPRING/05_HIBERNATE/02_n_plus_1_problem.md) |
-| Optimistic locking (@Version conflict) | [OptLockController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/OptLockController.java) | [optimistic-lock](02_SPRING/05_HIBERNATE/08_optimistic_locking.md) |
-| QueryDSL dynamic query | [UserSearchController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/UserSearchController.java) · [QueryDslConfig](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/config/QueryDslConfig.java) | [querydsl](02_SPRING/09_QUERYDSL/01_querydsl.md) |
-| GraphQL (client picks fields) | [UserGraphQLController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/UserGraphQLController.java) | [graphql](02_SPRING/11_GRAPHQL/01_graphql.md) |
-| @Async · @Scheduled | [AsyncDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/AsyncDemoController.java) · [DemoJobs](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/DemoJobs.java) | [async-scheduled](02_SPRING/12_ASYNC_SCHEDULING/01_async_scheduled.md) |
-| @Cacheable · @CacheEvict | [CacheDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/CacheDemoController.java) · [CacheDemoService](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/service/CacheDemoService.java) | [cache](02_SPRING/13_CACHE/01_cache.md) |
-| Kafka produce/consume · DLQ · idempotency | [KafkaProducerController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/KafkaProducerController.java) · [KafkaConsumer](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/KafkaConsumer.java) · [KafkaConfig](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/config/KafkaConfig.java) · [IdempotencyController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/IdempotencyController.java) | [spring-kafka](02_SPRING/14_SPRING_KAFKA/01_spring_kafka.md) |
-| JWT · Spring Security filter-chain | [AuthController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/AuthController.java) · [SecurityConfig](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/security/SecurityConfig.java) | [jwt-complete](02_SPRING/03_jwt_security/01_jwt_complete.md) |
+| Proxy · singleton · prototype · BeanPostProcessor | [SpringInternalsDemo](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/demo/SpringInternalsDemo.java) `/internals` | [proxy JDK-vs-CGLIB](02_SPRING/01_BASICS/04_proxy_jdk_cglib.md) |
+| Lazy vs Eager · LazyInitException + 2 fix | [LazyDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/LazyDemoController.java) | [lazy-vs-eager](02_SPRING/03_DATABASE/03_lazy_vs_eager.md) |
+| N+1 problem (live) | [N1Controller](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/N1Controller.java) · [N1Seeder](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/N1Seeder.java) | [N+1](02_SPRING/03_DATABASE/02_n_plus_1_problem.md) |
+| Optimistic locking (@Version conflict) | [OptLockController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/OptLockController.java) | [optimistic-lock](02_SPRING/04_TRANSACTION/02_optimistic_locking.md) |
+| QueryDSL dynamic query | [UserSearchController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/UserSearchController.java) · [QueryDslConfig](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/config/QueryDslConfig.java) | [querydsl](02_SPRING/03_DATABASE/09_querydsl.md) |
+| GraphQL (client picks fields) | [UserGraphQLController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/UserGraphQLController.java) | [graphql](02_SPRING/02_API/02_graphql.md) |
+| @Async · @Scheduled | [AsyncDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/AsyncDemoController.java) · [DemoJobs](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/DemoJobs.java) | [async-scheduled](02_SPRING/06_BACKGROUND/01_async_scheduled.md) |
+| @Cacheable · @CacheEvict | [CacheDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/CacheDemoController.java) · [CacheDemoService](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/service/CacheDemoService.java) | [cache](02_SPRING/06_BACKGROUND/02_cache.md) |
+| Kafka produce/consume · DLQ · idempotency | [KafkaProducerController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/KafkaProducerController.java) · [KafkaConsumer](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/KafkaConsumer.java) · [KafkaConfig](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/config/KafkaConfig.java) · [IdempotencyController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/IdempotencyController.java) | [spring-kafka](02_SPRING/06_BACKGROUND/03_spring_kafka.md) |
+| JWT · Spring Security filter-chain | [AuthController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/AuthController.java) · [SecurityConfig](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/security/SecurityConfig.java) | [jwt-complete](02_SPRING/05_SECURITY/01_jwt_complete.md) |
 | volatile visibility (live) | [VolatileDemoController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/VolatileDemoController.java) | [volatile](01_JAVA/04_MULTITHREADING/05_volatile.md) |
 | Rate limiter | [RateLimitController](07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/RateLimitController.java) | [rate-limiter (HLD)](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/02_rate_limiter.md) |
 
@@ -247,6 +287,8 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 
 - CDN · DNS · WAF · monitoring · LB ke notes = [04_HLD/FOUNDATIONS](04_HLD/FOUNDATIONS). Yahan: [load-test demo](05_INFRA_DEEP/LOADTEST_SCALE_DEMO/NOTES.md)
 - **[DEVOPS](05_INFRA_DEEP/DEVOPS)** — cheat-commands — [AWS](05_INFRA_DEEP/DEVOPS/AWS) · [DOCKER](05_INFRA_DEEP/DEVOPS/DOCKER) · [K8S](05_INFRA_DEEP/DEVOPS/K8S)
+- **[DOCKER](05_INFRA_DEEP/DEVOPS/DOCKER)** — containerize + compose — [foundation](05_INFRA_DEEP/DEVOPS/DOCKER/01_foundation.md) · [spring+mysql](05_INFRA_DEEP/DEVOPS/DOCKER/02_spring_mysql_host.md) · [volumes](05_INFRA_DEEP/DEVOPS/DOCKER/03_volumes.md) · [transition](05_INFRA_DEEP/DEVOPS/DOCKER/04_transition.md) · [networks](05_INFRA_DEEP/DEVOPS/DOCKER/05_networks.md) · [compose](05_INFRA_DEEP/DEVOPS/DOCKER/06_docker_compose.md) · [reference](05_INFRA_DEEP/DEVOPS/DOCKER/07_reference.md) · [revision (visual)](05_INFRA_DEEP/DEVOPS/DOCKER/08_revision_visual.md) · [multistage](05_INFRA_DEEP/DEVOPS/DOCKER/09_multistage_builds.md) · [arg-vs-env](05_INFRA_DEEP/DEVOPS/DOCKER/10_arg_vs_env.md)
+- **[K8S](05_INFRA_DEEP/DEVOPS/K8S)** — orchestration basics — [why/arch](05_INFRA_DEEP/DEVOPS/K8S/01_why_k8s_and_architecture.md) · [pod](05_INFRA_DEEP/DEVOPS/K8S/02_pod.md) · [deployment](05_INFRA_DEEP/DEVOPS/K8S/03_deployment.md) · [service](05_INFRA_DEEP/DEVOPS/K8S/04_service.md) · [ingress](05_INFRA_DEEP/DEVOPS/K8S/05_ingress.md) · [configmap/secret](05_INFRA_DEEP/DEVOPS/K8S/06_configmap_secret.md) · [practical: usercrud ka asli deployment](05_INFRA_DEEP/DEVOPS/K8S/PRACTICAL/01_practical_journey.md)
 - **Hands-on demos:** [LB_DEMO](05_INFRA_DEEP/LB_DEMO) · [MONITORING_DEMO](05_INFRA_DEEP/MONITORING_DEMO) · [LOADTEST_SCALE_DEMO](05_INFRA_DEEP/LOADTEST_SCALE_DEMO)
 
 ---

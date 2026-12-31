@@ -264,4 +264,4 @@ spring.profiles.active = "kya pehnu aaj"
  @Profile annotation = beans appear only on matching profile."
 ```
 
-[← Back to SPRING](../)
+[← Back to SPRING](../../)

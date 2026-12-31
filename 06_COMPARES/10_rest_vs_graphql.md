@@ -1,6 +1,6 @@
 # REST vs GraphQL
 
-GraphQL kya hai aur usercrud me kaise lagaya = [Spring 11 GraphQL](../02_SPRING/11_GRAPHQL/01_graphql.md) ("jitna maango utna deta").
+GraphQL kya hai aur usercrud me kaise lagaya = [Spring 11 GraphQL](../02_SPRING/02_API/02_graphql.md) ("jitna maango utna deta").
 Yahan sirf kab kya, aur GraphQL ki keemat.
 
 ## Scene: Facebook 2012

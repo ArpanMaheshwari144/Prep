@@ -151,7 +151,7 @@ PROJECT MEIN:
        └── application-compose.properties ← Spring container + MySQL container
 
 NOTES (yahan):
-   02_SPRING/DOCKER/
+   05_INFRA_DEEP/DEVOPS/DOCKER/
    ├── 00_README.md                      ← yeh file
    ├── 01_foundation.md
    ├── 02_spring_mysql_host.md

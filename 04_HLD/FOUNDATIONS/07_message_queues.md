@@ -281,7 +281,7 @@ EXACTLY-ONCE    na khoye, na do baar. Paisa, bank.
                 isliye aam taur pe isse bachte hain.
 ```
 
-Spring Kafka se jod ([01_spring_kafka](../../02_SPRING/14_SPRING_KAFKA/01_spring_kafka.md)): Spring kaam ke baad commit karta
+Spring Kafka se jod ([01_spring_kafka](../../02_SPRING/06_BACKGROUND/03_spring_kafka.md)): Spring kaam ke baad commit karta
 hai, yani at-least-once. Duplicate rokne wala set memory me tha, to restart pe gaya aur SMS dobara chala gaya. Isliye wo id
 DB ya Redis me rakhte hain.
 
