@@ -216,6 +216,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 | Kya padhna | File |
 |---|---|
 | JUnit, Mockito, @Mock, @InjectMocks | [01 unit testing](02_SPRING/07_TESTING/01_unit_testing_mockito.md) |
+| **Test FAIL hua, kahan dekhun?** (OA se pehle ek nazar) | [02 fail dikha](02_SPRING/07_TESTING/02_fail_dikha_kahan_dekhun.md) |
 
 Kafka andar se = [kafka_concepts (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md) · Docker aur K8s = neeche [05_INFRA_DEEP](05_INFRA_DEEP/DEVOPS)
 
