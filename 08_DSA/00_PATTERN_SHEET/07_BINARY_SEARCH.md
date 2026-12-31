@@ -767,11 +767,11 @@ return nums[high]
 
 ---
 
-# PARIVAAR 4: JAWAB PE (17 se 21)
+# PARIVAAR 4: JAWAB PE (17 se 22)
 
 ## JAWAB PE BINARY SEARCH: high hilaun ya low?
 
-Agle 5 sawaal me dhoondhna array me nahi, JAWAB me hai. Rattna kuch nahi, sawaal khud bolta hai:
+Agle 6 sawaal me dhoondhna array me nahi, JAWAB me hai. Rattna kuch nahi, sawaal khud bolta hai:
 
 ```
 sabse KAM maanga        ek mil gaya, to aur KAM dhoondho          high = mid - 1
@@ -782,6 +782,7 @@ sabse ZYADA maanga      ek mil gaya, to aur ZYADA dhoondho        low = mid + 1
 
 ```
 Koko        sabse KAM speed                               high = mid - 1
+Bus trips   sabse KAM time                                high = mid - 1
 Ship        sabse KAM capacity                            high = mid - 1
 Split       sabse bade hisse ko KAM karo                  high = mid - 1
 Bouquets    sabse KAM din                                 high = mid - 1
@@ -829,6 +830,7 @@ solve
 | | mid kya hai | low | high | check (HAAN kab) | HAAN pe |
 |---|---|---|---|---|---|
 | Koko | speed | 1 | sabse bada dher | ghante <= h | `high = mid - 1` |
+| Bus trips | ghadi ka time | 1 | 1e14 | trips >= totalTrips | `high = mid - 1` |
 | Ship | capacity | sabse bhaari packet | saare packet ka jod | din <= D | `high = mid - 1` |
 | Split Array | ek hisse ki had | sabse bada number | saare number ka jod | hisse <= k | `high = mid - 1` |
 | Bouquets | din | sabse chhota din | sabse bada din | guldaste >= m | `high = mid - 1` |
@@ -839,7 +841,46 @@ solve
 
 ---
 
-## 18. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
+## 18. MINIMUM TIME TO COMPLETE TRIPS ([LC-2187](https://leetcode.com/problems/minimum-time-to-complete-trips/))
+
+Har bus ka apna ek chakkar ka time hai, saari bus ek saath ghoom rahi hain. Sab mila ke `totalTrips` chakkar sabse KAM kitne time me?
+
+**Ghadi dekho, time aage badhao:** `time = [1, 2, 3]`, 5 chakkar chahiye
+
+```
+ghadi        bus 1     bus 2     bus 3      kul
+  1            1         0         0         1
+  2            2         1         0         3
+  3            3         1         1         5      <- ho gaya, jawab 3
+```
+
+**KOKO hi hai, bas ye badla:**
+
+```
+              KOKO                    BUS
+mid           speed                   ghadi ka time
+low           1                       1                       same
+high          sabse bada dher         1e14                    10^7 ki bus x 10^7 chakkar.  low, high, mid long long
+HAAN kab      hours <= h              trips >= totalTrips
+HAAN pe       high = mid - 1          high = mid - 1          same
+```
+
+**solve**
+
+```
+long long currentTrips = 0
+for har bus
+    currentTrips += mid / time[i]        seedha divide, ceil nahi
+return currentTrips >= totalTrips
+```
+
+**ceil kyun hata?** 7 minute me 3 minute wali bus 2 chakkar **poore** karti hai. Teesra abhi raaste me hai, wo ginti me nahi.
+
+[CODE](../07_BINARY_SEARCH/22_minimum_time_to_complete_trips.cpp)
+
+---
+
+## 19. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
 
 Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
 
@@ -847,26 +888,33 @@ Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
 [3, 2, 2, 4, 1, 4],  D = 3   ->   6          [3, 2]  [2, 4]  [1, 4]
 ```
 
-**Upar KOKO copy kar, bas:**
+**KOKO hi hai, bas ye badla:**
 
 ```
-low  = sabse bhaari packet       kyun: capacity 3 pe 4 wala packet jaayega hi nahi
-high = sab packet ka jod         kyun: ek hi din me sab chale gaye
+              KOKO                    SHIP
+mid           speed                   capacity
+low           1                       sabse bhaari packet     capacity 3 pe 4 wala packet jaayega hi nahi
+high          sabse bada dher         sab packet ka jod       ek hi din me sab chale gaye
+HAAN kab      hours <= h              days <= D
+HAAN pe       high = mid - 1          high = mid - 1          same
+```
 
-solve
-    days = 1,  sum = 0           pehla din to chal hi raha hai
-    for har packet w
-        if (sum + w > mid)       chadhane se PEHLE dekho, jagah hai ya nahi
-            days++,  sum = 0
-        sum += w                 wahi packet naye din pe chadha
-    return days <= D
+**solve**
+
+```
+days = 1,  sum = 0           pehla din to chal hi raha hai
+for har packet w
+    if (sum + w > mid)       chadhane se PEHLE dekho, jagah hai ya nahi
+        days++,  sum = 0
+    sum += w                 wahi packet naye din pe chadha
+return days <= D
 ```
 
 [CODE](../07_BINARY_SEARCH/08_ship_within_days.cpp)
 
 ---
 
-## 19. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
+## 20. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
 
 Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
 
@@ -896,6 +944,17 @@ had 4 :   [2] [3] [4]       3 tukde      nahi hua       had badhao
 had 5 :   [2 3] [4]         2 tukde      ho gaya        ans = 5
 ```
 
+**KOKO hi hai, bas ye badla:**
+
+```
+              KOKO                    SPLIT
+mid           speed                   ek tukde ki had
+low           1                       sabse bada number
+high          sabse bada dher         sabka jod
+HAAN kab      hours <= h              tukde <= k
+HAAN pe       high = mid - 1          high = mid - 1          same
+```
+
 **solve**
 
 ```
@@ -912,7 +971,7 @@ return count <= k
 
 ---
 
-## 20. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
+## 21. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
 
 `bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
 
@@ -923,25 +982,31 @@ din 2 :   khila   band    khila       do khile, par beech wala band       nahi b
 din 5 :   khila   khila   khila       pehle do paas-paas                  ban gaya
 ```
 
-**Upar KOKO copy kar, bas:**
+**KOKO hi hai, bas ye badla:**
 
 ```
-low  = sabse chhota din          isse pehle ek bhi phool nahi khila
-high = sabse bada din            is din tak har phool khil chuka
-guldaste >= m  ->  ans = mid,  high = mid - 1
+              KOKO                    BOUQUETS
+mid           speed                   din
+low           1                       sabse chhota din        isse pehle ek bhi phool nahi khila
+high          sabse bada dher         sabse bada din          is din tak har phool khil chuka
+HAAN kab      hours <= h              guldaste >= m
+HAAN pe       high = mid - 1          high = mid - 1          same
+```
 
-solve
-    bouquetsCount = 0,  consecutiveCount = 0
-    for har phool
-        if (bloomDay[i] <= mid)
-            consecutiveCount++           khil gaya
-        else
-            consecutiveCount = 0         beech me ek band, jod toot gaya
+**solve**
 
-        if (consecutiveCount == k)
-            bouquetsCount++
-            consecutiveCount = 0         ye phool lag chuke, agle guldaste me nahi aayenge
-    return bouquetsCount
+```
+bouquetsCount = 0,  consecutiveCount = 0
+for har phool
+    if (bloomDay[i] <= mid)
+        consecutiveCount++           khil gaya
+    else
+        consecutiveCount = 0         beech me ek band, jod toot gaya
+
+    if (consecutiveCount == k)
+        bouquetsCount++
+        consecutiveCount = 0         ye phool lag chuke, agle guldaste me nahi aayenge
+return bouquetsCount
 ```
 
 Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
@@ -950,7 +1015,7 @@ Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
 
 ---
 
-## 21. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
+## 22. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
 
 Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
 
@@ -970,30 +1035,37 @@ distance 3 :   1, 5, 9         teeno baith gayi   ans = 3,  aur badi
 distance 4 :   1, 5, 9         teeno baith gayi   ans = 4,  aur badi: kuch bacha nahi
 ```
 
-**Upar KOKO copy kar, bas:**
+**KOKO hi hai, bas ye badla:**
 
 ```
-sort
-low = 1,  high = sabse bada number
-if (solve)  ->  ans = mid,  low = mid + 1        sabse ZYADA maanga hai
+              KOKO                    COWS
+pehle         kuch nahi               sort
+mid           speed                   do gaay ki distance
+low           1                       1                       same
+high          sabse bada dher         sabse bada number
+HAAN kab      hours <= h              k gaay baith gayi
+HAAN pe       high = mid - 1          low = mid + 1           sabse ZYADA maanga hai
+```
 
-solve
-    lastPos = nums[0],  count = 1                pehli gaay pehli jagah pe
-    for i = 1 se
-        if (nums[i] - lastPos >= mid)            pichhli gaay se itni door hai, bitha do
-            count++
-            if (count == k)  return true
-            lastPos = nums[i]                    ab agli gaay isse door honi chahiye
-    return false
+**solve**
+
+```
+lastPos = nums[0],  count = 1                pehli gaay pehli jagah pe
+for i = 1 se
+    if (nums[i] - lastPos >= mid)            pichhli gaay se itni door hai, bitha do
+        count++
+        if (count == k)  return true
+        lastPos = nums[i]                    ab agli gaay isse door honi chahiye
+return false
 ```
 
 [CODE](../07_BINARY_SEARCH/14_aggressive_cows.cpp)
 
 ---
 
-# AKELA: Median (22)
+# AKELA: Median (23)
 
-## 22. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
+## 23. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array A aur B · **SHART:** O(log) · **LAUTANA:** dono milake jo sorted array bane uska median (kul odd: beech wala, even: beech ke do ka average)
 
