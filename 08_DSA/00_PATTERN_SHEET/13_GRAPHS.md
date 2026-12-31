@@ -584,13 +584,13 @@ sort(ans)                                queue se 5 6 2 4 nikla
 
 ---
 
-# PARIVAAR 4: DIJKSTRA (14 se 17)
+# PARIVAAR 4: DIJKSTRA (14 se 18)
 
 ## 14. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
-> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (17)
+> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (18)
 
 ```
      4
@@ -670,7 +670,42 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ---
 
-## 15. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
+## 15. NETWORK DELAY TIME ([LC-743](https://leetcode.com/problems/network-delay-time/))
+
+`n` computer hain, 1 se n. Taar ek hi taraf jaata hai, har taar ka apna time hai. Computer `k` se ek signal chhoda, wo saare raaston pe **ek saath** badhta hai. Kitne second me har computer tak pahunch jaayega? Koi ek bhi chhoot jaaye to -1.
+
+```
+n = 4,  k = 2
+
+1  <--1--  2  --1-->  3  --1-->  4
+
+computer      1    2    3    4
+kab pahuncha  1    0    1    2          Output: 2
+```
+
+**Jod kyun nahi, MAX kyun?** Signal 1 aur 3 ki taraf ek saath nikla, baari-baari nahi. To poora kaam tab khatam jab **sabse aakhri** wale (4) tak pahunche, 2 second me. Jod `1 + 1 + 2 = 4` galat hai.
+
+**Upar DIJKSTRA (14) copy kar, bas:**
+
+```
+adj[u].push_back({v, w})            taar ek taraf hai, ulta wala push nahi
+
+vector<int> dist(n + 1, 1e9)        computer 1 se n hain, index n chahiye
+dist[k] = 0                         shuru k se
+
+while loop ke BAAD:
+    ans = dist[1] se dist[n] tak ka sabse bada
+    ans == 1e9  ->  -1              koi computer chhoot gaya
+    warna ans
+```
+
+**`i = 1` se kyun, 0 se nahi?** Computer 0 hai hi nahi, `dist[0]` hamesha 1e9 rahega. 0 se chalaya to har baar -1 aayega.
+
+[CODE](../13_GRAPHS/22_network_delay_time.cpp)
+
+---
+
+## 16. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
 
 Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
 
@@ -703,7 +738,7 @@ har padosi pe:
 
 ---
 
-## 16. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
+## 17. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
 
 Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
@@ -738,7 +773,7 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ---
 
-## 17. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
+## 18. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
@@ -809,9 +844,9 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-# PARIVAAR 5: DSU (18 se 21)
+# PARIVAAR 5: DSU (19 se 22)
 
-## 18. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+## 19. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -868,7 +903,7 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 ---
 
-## 19. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
+## 20. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 
@@ -894,7 +929,7 @@ for i, for j:
 
 ---
 
-## 20. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+## 21. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
 
 Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
 
@@ -922,7 +957,7 @@ har sadak pe, jodne se PEHLE:
 
 ---
 
-## 21. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+## 22. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
 
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
