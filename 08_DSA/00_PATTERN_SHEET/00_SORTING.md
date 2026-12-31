@@ -12,6 +12,7 @@ Sort khud likhna pade (Merge Sort), sort karte-karte kuch ginna pade (Inversions
 | pehle shift, phir swap, kam se kam operation | har shift pe Cyclic Sort, sabse kam rakho | Shift phir Swap |
 | wahi cheez k din baad hi dobara | sabse badi k + 1 ghoomti hain: `days / g`, `days % g` | Gym Plan |
 | number chipka ke sabse bada banao | do number dono order me chipka ke dekho, jo bada wo pehle | Largest Number |
+| do chuno, chhota hatao, koi pattern naam nahi dikhta | example me dekho kaun jawab me NAHI aaya, use total se hatao | Maximum Data |
 
 **Kab NAHI:** sort() mana nahi aur sirf sorted order chahiye to seedha `sort()`. Sorted me "x se chhote / bade kitne" = bound (07 BINARY SEARCH).
 
@@ -303,3 +304,42 @@ Output: "9534330"
 **Seedha bade se chhota sort kyun nahi:** `[10, 2]` me 10 bada hai, to 10 pehle aata aur "102" banta. Sahi "210".
 
 [CODE](../00_SORTING/06_largest_number.cpp)
+
+---
+
+## 7. MAXIMUM DATA
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** alag-alag number · **SHART:** har baari koi do chuno, chhota hat jaata hai; is baari me jo chuna wo theek agli baari me nahi · **LAUTANA:** hataye hue number ka sabse bada jod
+
+```
+Input:  nums = [7,1,8,4,5]
+Output: 13        (7,8) -> 7,   (4,1) -> 1,   (5,8) -> 5.   Bache 4 aur 8, par 8 abhi chuna tha, khatam
+```
+
+**Pehchaan:** koi pattern naam nahi dikhta. Example ka jawab uthao, dekho kaun aaya aur kaun nahi aaya.
+
+```
+sort karke:   1   4   5   7   8
+aaya:         1       5   7            = 13
+nahi aaya:        4           8        index 1 wala aur sabse bada
+```
+
+<ins>**Kaun aaya ye mat dhoondho, kaun NAHI aaya wo dekho, aur total se hata do.**</ins> Phir ek doosre example pe milao, ek me ittefaq bhi ho sakta hai.
+
+**TEMPLATE**
+
+```diff
+  int n = nums.size();
+  if (n < 2) return 0;
+  sort(begin(nums), end(nums));
+- if (n == 2) return nums[0];                  [3,6]: 3 gaya
+- if (n == 3) return nums[1];                  [2,5,9]: (5,9) -> 5 gaya. Ab 2 aur 9, par 9 abhi chuna tha
+
+  long long sum = 0;
+  for (auto &it : nums) sum += it;
+  return sum - nums[n - 1] - nums[1];          25 - 8 - 4 = 13
+```
+
+**4 kyun bacha:** 8 se bada koi nahi, wo kabhi hatega nahi. Aur 1 ko hatane ke liye bhi ek saathi chahiye, sabse sasta saathi 4.
+
+[CODE](../00_SORTING/07_maximum_data.cpp)
