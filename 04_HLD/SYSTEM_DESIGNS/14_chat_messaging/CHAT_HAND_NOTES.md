@@ -153,6 +153,8 @@ Server se bol do, ise thodi der apne paas rakh le, aisi jagah jahan baad me dekh
 
 *Technical me:* Cassandra = likhai bhaari, partition key chat_id, 3 copy (RF 3).
 
+*Asli company:* Discord bhi channel id se baanta, par ek purane channel ke saare message ek hi tukde me bahut bade ho jaate. Isliye key = channel id + 10 din ka hissa, har 10 din naya tukda (2017). Padh: https://discord.com/blog/how-discord-stores-billions-of-messages
+
 
 ████████████████████████████████████████████████
 

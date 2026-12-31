@@ -237,7 +237,7 @@
 - **Iska naam:** SNOWFLAKE ID (server ka number: andar timestamp + machine + sequence, kabhi takraata nahi) ya simple SEQUENCE. Phone ki ghadi pe bharosa nahi = clock skew.
 - **Notes ki kahani:** "number server lagaye, phone ki ghadi nahi".
 - **Tere notes:**
-  - [Chat: "Ravi New Zealand me, ghadi aage; server tay karega, PUBG jaisa" = Snowflake / sequence](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L336)
+  - [Chat: "Ravi New Zealand me, ghadi aage; server tay karega, PUBG jaisa" = Snowflake / sequence](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L338)
 
 ---
 
@@ -263,7 +263,7 @@ WEBSOCKET              server se PHONE tak        khula taar, sabke phone pe
 - **Sabko batana ho to (CarryMinati):** 100 log saamne khade, poochha "kise video chahiye?", 50 ne haath uthaya, bas unhi 50 ko do. Haath uthana = SUBSCRIBE.
 - **Pub/sub yaad nahi rakhta:** ladka building ke bahar khada hoke ek hi baar chillata hai. Us pal jo server band tha, usne suna hi nahi, ladka dobara nahi chillayega. Bhaav me chalta hai (agle second naya), chat me nahi, isliye message pehle DB me.
 - **Tere notes:**
-  - [Chat: "jo address tere paas hai, use le ke chala ja" = pub/sub](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L188)
+  - [Chat: "jo address tere paas hai, use le ke chala ja" = pub/sub](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L190)
   - [Docs: "ladka chillaya, server 7 ne suna hi nahi" = pub/sub ek hi baar bolta](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/DOCS_HAND_NOTES.md?plain=1#L374)
   - [Stock: "Chat me kar chuke" = khula taar (WebSocket) + Redis pub/sub; "follow kiya to khud aata" = push, poll nahi](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L336)
 

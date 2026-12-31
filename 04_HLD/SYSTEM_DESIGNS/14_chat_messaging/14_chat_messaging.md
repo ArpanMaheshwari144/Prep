@@ -165,6 +165,8 @@ message ek machine pe, order me.
 **Aur neeche (DB kaunsa, Cassandra kyun):** Chat me likhai bahut hai, roz TB ke hisaab se, to data todna padega. Isliye Cassandra: wo disk pe bas neeche likhta jaata, likhai me bahut tez, aur khud hi machine pe baant deta. Chat id se baantunga, to ek chat ke saare message ek machine pe saath rahenge, aur har cheez ki 3 copy.
 **Asli naam:** Cassandra = likhai bhaari, partition key chat_id, 3 copy (RF 3).
 
+*Asli company:* Discord bhi channel id se baanta, par ek purane channel ke saare message ek hi tukde me bahut bade ho jaate. Isliye key = channel id + 10 din ka hissa, har 10 din naya tukda (2017). Padh: https://discord.com/blog/how-discord-stores-billions-of-messages
+
 ```mermaid
 flowchart TB
     A["Arpan: kahan hai?"]:::card

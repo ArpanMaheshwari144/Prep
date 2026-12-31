@@ -118,6 +118,8 @@ saath" jaisa hi.
 `UPDATE stock SET qty = qty - 1 WHERE product = X AND godown = Y AND qty >= 1`. Ek row badli to order pakka, zero row
 badli to "out of stock".
 
+*Asli company:* Shopify me ginti Redis me ghatti thi aur hisaab MySQL me, dono ek transaction me nahi, to ek cheez do ko bikne ka khatra. Fix: dono MySQL me, har piece ki apni row; ek row kisi ne pakdi ho to use chhod ke agli khaali row lo (`FOR UPDATE SKIP LOCKED`), line nahi lagti (2026). Padh: https://shopify.engineering/scaling-inventory-reservations
+
 **Maan lo net dheema, Pay do baar dabaya, ginti do baar ghati (Arpan, 12-Dec):** "wahi key wali baat (idempotency key), payment me ho chuka": har Pay ke saath ek key, wahi key dobara aayi to reject, ginti ek hi baar ghate.
 
 **Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya, to dekhna aur ghatana ek hi atomic transaction me hoga: ek ne dekha, atomic hua, khatam, ginti zero, aur sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do logon ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade hain, kisi ne cart me daal diye, to bhi wo abhi inventory me hi hain.

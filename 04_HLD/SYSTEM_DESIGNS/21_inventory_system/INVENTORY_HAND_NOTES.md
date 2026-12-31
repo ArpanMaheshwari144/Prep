@@ -112,6 +112,8 @@ Payment hua nahi matlab wo cheez uske cart me hi hai, kharidi nahi gayi. Cart me
 
 *Technical me:* ginti Buy pe nahi, payment pe ghate (koi reserve nahi). Ghatana ek hi kaam: "ek kam karo, sirf tab jab kam se kam 1 ho" (`UPDATE ... SET qty = qty - 1 WHERE ... AND qty >= 1`, atomic conditional update), do log ek saath aayein to ek ko mila, doosre ko "nahi hai".
 
+*Asli company:* Shopify me ginti Redis me ghatti thi aur hisaab MySQL me, dono ek transaction me nahi, to ek cheez do ko bikne ka khatra. Fix: dono MySQL me, har piece ki apni row; ek row kisi ne pakdi ho to use chhod ke agli khaali row lo (`FOR UPDATE SKIP LOCKED`), line nahi lagti (2026). Padh: https://shopify.engineering/scaling-inventory-reservations
+
 **Arpan (12-Dec), Pay do baar dabaya to:** Wahi key wali baat, idempotency key; ye payment me ho chuka. Wahi key dobara aayi to reject.
 
 *Technical me:* har order / Pay pe idempotency key, ginti ek hi baar ghate (payment kadam 4e jaisa).
