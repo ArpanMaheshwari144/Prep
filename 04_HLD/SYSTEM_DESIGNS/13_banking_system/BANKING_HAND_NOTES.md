@@ -41,6 +41,7 @@ saath me:
  3b  Arpan->Ravi, Ravi->Arpan, dono atke           ->  chhota account pehle pakdo (lock ordering); DB tode + retry
  3c  1 crore transfer, sab ek line me              ->  sirf takrane walon ka group (per-account lock), counter pool
  3d  Netflix + UPI alag server pe                  ->  sticky nahi; lock lagao, ek-ek karke (SELECT FOR UPDATE)
+ 3e  taala leke doosri service ko call             ->  taala nahi, version number (optimistic); hamesha bheed to ledger
  4   "500 mile hi nahi", saabit kaise              ->  alag diary, kaato mat (ledger, double-entry +500 / -500)
  4b  ledger kaunsi dikkat solve karta              ->  audit record (append-only audit trail)
  4c  ledger kahan, RBI ko kya                      ->  usi DB ki table, balance ke saath ek commit
@@ -225,6 +226,34 @@ Hum dekh rahe ki andar system kaise kaam karega.
 **Arpan:** LB kahin bhi bhej sakta. Sticky bhi kar sakte ki ek hi server pe jaaye, par chhodo, ek server pe bahut load padega aur ek second me wahan bhi dono aa sakti. Lock lagao aur kaato, ek-ek karke: pehli andar gayi, dekha balance >= hai, haan to kaato, bache 100. Doosri aayi, dekha >= hai? Nahi, 100 hai, paisa nahi katega, Netflix renew nahi hoga. Atomic transaction: lock lagao, kaato, aage badho, ek-ek karke.
 
 *Technical me:* "lock lagao, ek-ek karke, pehle dekho phir kaato" = row lock (`SELECT ... FOR UPDATE`) · sticky = sticky session (yahan kaam nahi, ek server pe bhi dono aa sakti).
+
+**▸ 3e. Har user ki DB me ek row. Lesson khatam hote hi us row me agle reminder ka time likhte hain: (1) row pe lock (2) doosri service se user ki streak laao (network call, 10 ms) (3) reminder ka time nikaalo (4) likho, lock chhodo. Saturday subah bheed me reminder 20 minute late. DB chal raha, koi query dheemi nahi.**
+
+**Arpan:** Lock lagane ki zaroorat hi nahi. Select aur update kar lo, jaise banking me karte hain.
+
+**▸ Lock hata diya. Ravi ne ek lesson phone pe kiya, ek laptop pe. Dono ne row me 3 padha, dono ne 4 likh diya. Laptop ko kaise pata chale ki row badal chuki?**
+
+**Arpan:** Phone jab change karega to bata dega. Maan lo mere paas ek register hai, maine usme kuch change kar diya. Ab koi aadmi wahi register lene aaya, to main kahunga "bhai, is register me ab changes ho gaye". Wo bolega "thank you bhai, bata diya, warna mujhe pata hi nahi padta".
+
+Ise optimistic locking kehte hain: phone ne version number badal diya, laptop ko pata chal gaya.
+
+**▸ Sirf ginti badhani ho to?**
+
+**Arpan:** Phone se aaye ya laptop se, hume bas +1 karna hai. Ek parchi rakh lo: 3 tha, 4 kiya, phir 5 kiya. Baaki sab jagah baad me update kar denge.
+
+**▸ Reminder 6 PM tha. Phone ne 8 PM likh diya. Laptop ne purana 6 PM dekh ke 7 PM nikaala, row ne mana kar diya. Ab laptop kya kare?**
+
+**Arpan:** Apna purana phaad ke phenk de. Maine library se ek book li aur 6 mahine wahi padhta raha. 6 mahine baad parchi leke gaya, wo bole "ye book to ab hum rakhte hi nahi". To parchi phaad ke phenk, library me ja, dekh nayi book kaunsi aayi, usme se le.
+
+**▸ 5 log hamesha ek saath likhne aayein, aur har baar 4 ko parchi phaadni pade?**
+
+**Arpan:** Optimistic locking iske liye thodi hai, har baar version badal jaayega. Har baar phaad ke mat phenko. Mera aur meri wife ka joint account hai: usne 1000 daale, maine 500. Bank mere 500 phaad ke thodi phenk dega. Pehle 0 tha, 1000 aaye, phir 500 aaye, total 1500, dono ke mobile me dikh gaya.
+
+Register me bhi wahi: maine likha, 5 log aaye, unhone mere neeche likh diya. Mera likha koi nahi phaadta.
+
+*Technical me:* lock pakad ke network call = baaki sab line me, isliye call lock ke bahar · "register me changes ho gaye" = version number (optimistic locking): `UPDATE ... SET version = 8 WHERE version = 7`, 0 row badli to beech me koi likh gaya · "+1" = `lessons = lessons + 1`, version bhi nahi chahiye · "phaad ke phenk, nayi dekh" = dobara padho + retry · "mere neeche likh diya" = append-only ledger (kadam 4). Takkar kabhi-kabhi ho to version, hamesha bheed ho to ledger.
+
+*Asli company:* Duolingo me yahi hua: taale ke andar network call thi, reminder 20 minute se zyada late. Version laga ke transaction ~16 ms se 1 ms ke andar aaya; nuksaan ye ki retry me kiya kaam bekaar jaata (Dec 2025). Padh: https://blog.duolingo.com/optimistic-locking/
 
 
 ████████████████████████████████████████████████

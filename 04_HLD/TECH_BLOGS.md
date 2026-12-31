@@ -28,6 +28,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 11 Docs           Figma multiplayer (3)  ·  Cloudflare Artifacts, 4 crore repo (4)
 12 Kafka          Slack job queue (1)  ·  Honeycomb leaderless (2c)  ·  Segment exactly-once (6)
                   Uber retry + DLQ (8)  ·  Canva backpressure (9)  ·  Datadog consumer (10)
+13 Banking        Duolingo optimistic locking (3e)
 14 Chat           WhatsApp 2M connections (3)  ·  Twitter Snowflake (12)
 ```
 
@@ -71,7 +72,6 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 - Groww: lag 0 par data P99 ~1.5 sec late, kyunki metric ki ghadi producer se chalti aur CDC har message pe schema check karta (~1 sec) -> schema_locked = true, ~1.54 sec se ~281 ms; wahi Groww post ("lag 0 hai to data late kaise?"): https://tech.groww.in/holding-revamp-went-live-then-reality-check-hit-hard-5574010bade0
 
 ## 13 Banking system
-- Duolingo, optimistic locking: reminder system (comeback) lesson ke baad user ki row me reminder schedule likhta; har update user ki row pe poore waqt taala (row lock) rakhta. Taale ke aadhe se zyada waqt network call me jaata (streak jaise user details laana), to baaki transaction line me khade; reminder 20 minute se zyada late, Saturday subah ki bheed me sabse bura. Fix: bina taale padho, naya schedule banao, likhte waqt row ka version milao; version badal gaya to dobara padh ke retry. Transaction ~16 ms se 1 ms ke andar, kyunki ab koi taale ka intezaar nahi karta; takkar kam thi to retry bhi kam. Nuksaan: retry me kaam bekaar jaata, aur batch na ho paane se commit load badha. Rollout feature flag se, dheere-dheere ("pessimistic ya optimistic lock? taale ke andar network call kyun nahi?") (Dec 2025): https://blog.duolingo.com/optimistic-locking/
 - GitHub 21 Oct 2018: network sirf 43 sec kata, Orchestrator ne West ke DB primary bana diye, dono coast pe alag write, wapas palatna safe nahi -> kai TB backup restore, 24 ghante 11 min degraded ("failover region cross kare to? split brain?") (Oct 2018): https://github.blog/news-insights/company-news/oct21-post-incident-analysis/
 - Shopify replica read: related query alag replica pe, lag alag, ek table me row hai doosri me nahi -> ek consistent_read_id (UUID) ka hash, hamesha wahi replica (monotonic read) ("replica lag me user ko ulta data kaise na dikhe?") (Feb 2021): https://shopify.engineering/read-consistency-database-replicas
 

@@ -193,7 +193,7 @@
 - **Notes ki kahani:** "dekhna aur kaatna ek order me".
 - **Tere notes:**
   - [Banking: "600 me do counter pe 500-500 -> dekhna aur kaatna ek order me (WHERE balance >= 500, row lock)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L40)
-  - [Banking: "lock lagao, ek-ek karke, pehle dekho phir kaato" = SELECT ... FOR UPDATE](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L227)
+  - [Banking: "lock lagao, ek-ek karke, pehle dekho phir kaato" = SELECT ... FOR UPDATE](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L228)
 
 ---
 
@@ -363,4 +363,4 @@ WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya,
 - **Iska naam:** STICKY SESSION (LB same user ko hamesha usi server pe bheje). Paise ki double-katai pe kaam NAHI: ek server pe bhi do thread; ilaaj = ROW LOCK / ATOMIC UPDATE (upar list me), jo alag server pe bhi chalta. Sticky ka asli kaam: server ki memory me padi cheez (login session) tak wahi user pahunche.
 - **Notes ki kahani:** "Netflix + UPI alag server pe -> sticky nahi; lock lagao, ek-ek karke".
 - **Tere notes:**
-  - [Banking: "Sticky bhi kar sakte ... par chhodo ... ek second me wahan bhi dono aa sakti. Lock lagao aur kaato"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L225)
+  - [Banking: "Sticky bhi kar sakte ... par chhodo ... ek second me wahan bhi dono aa sakti. Lock lagao aur kaato"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L226)
