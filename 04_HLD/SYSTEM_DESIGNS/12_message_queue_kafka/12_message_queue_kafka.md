@@ -240,6 +240,8 @@ rukega.
 **Asli naam:** consumer apna offset apne DB me bhi rakhe (external offset store), Kafka ke `__consumer_offsets` pe akela bharosa nahi; restart pe apne DB se offset padh ke wahin se (seek).
 **Asli company:** Honeycomb (Dec 2025): cleanup me brokers hate, partition bina leader, offset peeche gaye, consumer offsets wala topic bhi toota. https://www.honeycomb.io/blog/incident-report-exercises-cleanups-and-evacuations
 
+*Asli company:* LinkedIn me ek bug ne mahine bhar purana bookmark utha diya, consumer ne purani khabar sab dobara chala di (2016). Padh: https://engineering.linkedin.com/blog/2016/05/kafkaesque-days-at-linkedin--part-1
+
 ```mermaid
 flowchart TB
     subgraph LN["GATE KI LINE<br/>(partition)"]
@@ -446,6 +448,8 @@ sampatti likh ke chala jaata hai, aur baad me vasiyat mil jaati hai.
 mil jaaye = relay outbox se utha ke `acks=all` se Kafka ko bhejta, phir `sent = true`. Relay ne dobara bhej di
 to `eventId` pakad leta hai.
 
+*Asli company:* PagerDuty ka poora Kafka gira (galti se har request pe naya producer ban raha tha). Outbox tha, isliye khabar bach gayi aur baad me publish hui (2025). Padh: https://www.pagerduty.com/eng/august-28-kafka-outages-what-happened-and-how-were-improving/
+
 **Maan lo DB hi gir jaaye (outbox usi DB ki ek table hai):** outbox koi alag dabba nahi, DB gira to DB ki replica, outbox bhi usi me. **Asli naam:** outbox = DB ki table, DB ki replica.
 
 ```mermaid
@@ -523,6 +527,8 @@ check, traffic divert = fallback (doosri SMS company). DLQ sirf us khabar ke liy
 
 *Asli company:* Canva ne neeche wali service fail hone pe sab DLQ me nahi bheja: worker har message ka fail rate ginta, had se upar gaya to kam message uthata, theek hote hi wapas full speed; 32.5 ghante ki dikkat me DLQ me sirf 22 gaye (2026). Padh: https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
 
+*Asli company:* Zalando har 4xx ko kharab khabar maan leta tha. Gateway ka raasta galat tha, sahi khabar pe bhi 404 aaya, 26 minute achhi khabar DLQ me gayi. Fix: DLQ se dobara chalayi, aur achanak bahut 404 aaye to use "thodi der ki dikkat" maano (2026). Padh: https://engineering.zalando.com/posts/2026/12/fabric-event-streams.html
+
 ```mermaid
 flowchart TB
     C["Checker<br/>(consumer)"]:::card
@@ -560,6 +566,8 @@ peeche kyun ja raha hai."
 **Asli naam:** consumer lag alert (lag 1 ghante se zyada to alert).
 
 *Asli company:* Datadog ne consumer lag offset ki ginti me nahi, time me naapa: consumer har offset commit ke saath khabar aane ka time bhi likhta, to seedha dikhta kitne minute / ghante peeche hai (2025). Padh: https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions.md
+
+*Asli company:* Cloudflare me consumer atka tha par health check theek bata raha tha, kyunki wo sirf Kafka se connection dekhta. Fix: bookmark aage badh raha ya nahi, ye dekho; nahi badha to restart (2023). Padh: https://blog.cloudflare.com/intelligent-automatic-restarts-for-unhealthy-kafka-consumers/
 
 **Doosri baat:** bookmark aage mat khiskao; retention se pehle khabar kahin aur daal do, ya retention badhao.
 **Asli naam:** offset skip nahi, archive / alag topic, retention.ms.

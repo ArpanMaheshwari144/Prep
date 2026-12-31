@@ -195,6 +195,8 @@ ko alag Redis. **Maan lo Redis gira:** copy (replica); copy bhi giri to fail ope
 **Aur neeche (copy bhi giri, bheed seedha DB pe):** Redis ki copy bhi giri aur saari bheed DB pe aane lagi, to load shedding: jo link garam hain unhe pehle Redis me bharo, baaki ko thodi der roko.
 **Asli naam:** load shedding + garam keys pehle warm-up.
 
+*Asli company:* Grab me cache gadbad hui to saari read DB pe giri, retry ne aur bigaada. Fix: DB se pehle token ka budget, token na mile to turant mana, kam zaroori request DB tak jaati hi nahi (Nov 2026). Padh: https://engineering.grab.com/shared-merchant-data-service
+
 ```mermaid
 flowchart TB
     U["Har second 1 lakh log:<br/>token dikhao, pata do"]:::card
@@ -393,6 +395,8 @@ flowchart TB
 thappa. Trade-off: dhoondhne me time lagega, isliye tabhi jab sach me bahut zaroorat ho. Token me state ka chhupa code (01 = Delhi); beech ka bada bhai shuru ke 2 digit list se mila ke sahi register
 pe bheje.
 **Asli naam:** geo-partition, shard id ID ke andar, router / shard map.
+
+*Asli company:* Instagram ne bhi shard ka number ID ke andar hi rakha: 64 bit = time + shard number + ginti, alag ID server nahi, Postgres khud banata. Padh: https://instagram-engineering.com/1cf5a71e5a5c
 
 **Isi pe ek aur raasta (ring nahi, mod hi rakhna; Arpan 19-Dec):** shaadi me 800 soche, aaye 200; poora hall pehle din
 se liya to khaali hall ka kiraya. To aisa hall jiske hisse pehle se kate hain, paisa utna jitna use kiya: 200 aaye to ek

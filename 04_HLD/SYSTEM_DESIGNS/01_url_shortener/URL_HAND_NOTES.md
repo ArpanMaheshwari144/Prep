@@ -182,6 +182,8 @@ Unhe chhote register me rakh lo. Jo bhi log dekhne aa rahe, bas usi register se 
 
 *Technical me:* load shedding + garam keys pehle warm-up.
 
+*Asli company:* Grab me cache gadbad hui to saari read DB pe giri, retry ne aur bigaada. Fix: DB se pehle token ka budget, token na mile to turant mana, kam zaroori request DB tak jaati hi nahi (Nov 2026). Padh: https://engineering.grab.com/shared-merchant-data-service
+
 
 ████████████████████████████████████████████████
 
@@ -306,6 +308,8 @@ Ek bada bhai beech me baitha hai, uske paas list hai: 01 wali, 02 wali. Use bol 
 Mumbai se aaya, shuru me 01 likha, list me 01 = Delhi, to Delhi bhejo. Kahani khatam.
 
 *Technical me:* "token me state ka code" = shard key ID ke andar (shard id prefix), "bada bhai list dekh ke bheje" = router / lookup (shard map).
+
+*Asli company:* Instagram ne bhi shard ka number ID ke andar hi rakha: 64 bit = time + shard number + ginti, alag ID server nahi, Postgres khud banata. Padh: https://instagram-engineering.com/1cf5a71e5a5c
 
 
 ████████████████████████████████████████████████

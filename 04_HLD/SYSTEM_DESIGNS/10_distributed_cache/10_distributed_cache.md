@@ -255,6 +255,10 @@ Ravi dikhe, paisa nahi = eventual consistency chalegi.
 bhi hai (dheemi read purana laake likh sakti hai). Isliye peeche wala banda dono order me chahiye; kaatna fail to dobara kaato.
 **Asli naam:** write-then-invalidate, invalidation retry, pakka chahiye to version check / lock.
 
+*Asli company:* Groww me parchi DB commit se PEHLE kat rahi thi; beech ki request ne purana padh ke wahi phir rakh diya. Fix: commit ke BAAD kaato (AFTER_COMMIT). Padh: https://tech.groww.in/holding-revamp-went-live-then-reality-check-hit-hard-5574010bade0
+
+*Asli company:* RevenueCat: DB likhne se pehle parchi ki umar chhoti (~30 sec), phir DB, phir nayi parchi. Beech me gira to bhi purani 30 sec me khud khatam (2023). Padh: https://www.revenuecat.com/blog/engineering/data-caching-revenuecat.md
+
 **Maan lo cache me 1 TB, sync job ko kaise pata kaunsi key dekhni hai:** wahi jo update hui. Job ko time do: pichhle ek
 ghante me DB me jo row badli, sirf unki parchi milao. Ek saath 1 TB nahi badalta. Dikkat lage to 2-3 ghante ya ek din ka kar do.
 **Asli naam:** sirf pichhle ghante me badli row ki key ka cache theek, chhoti time window.
@@ -341,6 +345,8 @@ kadam 7, doosri parchi / app cache.)
 
 **Maan lo chhotu parchi bhar laaya, ab baaki bheed ka kya:** ek request laaye, cache bhare, phir normal traffic thoda slow wapas, warna phir gire.
 **Asli naam:** ramp-up after refill.
+
+*Asli company:* Slack me 25% cache machine khaali laut aayi. Har miss ki query DB ke har shard pe jaati thi, DB dab gaya, timeout se cache bhar hi nahi paaya. Fix: query aisi table pe jahan ek hi shard se jawab mile (2022). Padh: https://slack.engineering/slacks-incident-on-2-22-22/
 
 **Maan lo ek bot har second 10,000 aise user id maang raha jo hain hi nahi (50 crore, 70 crore, 99 crore...). Cache me kuch nahi, DB me bhi kuch nahi, cache me rakhne ko kuch nahi, to har baar seedha DB.**
 

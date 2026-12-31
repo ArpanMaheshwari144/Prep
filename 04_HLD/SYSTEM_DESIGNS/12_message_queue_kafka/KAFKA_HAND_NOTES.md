@@ -246,6 +246,8 @@ Maan le stadium me line hai, ek aadmi ruk gaya, wahin se peeche sab disturb ho g
 
 *Asli company:* Honeycomb me DR drill ke baad cleanup me brokers hate, kai partition bina leader, peeche wali copy leader bani aur offset peeche gaye; padhne wala offset ko apni progress maanta tha to atka, consumer offsets wala topic bhi toota (Dec 2025). Padh: https://www.honeycomb.io/blog/incident-report-exercises-cleanups-and-evacuations
 
+*Asli company:* LinkedIn me ek bug ne mahine bhar purana bookmark utha diya, consumer ne purani khabar sab dobara chala di (2016). Padh: https://engineering.linkedin.com/blog/2016/05/kafkaesque-days-at-linkedin--part-1
+
 
 ████████████████████████████████████████████████
 
@@ -359,6 +361,8 @@ Yahan pe outbox. Matlab wo pehle kahin likh de ki haan, main ye daal dunga. Kabh
 
 *Technical me:* "pehle kahin likh de" = outbox (hamare DB ki table; khabar order ke saath usi DB transaction me, server gire to bhi row bachi), "baap ki vasiyat, baad me mil jaaye" = relay outbox se utha ke Kafka ko bhejta hai.
 
+*Asli company:* PagerDuty ka poora Kafka gira (galti se har request pe naya producer ban raha tha). Outbox tha, isliye khabar bach gayi aur baad me publish hui (2025). Padh: https://www.pagerduty.com/eng/august-28-kafka-outages-what-happened-and-how-were-improving/
+
 **▸ Maan lo DB hi gir jaaye (outbox usi DB ki ek table hai)**
 
 **Arpan:** Kafka ko khabar bhejne ke beech me hum gir gaye, to koi dikkat nahi, khabar outbox me likhi padi hai. Outbox koi alag dabba nahi, DB ki ek table hai. DB hi gir jaaye to DB ki replica hai, wahan se chal jaayega. Yahi hai kahani.
@@ -411,6 +415,8 @@ Nahi, maan lo 10 minute kuch dikkat hai, wo 11ve minute khul sakta hai. Sab DLQ 
 
 *Asli company:* Canva ne neeche wali service fail hone pe sab DLQ me nahi bheja: worker har message ka fail rate ginta, had se upar gaya to kam message uthata, theek hote hi wapas full speed; 32.5 ghante ki dikkat me DLQ me sirf 22 gaye (2026). Padh: https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
 
+*Asli company:* Zalando har 4xx ko kharab khabar maan leta tha. Gateway ka raasta galat tha, sahi khabar pe bhi 404 aaya, 26 minute achhi khabar DLQ me gayi. Fix: DLQ se dobara chalayi, aur achanak bahut 404 aaye to use "thodi der ki dikkat" maano (2026). Padh: https://engineering.zalando.com/posts/2026/12/fabric-event-streams.html
+
 
 ████████████████████████████████████████████████
 
@@ -435,6 +441,8 @@ Wahan bheed bahut zyada hai, aur checker daalo wahan. Use itna peeche rehne hi m
 *Technical me:* "alert laga do" = consumer lag alert.
 
 *Asli company:* Datadog ne consumer lag offset ki ginti me nahi, time me naapa: consumer har offset commit ke saath khabar aane ka time bhi likhta, to seedha dikhta kitne minute / ghante peeche hai (2025). Padh: https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions.md
+
+*Asli company:* Cloudflare me consumer atka tha par health check theek bata raha tha, kyunki wo sirf Kafka se connection dekhta. Fix: bookmark aage badh raha ya nahi, ye dekho; nahi badha to restart (2023). Padh: https://blog.cloudflare.com/intelligent-automatic-restarts-for-unhealthy-kafka-consumers/
 
 **▸ Maan lo alert ke baad bhi peeche hi rahe**
 

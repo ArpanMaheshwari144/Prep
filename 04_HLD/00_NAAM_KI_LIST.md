@@ -28,10 +28,10 @@
 - **Notes ki kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
 - **Tere notes:**
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
-  - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L260)
+  - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L262)
   - [News: "har site ka circuit breaker"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L145)
-  - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L408)
-  - [BMS: "doosra PSP"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md?plain=1#L324)
+  - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L412)
+  - [BMS: "doosra PSP"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md?plain=1#L326)
 
 <br>
 
@@ -61,7 +61,7 @@
   - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L203)
   - [Stock: "chaabi ka taala, wahi chaabi dobara = nikal"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L143)
   - [Uber: "ID jodna bas, sab me ID jodna"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L253)
-  - [Kafka: "pakki id, dobara aaye to phenko" (idempotent consumer)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L324)
+  - [Kafka: "pakki id, dobara aaye to phenko" (idempotent consumer)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L326)
 
 <br>
 
@@ -99,7 +99,7 @@
 - **Interview me ek line:** "After a few retries, I move the bad message to a dead letter queue, so one bad message doesn't block the rest. We check it later."
 - **OUTBOX se farak:** outbox = khabar BHEJNE SE PEHLE na khoye. DLQ = khabar PAHUNCHNE KE BAAD line na roke.
 - **Tere notes:**
-  - [Kafka: "bouncer use nikaale, DLQ me daal ke investigate karo"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L387)
+  - [Kafka: "bouncer use nikaale, DLQ me daal ke investigate karo"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L391)
   - [Notification: "galat number = DLQ"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L52)
 
 <br>
@@ -123,7 +123,7 @@
 - **Tera jawab:** gol dabbe me khada kar do. Insaanon ki gol zanjeer, naya aadmi beech me aaye to sirf aas-paas ke do hilte, poori zanjeer nahi.
 - **Iska naam:** CONSISTENT HASHING.
 - **Tere notes:**
-  - [URL: "10vi almari, mod se sab badle, gol chakkar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L260)
+  - [URL: "10vi almari, mod se sab badle, gol chakkar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L262)
 
 <br>
 
@@ -136,7 +136,7 @@
 - **LOAD SHEDDING se mat milana (naam milta-julta):** SHARDS = TUKDE, DATA bantta hai (shaadi ka hall). SHEDDING = PHENKNA, REQUEST jaati hai (sale ka din, upar list me).
 - **Notes ki kahani:** "shaadi ka hall: hisse pehle se kate, jitna use utna paisa".
 - **Tere notes:**
-  - [URL: "Shaadi me 800 soche the, aaye 200 ... hall jiske hisse pehle se kate hain"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L268)
+  - [URL: "Shaadi me 800 soche the, aaye 200 ... hall jiske hisse pehle se kate hain"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L270)
 
 <br>
 
@@ -308,7 +308,7 @@ WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya,
 - **Iska naam:** SHARDING (data ke tukde alag machine pe, hash se tay: same link hamesha usi tukde pe). Ring wala tareeka = CONSISTENT HASHING (upar list me). Interview me pehle "sharding" bolo, phir "Cassandra ye ring se karta".
 - **Notes ki kahani:** "90 TB, ek almari me nahi -> tukde, hash se baanto".
 - **Tere notes:**
-  - [URL: "90 TB ... 10 TB ke 9 tukde, hash se baant do, same aaye to usi tukde pe" (sharding)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L248)
+  - [URL: "90 TB ... 10 TB ke 9 tukde, hash se baant do, same aaye to usi tukde pe" (sharding)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L250)
 
 ---
 
@@ -341,7 +341,7 @@ WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya,
 - **Iska naam:** SAGA = har kadam ka ULTA kadam (compensating action): ICICI FAILED -> wallet me 500 wapas + ledger me ulti line. 2PC (TWO-PHASE COMMIT) = pehle "taiyaar?" (prepare), sab haan bolein tabhi "karo" (commit); ek dheema / gira to sab ruke (blocking). Bahar ka bank hamare "taiyaar?" ka jawab deta bhi nahi, isliye payment me SAGA.
 - **Notes ki kahani:** "wallet se kata, ICICI ne FAILED bola -> sab ulta" + "slow dost se mera paper chhoota (2PC nahi)".
 - **Tere notes:**
-  - [Payment: "Alag-alag server hain to saga hi hamare paas hai"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L319)
+  - [Payment: "Alag-alag server hain to saga hi hamare paas hai"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L321)
 
 ---
 
@@ -352,7 +352,7 @@ WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya,
 - **Iska naam:** WRITE-THROUGH (update on write): score DB me likhte hi parchi pe bhi naya likho, TTL ke bharose nahi. TTL = sirf backup / kam badalne wali cheez (profile).
 - **Notes ki kahani:** "score badla to chhotu turant jaake parchi pe naya score likh de, umar ke bharose nahi".
 - **Tere notes:**
-  - [Cache: "Score har ball badalta ... chhotu turant jaake parchi pe naya score likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md?plain=1#L252)
+  - [Cache: "Score har ball badalta ... chhotu turant jaake parchi pe naya score likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md?plain=1#L256)
 
 ---
 

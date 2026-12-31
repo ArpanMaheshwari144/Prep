@@ -208,6 +208,8 @@ server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
 
 *Asli company:* Stripe me client har charge ke saath Idempotency-Key bhejta, retry pe wahi key; server pehle kar chuka ho to wahi purana result lauta deta, paisa ek hi baar katta. Retry 2^n backoff + jitter ke saath, taaki gire server pe sab ek saath na toot padein (2017). Padh: https://stripe.com/blog/idempotency
 
+*Asli company:* Shopify me key utni der tak unique jitni der retry ho sakta (aam taur pe 24 ghante). Random UUID ki jagah ULID: shuru me time hota, to nayi key index ke aakhir me judti; ek system me INSERT 50% tez (2022). Padh: https://shopify.engineering/building-resilient-payment-systems
+
 **▸ Maan lo ek hi key ki do request bilkul ek saath pahunchi**
 
 **Arpan:** Key client banayega, server nahi. Do request ek saath aayi to DB atomic constraint lenge: check then act, ek waqt me ek hi key process hogi. Wo key DB me pehle se hai to doosri process hi nahi hogi.

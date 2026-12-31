@@ -230,6 +230,8 @@ reject kar dega. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 
 *Asli company:* Stripe me client har charge ke saath Idempotency-Key bhejta, retry pe wahi key; server pehle kar chuka ho to wahi purana result lauta deta, paisa ek hi baar katta. Retry 2^n backoff + jitter ke saath, taaki gire server pe sab ek saath na toot padein (2017). Padh: https://stripe.com/blog/idempotency
 
+*Asli company:* Shopify me key utni der tak unique jitni der retry ho sakta (aam taur pe 24 ghante). Random UUID ki jagah ULID: shuru me time hota, to nayi key index ke aakhir me judti; ek system me INSERT 50% tez (2022). Padh: https://shopify.engineering/building-resilient-payment-systems
+
 **Maan lo ek key ki do request ek saath:** key client banaye; DB atomic constraint, check then act, ek key ek hi baar process.
 
 **Maan lo ek wallet se do ALAG payment ek saath (balance 600, Netflix 500 + UPI 500, alag key):** key alag hai to unique constraint nahi rokega. Arpan (banking kadam 3, wahi dikkat): "dekhna aur kaatna ek hi order me; jisne pehle 600 dekha wo pehle kaat de, ab 100 bache, doosre ko 600 dikhne nahi chahiye." = ek query me check + kaato (`balance - 500 WHERE balance >= 500`), row lock.

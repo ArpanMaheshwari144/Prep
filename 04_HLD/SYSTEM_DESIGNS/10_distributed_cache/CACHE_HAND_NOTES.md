@@ -209,6 +209,10 @@ Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai
 
 *Technical me:* "pehle DB phir kaato" = write-then-invalidate, "kaatna fail to dobara" = invalidation retry, "pakka chahiye" = version check / lock.
 
+*Asli company:* Groww me parchi DB commit se PEHLE kat rahi thi; beech ki request ne purana padh ke wahi phir rakh diya. Fix: commit ke BAAD kaato (AFTER_COMMIT). Padh: https://tech.groww.in/holding-revamp-went-live-then-reality-check-hit-hard-5574010bade0
+
+*Asli company:* RevenueCat: DB likhne se pehle parchi ki umar chhoti (~30 sec), phir DB, phir nayi parchi. Beech me gira to bhi purani 30 sec me khud khatam (2023). Padh: https://www.revenuecat.com/blog/engineering/data-caching-revenuecat.md
+
 **▸ Maan lo cache me 1 TB, crore-on key. Sync job ko kaise pata kaunsi key check karni hai? Har key roz DB se milana sambhav nahi.**
 
 **Arpan:** Wahi key dekho jo update hui, baaki se lena-dena nahi. Ek saath 1 TB update nahi hota. Sync job ko time de do: pichhle ek ghante me kaunsi row update hui, sirf unki parchi DB se milao. Phir agla ghanta. Dikkat lage to 2-3 ghante ya ek din ka kar do.
@@ -274,6 +278,8 @@ DB theek hua, chhotu dobara gaya, nayi jaankari Redis me daali, local ka TTL kha
 **Arpan:** Ek thread andar bhejo, ek request jaaye, laaye, return kare, hum use cache kar denge; phir dobara normal traffic bhejenge, par thoda slow, ekdum se nahi, warna wo dobara gir bhi sakta hai.
 
 *Technical me:* refill ke baad traffic dheere-dheere wapas (ramp-up / warm-up), ek saath nahi.
+
+*Asli company:* Slack me 25% cache machine khaali laut aayi. Har miss ki query DB ke har shard pe jaati thi, DB dab gaya, timeout se cache bhar hi nahi paaya. Fix: query aisi table pe jahan ek hi shard se jawab mile (2022). Padh: https://slack.engineering/slacks-incident-on-2-22-22/
 
 **▸ Maan lo ek bot har second 10,000 aise user id maang raha jo hain hi nahi (50 crore, 70 crore, 99 crore...). Cache me kuch nahi, DB me bhi kuch nahi, cache me rakhne ko kuch nahi, to har baar seedha DB.**
 

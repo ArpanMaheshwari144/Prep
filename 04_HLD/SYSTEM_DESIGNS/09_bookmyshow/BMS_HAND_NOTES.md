@@ -228,6 +228,8 @@ Aur wo line me lago: "le bhai, ye teri parchi, tu jaayega, phir agla number tera
 
 *Technical me:* "counter / server badha de" = machine badhana, "dekhne wale ki alag diary" = read replica, "capacity jitne andar, baaki line me" = virtual queue (waiting room), "ye teri parchi, agla number tera" = token.
 
+*Asli company:* Shopify pe ek badi sale (2016) ne poora DB shard gira diya, usi shard ki baaki dukaanein bhi band. Fix: load balancer pe hi checkout ki had, bache logon ko error nahi, line wala page (2017). Padh: https://shopify.engineering/surviving-flashes-of-high-write-traffic-using-scriptable-load-balancers-part-i
+
 **▸ Arpan ka doosra jawab (ek saath aane hi mat do, booking pehle se khol do) (Arpan)** Hum bolte hain ek saath traffic aayega, par aajkal log smart ho gaye, ek saath traffic aane hi nahi dete.
 
 Badi film aa rahi hai, mahina bhar baaki hai, par uske ticket pehle hi khul gaye, taaki saare user ek saath na aayein, dheere-dheere apni-apni seat book kar lein.

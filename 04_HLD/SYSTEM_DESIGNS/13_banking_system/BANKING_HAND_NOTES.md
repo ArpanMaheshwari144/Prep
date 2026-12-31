@@ -255,6 +255,8 @@ Register me bhi wahi: maine likha, 5 log aaye, unhone mere neeche likh diya. Mer
 
 *Asli company:* Duolingo me yahi hua: taale ke andar network call thi, reminder 20 minute se zyada late. Version laga ke transaction ~16 ms se 1 ms ke andar aaya; nuksaan ye ki retry me kiya kaam bekaar jaata (Dec 2025). Padh: https://blog.duolingo.com/optimistic-locking/
 
+*Asli company:* GitHub me bhi yahi galti: pehle DB me write, phir kai second ka lookup, tab tak DB connection pakda raha, pool bhar gaya, ~43% merge fail. Fix: lookup write se PEHLE (Oct 2026). Padh: https://github.blog/news-insights/company-news/github-availability-report-october-2026/
+
 
 ████████████████████████████████████████████████
 
@@ -561,6 +563,8 @@ Frankfurt me koi Rahul ke khaate se paisa nikaale to Frankfurt apni request Mumb
 Usi waqt Frankfurt ne request bheji, Mumbai ne kaha "0 hai, mat nikalne de, koi Mumbai me nikaal ke le gaya".
 
 *Technical me:* "do branch, dono likh sakti, raat ko milaan" = multi-leader replication, "har baar phone karke milao" = synchronous replication (dheema, line tooti to atka), "jahan khaata khula, wahi har kaam kare, baaki request aage bhejein" = write affinity / home region, "raat ko dono mile, -1000" = write conflict (business rule ka takraav).
+
+*Asli company:* GitHub me do shehar ke beech network sirf 43 second kata, doosre shehar ka DB bhi primary ban gaya, dono jagah alag likhai ho gayi. Wapas ek karne me 24 ghante lage (Oct 2018). Padh: https://github.blog/news-insights/company-news/oct21-post-incident-analysis/
 
 &nbsp;
 

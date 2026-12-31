@@ -254,6 +254,8 @@ jitne andar baaki line me = virtual queue (waiting room), ye teri parchi agla nu
 sirf dikhata hai, faisla primary ki query karti hai. Server badhane se line wala kaam nahi hota, kyunki jhagda seat ki
 chand rows pe hai, ek row ek hi jagah lock hoti hai; bheed ko register tak pahunchne se pehle hi rokna padta hai.
 
+*Asli company:* Shopify pe ek badi sale (2016) ne poora DB shard gira diya, usi shard ki baaki dukaanein bhi band. Fix: load balancer pe hi checkout ki had, bache logon ko error nahi, line wala page (2017). Padh: https://shopify.engineering/surviving-flashes-of-high-write-traffic-using-scriptable-load-balancers-part-i
+
 **Aur neeche (seat sirf dekhne wale bahut):** Bahut log sirf seat dekhte hain, book nahi karte; unke liye DB pe jaane ka matlab nahi, seat Redis se dikhao. Seat book hui to Redis se hata do, peeche job map saaf karti rahe. Job band ho to bhi dikkat nahi, shart query me hai (hold_until <= now), job bas map saaf karti. Redis sirf dekhne ke liye, faisla hamesha SQL ka: Ravi ko Redis me seat khaali dikh gayi tab bhi kadam 3 wali query chalegi aur SQL bolega seat book ho chuki.
 **Asli naam:** seat map Redis cache (book pe hatao + sync job), sach = SQL, faisla conditional UPDATE.
 
