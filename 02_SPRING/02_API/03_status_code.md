@@ -1,5 +1,30 @@
 # Status code: galti kiski hai?
 
+## DSA wale chaar (pehle ye)
+
+Phone ne kuch maanga, server jawab ke upar ek number likh deta hai. Ye number Spring khud likhta hai, method dekh ke.
+
+```
+         server pe                      Binary Search me
+400      input hi galat                 Invalid Testcase (k = 0, constraint 1 <= k)     code chala hi nahi
+404      mila nahi                      return -1
+200      mil gaya                       return mid
+500      code phat gaya                 segmentation fault
+```
+
+**400 ya 500, farak kaise?** DSU me node 1 se n the, `parent` ka size `n` rakha, code phat gaya. Input bilkul sahi tha, galti hamare code ki. Wo **500** hai. `k = 0` diya hota to galti bhejne wale ki, wo **400**.
+
+| Test me dikha | Matlab | Kya chhoota |
+|---|---|---|
+| expected 200, but was 500 | beech me phat gaya | log me line number, wahi line |
+| expected 404, but was 500 | "mila nahi" wala `if` likha hi nahi | `if (u == null)`, yaani `.orElseThrow(...)` |
+| expected 400, but was 200 | galat input andar ghus gaya | constraint (`@NotBlank`, `@Min`) ya `@Valid` |
+
+```java
+repo.findById(999).orElseThrow(...)     // mila to do, nahi mila to 404      chhota sa if else
+repo.findById(999).orElse(null)         // null de diya, aage u.getName() pe phata      500
+```
+
 ## Toll ki kahani
 
 Gaadi toll pe aayi:
