@@ -25,6 +25,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 02 Rate limiter   Honeybadger load shedding (9)  ·  GitHub Redis limiter (11)  ·  Stripe 4 limiter (12)
 03 Twitter        Twitter Snowflake (7)  ·  Shopify cursor pagination (18)
 06 Payment        Airbnb Orpheus (4)  ·  Stripe idempotency key (4d)  ·  Shopify resilient payments, ULID (4d)
+                  Autumn, balance Redis se Kafka (12)
 09 BookMyShow     Shopify flash sale, line wala page (4)
 10 Cache          Uber CacheFront (5)  ·  Groww ETag, commit ke baad kaato (5c)  ·  RevenueCat (5c)
                   Facebook memcache leases (6)  ·  Slack 2-22-22, cache khaali (6f)
@@ -63,7 +64,6 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 - Kafka docs, design wala hissa (Kafka khud kuch nahi karta, padhne wala commit karta): https://kafka.apache.org/documentation/#design
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
-- Autumn: credit balance Redis write-behind me; flush se pehle grant aaya to 30 credit ka usage gayab, aur Redis primary + replica dono gire to 40 GB balance gaya -> customer hash = Kafka partition, ek partition ek worker, log hi sach; p99 108 ms se 22 ms ("paisa write-behind cache me rakhoge to?") (Nov 2026): https://useautumn.com/blog/moving-credit-deductions-off-redis-and-onto-kafka
 - Zapier outbox: har pod pe SQLite outbox, turant SQLITE_BUSY (SQLite me ek waqt ek writer) -> WAL + pod me 50 file, hash se chuno; peak ~15,000 event/sec ("outbox DB me ya local? ek writer ki dikkat?") (Mar 2026): https://zapier.com/blog/lessons-from-using-outbox-pattern-at-scale
 
 ## 13 Banking system

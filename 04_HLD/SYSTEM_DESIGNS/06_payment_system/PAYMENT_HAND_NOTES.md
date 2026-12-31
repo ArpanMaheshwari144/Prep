@@ -58,6 +58,7 @@ saath me:
  10  Diwali 3,000 / sec, ek register       ->  register ke tukde, har tukda apna likhe (shard)
  10b Diwali pe sab pe pel                  ->  LB + server badhao, padhai read replica pe
  11  wallet tukda 1 me, dukaan tukda 3 me  ->  ladka diary le ke jaaye (saga do shard ke beech)
+ 12  balance Redis me, Redis gira          ->  sach DB; bheed pe parchi me likho, baad me jodo (Kafka + batch)
 ```
 
 **11 kadam asal me 3 baatein (bolte waqt yahi teen):**
@@ -332,6 +333,31 @@ Us register ko kaat do, chhote-chhote tukde kar do. "Le bhai, tu yahan likh, tu 
 Apne office se ek ladka pakdunga: "ye 500 mera hai, us tukde me jaana hai, use de ke aa ja, aur jo hua mujhe aake bata." Saath me ek diary rakh, usme likh "ye 500 Arpan ne diye, is tukde me dene hain". Beech me koi dikkat aaye to diary me likhta jaaye kya-kya hua. Hisaab poora hua to theek, nahi to wapas aake mere paise de dega.
 
 *Technical me:* "ladka 500 le ke us tukde me" = saga do shard ke beech, "diary" = saga ka har kadam likha (beech ka khaata, hold), "wapas aake paise de dega" = fail pe ulta kadam.
+
+
+████████████████████████████████████████████████
+
+**12. Wallet ka balance Redis me rakha, har payment wahin se kaato. Har 5 minute me ek chhotu DB me likhta hai. Ravi ke 1000 the, 600 kharch kiye, likhne se pehle Redis gir gaya. Balance DB se uthaya to phir 1000.**
+
+**▸ Arpan ka jawab**
+
+Redis to bas cache hai, source of truth DB hai. IPL ka score Redis me chal jaata hai, paisa nahi. Request aayi to Redis saaf karo, DB update karo, phir DB se laake Redis me rakho. Redis gira to DB se utha lega. Dekhne walon ke liye Redis bahut hai, upar se chhota TTL, 30 second.
+
+*Technical me:* "Redis me kaato, DB me baad me" = write-behind, paise ke liye mana · "Redis saaf, DB, phir Redis" = cache invalidation (Cache kadam 5), sach = DB.
+
+**▸ Diwali sale, 1 second me 50,000 payment. Har payment seedha DB pe, DB itna nahi likh paata.**
+
+**Arpan:** Har baar DB me kyun likhna? Ek aadmi ne mere paas 1 lakh rakhe hain aur har ghante aake 1,000 maangta hai. Main har baar thodi jodunga, rough register me likh lunga. 5-6 ghante baad joda, 25,000 nikle, ek baar me 25,000 update. User ko gola kyun ghumana: parchi me likho, "paise kat gaye", aage badho. Tally raat me.
+
+*Technical me:* "rough register" = append-only log, disk pe (Kafka): parchi likh gayi tabhi "ho gaya" bolo · "ek baar me 25,000" = batch update, DB peeche-peeche.
+
+**▸ Balance raat ko jodoge to 10,000 wala 4,000 teen baar le jaayega.**
+
+**Arpan:** Bagal me likhte jao kitne bache: 10,000 the, itne le gaya, itne bache. FASTag jaisa: toll har gaadi pe bank se nahi poochhta, bank ka server band ho to line lag jaayegi. Pehle se list sab toll ko baant do.
+
+*Technical me:* "bagal me kitne bache" = chalta balance; ek customer ka hisaab ek hi banda rakhe (customer id = Kafka partition key), to do parchi ek saath nahi kat-ti; banda gira to naya banda parchi dobara padh ke balance bana le · FASTag = low balance / blacklist wale tag ki list har 10 minute me toll ke server pe (NPCI NETC). List thodi purani ho to chhota nuksaan chalega; bade paise pe nahi.
+
+*Asli company:* Autumn (roz 43 crore request) ne balance Redis me rakha tha, DB me baad me. Redis ki dono copy giri, 40 GB balance gaya. Ab har customer ek Kafka partition, uska ek worker balance memory me rakhta, pehle Kafka me likhta, DB batch me; p99 108 ms se 22 ms. Keemat: ek customer ki bheed apne hi peeche line me (Nov 2026). Padh: https://useautumn.com/blog/moving-credit-deductions-off-redis-and-onto-kafka
 
 &nbsp;
 

@@ -69,6 +69,7 @@ saath me:
  10  Diwali 3,000 / sec, ek register       ->  register ke tukde, har tukda apna likhe (shard)
  10b Diwali pe sab pe pel                  ->  LB + server badhao, padhai read replica pe
  11  wallet tukda 1 me, dukaan tukda 3 me  ->  ladka diary le ke jaaye (saga do shard ke beech)
+ 12  balance Redis me, Redis gira          ->  sach DB; bheed pe parchi me likho, baad me jodo (Kafka + batch)
 ```
 
 Arpan: PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
@@ -497,6 +498,52 @@ flowchart TB
     classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style OL fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 12. Balance Redis me tha, Redis gira, kharcha gayab (parchi me likho, baad me jodo)
+
+Wallet ka balance Redis me rakha, har payment wahin se kaato. Har 5 minute me ek chhotu DB me likhta hai. Ravi ke 1000
+the, 600 kharch kiye, likhne se pehle Redis gir gaya. Balance DB se uthaya to phir 1000.
+
+**Arpan:** Redis to bas cache hai, source of truth DB hai. IPL ka score Redis me chal jaata hai, paisa nahi. Request aayi to Redis saaf karo, DB update karo, phir DB se laake Redis me rakho. Redis gira to DB se utha lega. Dekhne walon ke liye Redis bahut hai, upar se chhota TTL, 30 second.
+
+**Asli naam:** Redis me kaato, DB me baad me = write-behind, paise ke liye mana · Redis saaf, DB, phir Redis = cache invalidation, sach = DB.
+
+**Diwali sale, 1 second me 50,000 payment. Har payment seedha DB pe, DB itna nahi likh paata:**
+
+**Arpan:** Har baar DB me kyun likhna? Ek aadmi ne mere paas 1 lakh rakhe hain aur har ghante aake 1,000 maangta hai. Main har baar thodi jodunga, rough register me likh lunga. 5-6 ghante baad joda, 25,000 nikle, ek baar me 25,000 update. User ko gola kyun ghumana: parchi me likho, "paise kat gaye", aage badho. Tally raat me.
+
+**Asli naam:** rough register = append-only log, disk pe (Kafka): parchi likh gayi tabhi "ho gaya" bolo · ek baar me 25,000 = batch update, DB peeche-peeche.
+
+**Balance raat ko jodoge to 10,000 wala 4,000 teen baar le jaayega:**
+
+**Arpan:** Bagal me likhte jao kitne bache: 10,000 the, itne le gaya, itne bache. FASTag jaisa: toll har gaadi pe bank se nahi poochhta, bank ka server band ho to line lag jaayegi. Pehle se list sab toll ko baant do.
+
+**Asli naam:** bagal me kitne bache = chalta balance; ek customer ka hisaab ek hi banda rakhe (customer id = Kafka partition key), to do parchi ek saath nahi kat-ti; banda gira to naya banda parchi dobara padh ke balance bana le · FASTag = low balance / blacklist wale tag ki list har 10 minute me toll ke server pe (NPCI NETC). List thodi purani ho to chhota nuksaan chalega; bade paise pe nahi.
+
+*Asli company:* Autumn (roz 43 crore request) ne balance Redis me rakha tha, DB me baad me. Redis ki dono copy giri, 40 GB balance gaya. Ab har customer ek Kafka partition, uska ek worker balance memory me rakhta, pehle Kafka me likhta, DB batch me; p99 108 ms se 22 ms. Keemat: ek customer ki bheed apne hi peeche line me (Nov 2026). Padh: https://useautumn.com/blog/moving-credit-deductions-off-redis-and-onto-kafka
+
+```mermaid
+flowchart TB
+    P["Pay dabaya"]:::card
+    subgraph W["EK CUSTOMER = EK BANDA"]
+        B{"Bagal me likha:<br/>kitne bache?"}:::pill
+        L[("Rough register me line<br/>(Kafka, disk pe)")]:::pill
+    end
+    OK["Paise kat gaye, aage badho"]:::good
+    X["Kam hain: mana"]:::bad
+    D[("DB: ek baar me jod ke<br/>(batch)")]:::card
+    P --> B
+    B --> L
+    B -.-> X
+    L --> OK
+    L -.-> D
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+    style W fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
 ---
