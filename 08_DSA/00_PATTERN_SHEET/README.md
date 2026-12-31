@@ -22,6 +22,26 @@
 > doosre example pe milao             ek me ittefaq bhi ho sakta hai
 > ```
 
-**5. Test fail?** Sabse chhota input dekho: n = 1, 2, 3.
+> [!CAUTION]
+> $\color{red}{\Large\textbf{5. CODE PHATA? SABSE BADA INDEX DEKHO}}$
+>
+> ```
+> size 5   ->   index 0 1 2 3 4          index 5 chhua = phata
+> size = sabse bada index + 1
+>
+> arr[i + 1]                             loop n - 1 se pehle ruke
+> arr[i - 1]                             i = 0 pe phatega
+> node 1 se n                            size n + 1
+> row aur col ek hi array me             size = maxRow + maxCol + 2
+> st.top(), q.front()                    pehle empty dekho
+> ```
+>
+> Shak ho to size thoda bada le lo (`n + 5`), khaali dabba nuksaan nahi karta. Bas ginti wala loop asli n tak hi.
+
+**6. Test fail?** Sabse chhota input dekho: n = 1, 2, 3.
+
+---
+
+**SHEET:** [00 Sorting](00_SORTING.md) · [01 Two Pointer](01_TWO_POINTER.md) · [02 Sliding Window](02_SLIDING_WINDOW.md) · [03 Hashing](03_HASHING.md) · [04 Prefix Sum](04_PREFIX_SUM.md) · [05 Matrix](05_MATRIX.md) · [06 Stack](06_STACK.md) · [07 Binary Search](07_BINARY_SEARCH.md) · [08 Linked List](08_LINKED_LIST.md) · [09 Design](09_DESIGN.md) · [10 Kadane](10_KADANE.md) · [11 Bit](11_BIT_MANIPULATION.md) · [12 Trees](12_TREES.md) · [13 Graphs](13_GRAPHS.md) · [14 Heap](14_HEAP.md) · [15 Intervals](15_INTERVALS.md) · [16 Backtracking](16_BACKTRACKING.md) · [17 DP](17_DP.md) · [18 Greedy](18_GREEDY.md)
 
 Aur chahiye: [BRUTE](00_SHURUAAT/02_BRUTE.md) · [TRICKS](00_SHURUAAT/03_TRICKS.md) · [OA SYNTAX](00_SHURUAAT/04_JAVA_SYNTAX_OA.md) · [Lambi wali](00_SHURUAAT/01_SHURU.md)

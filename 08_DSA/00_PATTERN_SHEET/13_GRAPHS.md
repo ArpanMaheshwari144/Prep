@@ -60,6 +60,7 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 | jude hue SAME group me, edge ek-ek aati | DSU | DSU, Provinces |
 | faltu edge / kaunsi edge ne chakkar banaya | DSU, jodne se pehle leader dekho | Redundant Connection |
 | sab jodne me kitni baar, naya taar nahi | DSU, faltu gino + leader - 1 | Network Connected |
+| same row ya same column = juda | DSU, row aur column khud node | Most Stones |
 | ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
 | kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
 | har khaane se sabse PAAS wala X kitni door | saare X pehle queue me, BFS | 01 Matrix |
@@ -888,7 +889,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-# PARIVAAR 5: DSU (20 se 23)
+# PARIVAAR 5: DSU (20 se 24)
 
 ## 20. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
@@ -1041,3 +1042,48 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 ```
 
 [CODE](../13_GRAPHS/05_DSU/04_make_network_connected.cpp)
+
+---
+
+## 24. MOST STONES REMOVED ([LC-947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/))
+
+Patthar `[row, col]` pe rakhe hain. Ek tabhi hatega jab usi row ya usi column me koi aur bacha ho. Zyada se zyada kitne hatenge?
+
+```
+Input:  [0,0] [0,2] [1,1] [2,0] [2,2]
+Output: 3
+
+        c0  c1  c2
+  r0    X   .   X           chaaron kone row / column se jude    1 tukda     1 bachega
+  r1    .   X   .           beech wala akela                     1 tukda     1 bachega
+  r2    X   .   X           5 patthar - 2 tukde = 3
+```
+
+Har tukde me aakhir me ek patthar bachta hai, baaki sab hat jaate hain.
+
+**Patthar khud node nahi, uski ROW aur COLUMN node hain.** Patthar unhe jodta hai.
+
+```
+maxRow = 2,  maxCol = 2
+
+row     0  1  2
+col     0  1  2    ->    3  4  5          + maxRow + 1, warna row 0 aur col 0 ek hi node ban jaate
+sabse bada index = 5,  to size 6
+```
+
+Upar DSU copy kar (size n + 1 wala), bas:
+
+```diff
+- DSU ds(maxRow + maxCol + 1)              + 1 chhoota to index 5 bahar, code phat jaata
+
+  har patthar pe:
+      nodeRow = it[0]
+-     nodeCol = it[1] + maxRow + 1
+      unite(nodeRow, nodeCol)
+      mp me dono daalo                     jis row / col me patthar hi nahi, wo tukda na gin jaaye
+
+  mp ke har node pe:  if (find(node) == node)  count++
+  return n - count
+```
+
+[CODE](../13_GRAPHS/05_DSU/05_most_stones_removed.cpp)
