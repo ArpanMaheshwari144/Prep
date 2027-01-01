@@ -41,6 +41,10 @@ buckets[2]  ->  | cat | 9 |  ->  | dog | 4 |  ->  NULL        do key ek hi dabbe
   int cap;                                     kitne dabbe, 16
   vector<Entry *> buckets;                     buckets[i] = us dabbe ki chain ka PEHLA node, ya nullptr
 
+  MyHashMap():
+      sz = 0,  cap = 16
+      buckets.resize(cap);                     resize nahi kiya to buckets[index] pe phatega
+
   put(key, val):
       int index = hash<string>{}(key) % cap;   hash bada number hai. % cap se 0 .. cap - 1 ke dabbe me aata
       Entry *node = new Entry(key, val);

@@ -541,6 +541,7 @@ Output: wahi shakal, par saare node naye
 unordered_map<Node *, Node *> mp;                purana -> uska naya
 
 PASS 1: saare naye node banao, next jodo
+curr = head,  newHead = NULL,  prev = NULL
 while (curr)
     Node *temp = new Node(curr->val);
     mp[curr] = temp;

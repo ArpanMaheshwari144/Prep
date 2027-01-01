@@ -894,39 +894,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 0 se n - 1 tak sabse kam time me pahunchna hai. Us sabse kam time me KITNE raaste hain? Jawab `% 1e9 + 7`.
 
-```mermaid
-graph LR
-    N0(("0<br/>time 0<br/>1 raasta"))
-    N1(("1<br/>time 1<br/>1 raasta"))
-    N2(("2<br/>time 2<br/>1 raasta"))
-    N3(("3<br/>time 1<br/>1 raasta"))
-    N4(("4<br/>time 2<br/>1 raasta"))
-    N5(("5<br/>time 3<br/>3 RAASTE"))
-    N7(("7<br/>time 4<br/>1 raasta"))
-    N6(("6<br/>time 3<br/>2 RAASTE"))
-    N8(("8<br/>time 4<br/>3 + 2 = 5"))
-
-    N0 -->|1| N1
-    N0 -->|2| N2
-    N0 -->|1| N3
-    N0 -->|2| N4
-    N1 -->|2| N5
-    N2 -->|1| N5
-    N3 -->|2| N5
-    N3 -->|3| N7
-    N3 -->|2| N6
-    N4 -->|1| N6
-    N5 -->|1| N8
-    N7 -.->|"1, mehenga"| N8
-    N6 -->|1| N8
-
-    classDef plain fill:#eef2f7,stroke:#64748b,color:#111827
-    classDef jod fill:#fde68a,stroke:#b45309,color:#111827
-    classDef ans fill:#86efac,stroke:#15803d,color:#111827
-    class N0,N1,N2,N3,N4,N7 plain
-    class N5,N6 jod
-    class N8 ans
-```
+![0 se 8 tak 4 time me 5 raaste](images/ways_to_arrive.svg)
 
 ```
 8 pe:   5 se aaya   3 + 1 = 4      pehli baar          ways = 3

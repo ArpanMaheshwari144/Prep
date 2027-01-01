@@ -123,7 +123,7 @@ Stack me JODI {price, span}.
   stack<pair<int, int>> st;                            next() ke BAHAR, warna har din khaali milega
 
   int span = 1;                                        aaj ka din khud bhi gino
-- while (!st.empty() && st.top().first <= price)       = kyun: sawaal ne BARABAR wale din bhi maange
+- while (!st.empty() && st.top().first <= price)       = kyun: 60, 60 -> 1, 2.  sirf < likha to 1, 1
       span += st.top().second;                         75 aaya: 70 ka span 2 hai (60 usi me gina hua), poora 2 jodo
       st.pop();
   st.push({price, span});

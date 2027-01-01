@@ -1,6 +1,6 @@
 # PATTERN 07: BINARY SEARCH
 
-mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 16), ya JAWAB ki: speed, capacity, din (17 se 21).
+mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 16), ya JAWAB ki: speed, capacity, din (17 se 22).
 
 ## Sawaal dekh ke pehchaan
 
@@ -501,6 +501,10 @@ kul 5  -  2 hataye  =  3
 ```
 
 Jiska end mere start ke BARABAR hai wo us pal mujhse mil leta hai, use nahi hatana. Isliye sirf 3 se CHHOTE.
+
+```
+[1,3] [3,5] [5,7]   ->   3          END me upper_bound likha to 2
+```
 
 **TEMPLATE**
 
