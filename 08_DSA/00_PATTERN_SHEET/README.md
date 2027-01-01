@@ -10,6 +10,15 @@
 | 1000 | n * n |
 | 1 lakh | n log n ya n |
 
+**EK VALUE kitni badi?** `dist`, `sum`, `dp` banane se PEHLE dekho.
+
+```
+sabse bada jod = value * n               int sirf 2 * 10^9 tak
+
+value 1000,   n 1000   ->   10^6         int,         dist me 1e9
+value 10^9,   n 200    ->   2 * 10^11    long long,   dist me LLONG_MAX   (wt aur pq bhi long long)
+```
+
 **3. Pattern dikha?** Lagao.
 
 > [!IMPORTANT]
