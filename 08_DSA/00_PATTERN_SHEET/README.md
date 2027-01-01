@@ -49,6 +49,28 @@ value 10^9,   n 200    ->   2 * 10^11    long long,   dist me LLONG_MAX   (wt au
 
 **6. Test fail?** Sabse chhota input dekho: n = 1, 2, 3.
 
+> [!TIP]
+> $\color{lightgreen}{\Large\textbf{7. ROZ KI 5 TRICKS}}$
+>
+> ```
+> BOUND           [2, 4, 4, 7, 9]
+>                 lower_bound(4) = 1     2 | 4 4 7 9     pehla >= 4
+>                 upper_bound(4) = 3     2 4 4 | 7 9     pehla >  4
+>                 4 se chhote = lower ka index = 1       4 se bade = n - upper ka index = 5 - 3 = 2
+>
+> BS KA LOOP      high = mid             while (low < high)
+>                 high = mid - 1         while (low <= high)
+>
+> BRUTE KA j      jodi  (do alag log)    j = i + 1
+>                 tukda (subarray)       j = i            akela number bhi tukda hai
+>
+> GOL GHOOMNA     a se z                 (x + 26) % 26    C++ me -2 % 26 = -2, isliye pehle + 26
+>                 ghadi (minute)         (x + 1440) % 1440
+>
+> SUBARRAY SUM    sab positive           sliding window
+>                 negative bhi           prefix + map
+> ```
+
 ---
 
 **SHEET:** [00 Sorting](00_SORTING.md) · [01 Two Pointer](01_TWO_POINTER.md) · [02 Sliding Window](02_SLIDING_WINDOW.md) · [03 Hashing](03_HASHING.md) · [04 Prefix Sum](04_PREFIX_SUM.md) · [05 Matrix](05_MATRIX.md) · [06 Stack](06_STACK.md) · [07 Binary Search](07_BINARY_SEARCH.md) · [08 Linked List](08_LINKED_LIST.md) · [09 Design](09_DESIGN.md) · [10 Kadane](10_KADANE.md) · [11 Bit](11_BIT_MANIPULATION.md) · [12 Trees](12_TREES.md) · [13 Graphs](13_GRAPHS.md) · [14 Heap](14_HEAP.md) · [15 Intervals](15_INTERVALS.md) · [16 Backtracking](16_BACKTRACKING.md) · [17 DP](17_DP.md) · [18 Greedy](18_GREEDY.md)
