@@ -2,82 +2,61 @@
 
 # **CONNECTED / COMPONENTS KI BAAT AAYI = SEEDHA GRAPH ME KOODO. AUR KAHIN NAHI.**
 
-**Sawaal me ye dikhe to graph hai:**
+| Kya maanga? | Chalo |
+|---|---|
+| kam se kam kadam / minute | [BFS](#bfs) |
+| grid me kitne tukde, kitna bada | [DFS](#dfs) |
+| pehle ye, phir wo | [TOPO](#topo) |
+| ek jagah SE sabse sasta raasta | [DIJKSTRA](#dijkstra) |
+| SABKO jodo, KUL kharcha kam | [PRIM](#prim) |
+| kaun kiske group me, faltu edge | [DSU](#dsu) |
+
+## ADJ KAISE BANEGA? Input dekho
+
+**EDGES**, jaise [Course Schedule](#course-schedule)
 
 ```
-n cheezein, naam 0 se n - 1  (ya 1 se n)
-edges / links / connections = [u, v]  ya  [u, v, cost]
-"connected", "group", "network", "sab ek doosre tak pahunch sakein"
+edges = [[0,1], [0,2], [1,3]]            har dabba = EK edge
+
+for (auto &it : edges)
+    u = it[0]                            0
+    v = it[1]                            1
+    adj[u].push_back(v)
 ```
 
-**Graph me kood gaye, ab ek aur baar padho, kya maanga:**
+**GRAPH**, jaise [Safe States](#safe-states)
 
 ```
-kitne tukde / kaunsi edge faltu / jodne me kitni baar        DSU
-sabko jodo, KUL kharcha sabse kam                            Prim
-ek jagah SE sabse sasta raasta                               Dijkstra
-kam se kam kadam / minute                                    BFS
-pehle ye, phir wo                                            indegree (topo)
+graph = [[1,2], [3], [], []]             dabba i = node i, andar uske SAARE padosi
+
+for (int i = 0; i < n; i++)              i = 0
+    for (int j = 0; j < graph[i].size(); j++)
+        adj[i].push_back(graph[i][j])    0 -> 1,  0 -> 2
 ```
 
-Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti hai isliye `vis`.
-
-**PADOSI KAHAN SE AAYENGE? (motu bhai, 29-Dec)**
+**MATRIX pe CHALNA hai**, jaise [01 Matrix](#01-matrix)
 
 ```
-edges di hain  [u, v]          adj banao          for (it : adj[node])
-graph di hai  [[1,2],[3],[]]   adj banao          for (it : adj[node])
-MATRIX pe chalna hai           adj NAHI, dirs     for (it : dirs)
+adj nahi, dirs
 
 dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}         upar, left, right, neeche
 newRow = row + it[0],  newCol = col + it[1]       pehle dekho "andar hai?", phir baaki
 ```
 
-**DONO `vector<vector<int>>` HAIN, PAR ANDAR KI CHEEZ ALAG:**
-
-```
-EDGES   [[0,1],[0,2],[1,3]]              GRAPH   [[1,2],[3],[],[]]
-
-har dabba = EK edge, hamesha 2 number    dabba i = node i, andar uske SAARE padosi (0, 1, 2 ... kitne bhi)
-ek loop                                  do loop
-
-for (it : edges)                         for i = 0 se n - 1
-    u = it[0],  v = it[1]                    for j = 0 se graph[i].size() - 1
-    adj[u].push_back(v)                          adj[i].push_back(graph[i][j])       u = i,  v = graph[i][j]
-```
-
-Jaal: Provinces me bhi matrix hai, par wahan `dirs` NAHI. Wo register hai: `[i][j] = 1` matlab i aur j jude.
-Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
-
-## Sawaal dekh ke pehchaan
-
-| Sawaal me ye dikha | Ye lagao | Sawaal |
-|---|---|---|
-| A se B pahunch sakte? | ek BFS, bahar koi loop nahi | Path Exists |
-| kitne group / kitne tukde | har andekhe pe naya traversal, count++ | Islands, Components |
-| sabse bada tukda | wahi, bas DFS ginti lautaye | Max Area |
-| do group, jude hue ALAG group me | 2 rang wala BFS | Bipartite |
-| jude hue SAME group me, edge ek-ek aati | DSU | DSU, Provinces |
-| faltu edge / kaunsi edge ne chakkar banaya | DSU, jodne se pehle leader dekho | Redundant Connection |
-| sab jodne me kitni baar, naya taar nahi | DSU, faltu gino + leader - 1 | Network Connected |
-| same row ya same column = juda | DSU, row aur column khud node | Most Stones |
-| ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
-| kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
-| har khaane se sabse PAAS wala X kitni door | saare X pehle queue me, BFS | 01 Matrix |
-| pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
-| har raasta kahin jaake rukta hai? / gol me na phase | graph ulta + indegree | Safe States |
-| sorted words diye, akshar ka order maanga | do padosi word ka pehla farak = teer, phir indegree | Alien Dictionary |
-| deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
-| sabse sasta, edge pe weight | min-heap | Dijkstra |
-| raaste ka SABSE BADA kadam sabse kam ho | Dijkstra, `+` ki jagah `max` | Minimum Effort |
-| sabse kam time me KITNE raaste | Dijkstra + `ways[]`, barabar pe jodo | Ways to Arrive |
-| sabse sasta + zyada se zyada k stop | Dijkstra, heap ki jagah queue | Cheapest Flights |
-| sabko jodo, kul kharcha minimum | Dijkstra, dist ki jagah vis + sum | Prim |
-| sirf 1 se bhara RECTANGLE | graph nahi, stack | Maximal Rectangle (06 STACK) |
-
 ---
 
+<a id="bfs"></a>
+
 # PARIVAAR 1: BFS (1 se 7)
+
+```
+A se B pahunch sakte?                     Path Exists              ek BFS, bahar koi loop nahi
+kitne group                               Components               har andekhe pe naya BFS, count++
+do group, jude hue ALAG group me          Bipartite                2 rang
+deep copy, node me neighbors              Clone Graph              map (purana -> naya)
+kam se kam kadam / minute                 Rotting, Word Ladder     level by level
+har khaane se sabse PAAS X kitni door     01 Matrix                saare X pehle queue me
+```
 
 ## 1. FIND IF PATH EXISTS IN GRAPH ([LC-1971](https://leetcode.com/problems/find-if-path-exists-in-graph/))
 
@@ -260,6 +239,8 @@ return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nah
 
 ---
 
+<a id="01-matrix"></a>
+
 ## 6. 01 MATRIX ([LC-542](https://leetcode.com/problems/01-matrix/))
 
 Grid me 0 aur 1. Har khaane ke liye batao: sabse PAAS wala 0 kitne kadam door hai? (Khaana khud 0 hai to 0.)
@@ -345,7 +326,16 @@ return 0
 
 ---
 
+<a id="dfs"></a>
+
 # PARIVAAR 2: DFS, grid pe (8 se 11)
+
+```
+kitne tukde                               Islands                  har andekhe pe naya DFS, count++
+sabse bada tukda                          Max Area                 wahi, bas DFS ginti lautaye
+ghira hua / dono kinaron tak pahunche     Surrounded, Pacific      boundary se ULTA DFS
+sirf 1 se bhara RECTANGLE                 Maximal Rectangle        graph nahi, 06 STACK
+```
 
 ## 8. NUMBER OF ISLANDS ([LC-200](https://leetcode.com/problems/number-of-islands/))
 
@@ -501,7 +491,17 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
 
 ---
 
+<a id="topo"></a>
+
 # PARIVAAR 3: TOPO, pehle ye phir wo (12 se 15)
+
+```
+pehle ye, phir wo / teer wala chakkar     Course, Build Order      indegree
+gol me na phase                           Safe States              graph ulta, phir indegree
+sorted words, akshar ka order             Alien Dictionary         pehla farak = teer, phir indegree
+```
+
+<a id="course-schedule"></a>
 
 ## 12. COURSE SCHEDULE ([LC-207](https://leetcode.com/problems/course-schedule/))
 
@@ -590,6 +590,8 @@ copy karte waqt it[1] reh gaya to 1 0 2 3 aata, sahi 0 1 2 3
 
 ---
 
+<a id="safe-states"></a>
+
 ## 14. FIND EVENTUAL SAFE STATES ([LC-802](https://leetcode.com/problems/find-eventual-safe-states/))
 
 Terminal node = jiske aage koi raasta nahi. Safe node = wahan se koi bhi raasta pakdo, terminal pe hi rukoge. Saare safe node do, chhote se bade.
@@ -615,7 +617,7 @@ ulti indegree    2  2  1  1  1  0  0       5, 6           terminal: shuru se 0
 **Upar COURSE SCHEDULE copy kar, bas:**
 
 ```
-adj banao graph se                       do loop, upar "PADOSI KAHAN SE"
+adj banao graph se                       do loop, upar "ADJ KAISE BANEGA"
 
 for (it : adj[i])
     adjRev[it].push_back(i)              teer ulta
@@ -698,7 +700,17 @@ warna                        ->  return ans    b d a c
 
 ---
 
+<a id="dijkstra"></a>
+
 # PARIVAAR 4: DIJKSTRA (16 se 21)
+
+```
+ek jagah SE sabse sasta                   Dijkstra, Network Delay  min-heap
+raaste ka SABSE BADA kadam kam ho         Minimum Effort           + ki jagah max
+zyada se zyada k stop                     Cheapest Flights         heap ki jagah queue
+SABKO jodo, KUL kharcha kam               Prim                     dist ki jagah vis + sum
+sabse kam time me KITNE raaste            Ways to Arrive           ways[], barabar pe jodo
+```
 
 ## 16. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
@@ -887,6 +899,8 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ---
 
+<a id="prim"></a>
+
 ## 20. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
@@ -997,7 +1011,17 @@ return ways[n - 1]
 
 ---
 
+<a id="dsu"></a>
+
 # PARIVAAR 5: DSU (22 se 26)
+
+```
+edge ek-ek aati, kaun kiske group me      DSU, Provinces           Provinces ka matrix register hai:
+                                                                   [i][j] = 1 matlab i aur j jude, dirs NAHI
+faltu edge / kisne chakkar banaya         Redundant                jodne se pehle leader dekho
+sab jodne me kitni baar, naya taar nahi   Network Connected        faltu gino, leader - 1
+same row ya same column = juda            Most Stones              row aur column khud node
+```
 
 ## 22. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
