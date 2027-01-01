@@ -38,9 +38,9 @@ string findOrder(vector<string> &words)
 {
     unordered_map<int, vector<int>> adj;
     vector<int> inDegree(26, 0);
-    vector<bool> exists(26, false); // ye GFG mei k tha
+    vector<bool> exists(26, false); // ye GFG me pehle k tha
 
-    // jp words mei hia unke sath khelna hia bus or koi nahi
+    // jo words me hain unhi ke saath khelna hai, aur koi nahi
     for (auto &word : words)
     {
         for (char &ch : word)
@@ -56,7 +56,7 @@ string findOrder(vector<string> &words)
         int len = min(s1.size(), s2.size());
 
         int j = 0;
-        while (j < len && s1[j] == s2[j]) // same koi dikkat nahi aage bdho
+        while (j < len && s1[j] == s2[j]) // same hai, koi dikkat nahi, aage badho
             j++;
 
         if (j < len)
@@ -75,7 +75,7 @@ string findOrder(vector<string> &words)
     queue<int> q;
     for (int i = 0; i < 26; i++)
     {
-        // q mei jayega b
+        // q me jaayega b
         if (inDegree[i] == 0 && exists[i])
         {
             q.push(i);
@@ -100,7 +100,7 @@ string findOrder(vector<string> &words)
 
     for (int i = 0; i < 26; i++)
     {
-        // iske matlab sab indegree 0 nahi cycle
+        // koi indegree 0 nahi hui, matlab cycle
         if (inDegree[i] != 0)
         {
             return "";
