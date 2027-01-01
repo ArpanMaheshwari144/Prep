@@ -716,7 +716,7 @@ sabse kam time me KITNE raaste            Ways to Arrive           ways[], barab
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
-> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (19)
+> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim
 
 ```
      4
@@ -811,7 +811,7 @@ kab pahuncha  1    0    1    2          Output: 2
 
 **Jod kyun nahi, MAX kyun?** Signal 1 aur 3 ki taraf ek saath nikla, baari-baari nahi. To poora kaam tab khatam jab **sabse aakhri** wale (4) tak pahunche, 2 second me. Jod `1 + 1 + 2 = 4` galat hai.
 
-**Upar DIJKSTRA (15) copy kar, bas:**
+**Upar DIJKSTRA copy kar, bas:**
 
 ```
 adj[u].push_back({v, w})            taar ek taraf hai, ulta wala push nahi
@@ -844,7 +844,7 @@ Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kada
 1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
 ```
 
-Upar DIJKSTRA (15) copy kar, bas:
+Upar DIJKSTRA copy kar, bas:
 
 ```
 adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
@@ -984,7 +984,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
         7 se aaya   4 + 1 = 5      mehenga, chhodo                            Output: 5
 ```
 
-**Upar DIJKSTRA (15) copy kar, bas:**
+**Upar DIJKSTRA copy kar, bas:**
 
 ```
 vector<long long> dist(n, LLONG_MAX), ways(n, 0)
