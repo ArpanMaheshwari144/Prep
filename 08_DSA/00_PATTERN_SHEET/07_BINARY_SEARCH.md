@@ -869,13 +869,24 @@ HAAN kab      hours <= h              trips >= totalTrips
 HAAN pe       high = mid - 1          high = mid - 1          same
 ```
 
-**solve**
+**TEMPLATE** (alag `solve` nahi, ginti `while` ke ANDAR)
 
 ```
-long long currentTrips = 0
-for har bus
-    currentTrips += mid / time[i]        seedha divide, ceil nahi
-return currentTrips >= totalTrips
+ans = 0,  low = 1,  high = 1e14          sab long long
+
+while (low <= high)
+    mid = low + (high - low) / 2
+
+    currentTrips = 0                     har mid pe 0 se
+    for (it : time)
+        currentTrips += mid / it         seedha divide, ceil nahi
+
+    if (currentTrips >= totalTrips)
+        ans = mid
+        high = mid - 1                   ho gaya, isse kam time me bhi hoga?
+    else
+        low = mid + 1
+return ans
 ```
 
 **ceil kyun hata?** 7 minute me 3 minute wali bus 2 chakkar **poore** karti hai. Teesra abhi raaste me hai, wo ginti me nahi.

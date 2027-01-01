@@ -603,14 +603,25 @@ total 22,  k = 3                [ ] = uthaye
  1  2  3  4 [5  6  1]           bacha 10      uthaya 12      <-- ye
 ```
 
-**TEMPLATE** (upar MAX SUM OF K hi, bas `max` ki jagah `min`, size `n - k`)
+**TEMPLATE** (do function: `minSumK` = upar MAX SUM OF K, bas `max` ki jagah `min`)
 
 ```
-total = saare card ka jod
-if (n - k == 0) return total                     saare utha liye, beech me kuch bacha hi nahi
-minSum = INT_MAX                                 min dhoondhna hai. INT_MIN reh gaya to wahi sabse kam rahega
-minSum = n - k size ki window ka sabse KAM jod
-return total - minSum
+maxScore(nums, k):
+    total = saare card ka jod
+    if (n - k == 0) return total                 saare utha liye, beech me kuch bacha hi nahi
+    minSum = minSumK(nums, n - k)                size k nahi, n - k: jo beech me BACHE
+    return total - minSum
+
+minSumK(nums, k):
+    sum = 0,  i = 0,  j = 0
+    minSum = INT_MAX                             min dhoondhna hai. INT_MIN reh gaya to wahi sabse kam rahega
+    while (j < n)
+        sum += nums[j]
+        if (j - i + 1 >= k)
+            minSum = min(minSum, sum)
+            sum -= nums[i],  i++
+        j++
+    return minSum
 ```
 
 **REDUCE X ka bhai:** dono me kinaron se uthao, beech wala dhoondho.

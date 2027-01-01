@@ -153,26 +153,22 @@ Logon ko do team me baanto, laal aur neeli. Jinke beech line hai wo ALAG team me
 **TEMPLATE**
 
 ```
-isBipartite(graph):
-    vector<int> color(m, -1)                       -1 = abhi rang nahi
+m = graph.size()
+color sab -1                                       -1 = abhi rang nahi
 
-    for (int i = 0; i < m; i++)                    har tukde pe, jaise CONNECTED COMPONENTS
-        if (color[i] == -1)
-            if (BFS(graph, color, i) == false)
-                return false                       ek bhi tukda fail, to poora false
-    return true
+for i = 0 se m - 1                                 har tukde pe, jaise CONNECTED COMPONENTS
+    if (color[i] == -1)
+        if (BFS(graph, i, color) == false)
+            return false                           ek bhi tukda fail, to poora false
+return true
 
 
-BFS(graph, &color, node):                          color & se, warna rang copy me lagega
-    queue<int> q
-    q.push(node)
-    color[node] = 0                                rang pehle do, warna padosi ka 1 - (-1) = 2 ban jaata
+BFS(graph, node, &color):                          color & se, warna rang copy me lagega
+    q.push(node),  color[node] = 0                 rang pehle do, warna padosi ka 1 - (-1) = 2 ban jaata
 
     while (!q.empty())
-        int curr = q.front()
-        q.pop()
-
-        for (auto &it : graph[curr])               adj nahi banani, graph khud padosi deta hai
+        curr = front, pop
+        for (it : graph[curr])                     adj nahi banani, graph khud padosi deta hai
             if (color[it] == -1)
                 color[it] = 1 - color[curr]        ulta rang: 0 ka 1, 1 ka 0
                 q.push(it)
@@ -664,13 +660,11 @@ ulti indegree    2  2  1  1  1  0  0       5, 6           terminal: shuru se 0
 **TEMPLATE**
 
 ```
-for (int i = 0; i < n; i++)                        STEP 1: graph se adj
-    for (int j = 0; j < graph[i].size(); j++)
-        adj[i].push_back(graph[i][j])
+adj = graph se                                     STEP 1: upar "ADJ KAISE BANEGA" ka GRAPH wala
+indegree sab 0
 
-vector<int> indegree(n, 0)                         STEP 2: teer ulta
-for (int i = 0; i < n; i++)
-    for (auto &it : adj[i])
+for i = 0 se n - 1                                 STEP 2: teer ulta
+    for (it : adj[i])
         adjRev[it].push_back(i)                    0 -> 1 tha, ab 1 -> 0
         indegree[i]++                              ulta hua to teer i ki taraf aaya
 
@@ -679,7 +673,7 @@ indegree 0 wale sab  ->  q.push                    5, 6
 while (!q.empty())                                 STEP 3: wahi COURSE SCHEDULE wala
     node = front, pop
     ans.push_back(node)
-    for (auto &it : adjRev[node])                  yahan bhi adjRev
+    for (it : adjRev[node])                        yahan bhi adjRev
         indegree[it]--
         if (indegree[it] == 0)  q.push(it)
 
@@ -802,7 +796,7 @@ Isliye queue nahi, min-heap: jo sabse sasta hai wo pehle nikle.
 
 <a id="t-dijkstra"></a>
 
-> **BAAP TEMPLATE** (aage Network Delay me yahi copy hoga, baaki chaar ki soch yahi hai)
+> **BAAP TEMPLATE** (aage Network Delay aur Ways to Arrive me yahi copy hoga, baaki teen ki soch yahi hai)
 
 ```
 for (auto &it : edges)                       u = it[0], v = it[1], w = it[2]
@@ -1066,29 +1060,21 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
         7 se aaya   4 + 1 = 5      mehenga, chhodo                            Output: 5
 ```
 
-**TEMPLATE**
+**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas:**
 
 ```
 mod = 1e9 + 7
-for (auto &it : roads)                            u = it[0], v = it[1], w = it[2]
-    adj[u].push_back({v, w})
-    adj[v].push_back({u, w})                      dono taraf
-
-pq = MIN-heap {dist, node},  dono long long
-vector<long long> dist(n, LLONG_MAX)
-vector<long long> ways(n, 0)
+pq, wt aur dist sab long long,  dist sab LLONG_MAX
+ways (long long) sab 0
 dist[0] = 0,  ways[0] = 1                         0 pe khade hain, 1 raasta
-pq.push({0, 0})
 
-while (!pq.empty())
-    long long wt, node = top, pop
-    for (auto &it : adj[node])                    it.first = padosi,  it.second = edge
-        if (wt + it.second < dist[it.first])      naya sasta raasta
-            dist[it.first] = wt + it.second
-            ways[it.first] = ways[node]           purani ginti phenko
-            pq.push({wt + it.second, it.first})
-        else if (wt + it.second == dist[it.first])
-            ways[it.first] = (ways[it.first] + ways[node]) % mod
+padosi wale for ke ANDAR:
+    if (wt + it.second < dist[it.first])          naya sasta raasta
+        dist[it.first] = wt + it.second
+        ways[it.first] = ways[node]               purani ginti phenko
+        pq.push({wt + it.second, it.first})
+    else if (wt + it.second == dist[it.first])
+        ways[it.first] = (ways[it.first] + ways[node]) % mod
                                                   + 1 nahi: 6 tak 2 raaste the, dono 8 tak aaye. + 1 se 4
                                                   push nahi, 8 heap me pehle se hai
 return ways[n - 1]

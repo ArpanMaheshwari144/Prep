@@ -216,11 +216,16 @@ Input:  [[5,10],[6,8],[1,5],[2,3],[1,10]]
 Output: 3
 ```
 
-**Upar MEETING ROOMS II copy kar, bas:**
+**Upar MEETING ROOMS II copy kar, bas pehla loop:**
 
 ```
+for (auto &it : intervals)                   start[] end[] alag nahi diye, har it = [start, end]
+    start = it[0],  end = it[1]
+    mp[start]++;
     mp[end + 1]--;                           [1,5] me 5 tak andar hi baitha hai, gaya 6 pe.
                                              Isliye [1,5] aur [5,8] alag group
+
+overlap wala hissa jaisa ka taisa            maxOverlap = kitne group
 ```
 
 Aage FLIGHT BOOKINGS me bhi yahi `end + 1`: 5 tak booking = flight 5 bhi bhari.

@@ -33,7 +33,7 @@ Output: 5        (bade se gino: 6, 5)
 **Pehchaan:** "k-va sabse bada" = k sabse bade bacha ke rakho. Jo bahar phenkna hai wo top pe chahiye,
 aur bahar CHHOTA jaata hai. Isliye MIN-heap. Ulta lagta hai, yahi yaad rakhna hai.
 
-**TEMPLATE** (yahi aage K Closest, Top K Frequent, Sort Nearly Sorted me copy hoga)
+**TEMPLATE** (yahi soch aage K Closest, Top K Frequent, Sort Nearly Sorted me: daalo, size bada to top bahar)
 
 ```diff
 - priority_queue<int, vector<int>, greater<int>> pq;       MIN-heap. Sirf priority_queue<int> = MAX-heap
@@ -75,18 +75,20 @@ Output: [[3,3], [-2,4]]        (doori: 18, 26, 20.  26 wala bahar)
 **Pehchaan:** "k sabse paas" = k sabse CHHOTI doori bachani hain, to bahar BADI doori jaaye = MAX-heap.
 Point (x, y) dekh ke grid / BFS mat socho, yahan koi grid nahi hai.
 
-**Upar KTH LARGEST copy kar, bas:**
+**TEMPLATE** (soch KTH LARGEST ki, heap ulta)
 
 ```
 priority_queue<pair<int, vector<int>>> maxHeap;          Kth Largest me MIN tha. Yahan MAX: door wala top pe
-for (int i = 0; i < points.size(); i++)      index wala loop. Neeche push aur pop-wala if isi ke andar
-maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
-                                             {doori, point}. Doori PEHLE: pair pehle hisse pe tulna karta
-                                             doori = x*x + y*y. sqrt nahi chahiye, order wahi rehta
-if (maxHeap.size() > k)
-    maxHeap.pop();
-while (maxHeap.size() > 0)                   Kth Largest me sirf top lautaya tha. Yahan heap ke saare point
-    ans.push_back(maxHeap.top().second);     second = point
+
+for i = 0 se points.size() - 1
+    x = points[i][0],  y = points[i][1]
+    maxHeap.push({x * x + y * y, points[i]});            {doori, point}. Doori PEHLE: pair pehle hisse pe tulna karta
+                                                         sqrt nahi chahiye, order wahi rehta
+    if (maxHeap.size() > k)
+        maxHeap.pop();                                   sabse door wala bahar
+
+while (maxHeap.size() > 0)                               sirf top nahi, heap ke saare point
+    ans.push_back(maxHeap.top().second);                 second = point
     maxHeap.pop();
 return ans;
 ```
@@ -108,7 +110,7 @@ Output: [1, 2]        (1 teen baar, 2 do baar, 3 ek baar)
 
 **Pehchaan:** "k sabse zyada" = Kth Largest hi, bas tulna number pe nahi, uski GINTI pe. Ginti pehle map se.
 
-**Upar KTH LARGEST copy kar, bas:**
+**TEMPLATE** (soch KTH LARGEST ki, tulna ginti pe)
 
 ```
 for (int i = 0; i < nums.size(); i++)
@@ -147,9 +149,11 @@ Output: [2, 3, 5, 6, 8, 9, 10]
 **Pehchaan:** index 0 ka sahi number zyada se zyada index k pe baitha hoga, yaani pehle k + 1 number me hi hai.
 To k + 1 ka MIN-heap rakho: uska top hamesha agla sahi number.
 
-**Upar KTH LARGEST copy kar, bas:**
+**TEMPLATE** (heap wahi KTH LARGEST wala MIN-heap)
 
 ```
+pq = MIN-heap
+
 for (int i = 0; i < arr.size(); i++)
     pq.push(arr[i]);
     if (pq.size() > k + 1)                   k ki jagah k + 1

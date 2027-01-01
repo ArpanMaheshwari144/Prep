@@ -333,20 +333,23 @@ Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
 **Pehchaan:** Output me `[1,2,3]` aur `[2,1,3]` dono hain = order matter karta hai.
 `[2,1,3]` me 2 ke baad peeche wala 1 aaya, to loop index se nahi, har baar 0 se.
 
-**Upar SUBSETS copy kar, bas:**
+**TEMPLATE** (soch SUBSETS ki, `index` ki jagah `used`)
 
 ```
-if (temp.size() == nums.size()) { ans.push_back(temp); return; }     sirf poori lambai pe likho
-for (int i = 0; i < nums.size(); i++)        index ki jagah 0: har jagah koi bhi number aa sakta
-    if (used[i]) continue;                   0 se chalne pe wahi number dobara na aaye, isliye used
-    temp.push_back(nums[i]);
-    used[i] = true;
-    solve(nums, temp, used, ans);            na i, na i + 1: agli call bhi 0 se hi chalegi
-    temp.pop_back();
-    used[i] = false;                         lete waqt do kaam kiye the, wapas bhi dono.
+solve(nums, ans, temp, used):                index hai hi nahi
+    if (temp.size() == nums.size()) { ans.push_back(temp); return; }     sirf poori lambai pe likho
+
+    for (int i = 0; i < nums.size(); i++)    index ki jagah 0: har jagah koi bhi number aa sakta
+        if (used[i]) continue;               0 se chalne pe wahi number dobara na aaye, isliye used
+        used[i] = true;
+        temp.push_back(nums[i]);
+        solve(nums, ans, temp, used);        na i, na i + 1: agli call bhi 0 se hi chalegi
+        temp.pop_back();
+        used[i] = false;                     lete waqt do kaam kiye the, wapas bhi dono.
                                              Ye bhoole to 1 hamesha ke liye band, [2,1,3] kabhi nahi banta
 permute me:
     vector<bool> used(nums.size(), false);   temp ki tarah BAHAR banao, & se bhejo
+    solve(nums, ans, temp, used);
 ```
 
 ```
@@ -382,9 +385,12 @@ Output: [["a","a","b"],["aa","b"]]
 **Pehchaan:** "SAARE tareeke" + string ke tukde = Subsets hi, bas har chakkar me number nahi, ek TUKDA uthta hai.
 Pehla tukda "a" ho, "aa" ho ya "aab", pehle se nahi pata, isliye loop har lambai try karta.
 
-**Upar SUBSETS copy kar, bas:**
+**TEMPLATE** (soch SUBSETS ki, number ki jagah tukda)
 
 ```diff
+  partition me:  solve(s, 0, curr, ans)
+
+  solve(s, index, curr, ans):
   if (index >= s.size()) { ans.push_back(curr); return; }      sirf poori string kat jaane pe likho
 
   for (int i = index; i < s.size(); i++)             index = tukde ka PEHLA akshar, i = AAKHRI akshar

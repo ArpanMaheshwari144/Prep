@@ -305,9 +305,16 @@ Output: true
 **Pehchaan:** "poora ped same" = Same Tree. Bas wo milaan root ke HAR node se shuru karke dekhna hai.
 **Node lautata:** mere yahan se, ya mere neeche kahin, mila ya nahi. Koi ek jagah kaafi, isliye `||`.
 
-**Upar SAME TREE copy kar (naam `isIdentical`), aur use har root pe chalao:**
+**TEMPLATE** (`isIdentical` ki soch SAME TREE wali, use har root pe chalao)
 
 ```
+bool isIdentical(TreeNode *root, TreeNode *subRoot)
+    if (root == NULL && subRoot == NULL) return true;        dono khatam = same
+    if (root == NULL || subRoot == NULL) return false;       sirf EK khatam
+    if (root->val == subRoot->val)
+        return isIdentical(root->left, subRoot->left) && isIdentical(root->right, subRoot->right);
+    return false;                                            val alag
+
 bool isSubtree(TreeNode *root, TreeNode *subRoot)
     if (subRoot == NULL) return true;
     if (root == NULL) return false;                  root khatam, nahi mila. Ye na ho to root->left pe crash
