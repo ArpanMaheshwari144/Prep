@@ -573,7 +573,7 @@ topo me 4 course, 4 == 4, haan
 
 <a id="t-topo"></a>
 
-> **BAAP TEMPLATE** (KAHN, aage Build Order, Safe States, Alien me yahi copy hoga)
+> **BAAP TEMPLATE** (KAHN, aage Build Order me yahi copy hoga, `while` wala hissa Safe States aur Alien me bhi)
 
 ```
 for (it : prerequisites)
@@ -661,17 +661,30 @@ ulti indegree    2  2  1  1  1  0  0       5, 6           terminal: shuru se 0
 4 liya           1  1     1                khaali         0, 1, 3 gol me, kabhi 0 nahi hue
 ```
 
-**Upar [COURSE SCHEDULE](#t-topo) copy kar, bas:**
+**TEMPLATE**
 
 ```
-adj banao graph se                       do loop, upar "ADJ KAISE BANEGA"
+for (int i = 0; i < n; i++)                        STEP 1: graph se adj
+    for (int j = 0; j < graph[i].size(); j++)
+        adj[i].push_back(graph[i][j])
 
-for (it : adj[i])
-    adjRev[it].push_back(i)              teer ulta
-    indegree[i]++                        ulta hua to teer i ki taraf aaya
+vector<int> indegree(n, 0)                         STEP 2: teer ulta
+for (int i = 0; i < n; i++)
+    for (auto &it : adj[i])
+        adjRev[it].push_back(i)                    0 -> 1 tha, ab 1 -> 0
+        indegree[i]++                              ulta hua to teer i ki taraf aaya
 
-for (it : adjRev[node])                  while ke andar bhi adjRev
-sort(ans)                                queue se 5 6 2 4 nikla
+indegree 0 wale sab  ->  q.push                    5, 6
+
+while (!q.empty())                                 STEP 3: wahi COURSE SCHEDULE wala
+    node = front, pop
+    ans.push_back(node)
+    for (auto &it : adjRev[node])                  yahan bhi adjRev
+        indegree[it]--
+        if (indegree[it] == 0)  q.push(it)
+
+sort(ans)                                          queue se 5 6 2 4 nikla
+return ans                                         2 4 5 6.  size dekhna nahi, jo bache wahi safe nahi
 ```
 
 <ins>**`while` KE ANDAR `adj[node]` REH JAATA HAI, WAHAN `adjRev[node]`.**</ins>
@@ -789,7 +802,7 @@ Isliye queue nahi, min-heap: jo sabse sasta hai wo pehle nikle.
 
 <a id="t-dijkstra"></a>
 
-> **BAAP TEMPLATE** (is parivaar ke paanchon bhai me yahi copy hoga)
+> **BAAP TEMPLATE** (aage Network Delay me yahi copy hoga, baaki chaar ki soch yahi hai)
 
 ```
 for (auto &it : edges)                       u = it[0], v = it[1], w = it[2]
@@ -899,18 +912,29 @@ Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kada
 1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
 ```
 
-**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas:**
+**TEMPLATE** (soch Dijkstra ki, par adj nahi, grid hai)
 
 ```
-adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
+pq = MIN-heap {diff, {row, col}}                   diff PEHLE, tabhi sabse kam mehnat upar
+dist[n][m] sab 1e9
+dist[0][0] = 0
+pq.push({0, {0, 0}})
+dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}
 
-nikaalte hi:           if (row == n - 1 && col == m - 1)  return diff       heap se sabse kam pehle nikla, yahi jawab
+while (!pq.empty())
+    diff, row, col = top, pop                      diff = yahan tak ka sabse bada kadam
 
-har padosi pe:
-    newEffort = max( abs(heights[newRow][newCol] - heights[row][col]),  diff )       diff = yahan tak ka sabse bada kadam
-    if (newEffort < dist[newRow][newCol])
-        dist[newRow][newCol] = newEffort
-        pq.push({newEffort, {newRow, newCol}})
+    if (row == n - 1 && col == m - 1)
+        return diff                                heap se sabse kam pehle nikla, yahi jawab
+
+    for (auto &it : dirs)
+        newRow = row + it[0],  newCol = col + it[1]
+        if (grid ke andar hai)
+            newEffort = max( abs(heights[newRow][newCol] - heights[row][col]),  diff )
+            if (newEffort < dist[newRow][newCol])
+                dist[newRow][newCol] = newEffort
+                pq.push({newEffort, {newRow, newCol}})
+return 0
 ```
 
 **Badli line, `+` ki jagah `max`:** Dijkstra me raasta JUDTA hai (wt + edge). Yahan sabse bada kadam yaad rakhna hai. `+` likha to 1, 2, 2, 2, 5 ka jod 4 sabse kam nikalta, jawab 4 aata, sahi 2.
@@ -932,11 +956,12 @@ k = 0 :   0 -> 2 = 500           200 wala sasta hai, par ek stop leta hai
 
 **Heap nahi, QUEUE kyun?** Ab order stops ka chahiye. Stops har baar sirf +1 badhta hai, to queue me apne aap 0, 1, 2 ke order me lagta hai. Heap bhi yahi order deta, sorting ka kharcha faltu.
 
-**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas `stops` saath me:**
+**TEMPLATE** (soch Dijkstra ki, heap ki jagah queue, `stops` saath me)
 
 ```
 adj[u].push_back({v, w})                    ek hi taraf
-queue me {stops, {node, distance}}          q.push({0, {src, 0}}),  dist[src] = 0
+queue me {stops, {node, distance}}          q.push({0, {src, 0}})
+dist sab 1e9,  dist[src] = 0
 
 while (!q.empty())
     stops, node, distance = front, pop
@@ -980,9 +1005,11 @@ for (int i = 0; i < n; i++)
         adj[j].push_back({i, d});
 ```
 
-**STEP 2: upar [DIJKSTRA](#t-dijkstra) copy kar, bas `dist` ki jagah `vis` + `sum`:**
+**STEP 2: TEMPLATE** (soch Dijkstra ki, `dist` ki jagah `vis` + `sum`)
 
 ```
+pq = MIN-heap {wt, node}
+vis sab false
 pq.push({0, 0}),  sum = 0
 
 while (!pq.empty())
@@ -1039,18 +1066,30 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
         7 se aaya   4 + 1 = 5      mehenga, chhodo                            Output: 5
 ```
 
-**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas:**
+**TEMPLATE**
 
 ```
-vector<long long> dist(n, LLONG_MAX), ways(n, 0)
-dist[0] = 0,  ways[0] = 1                         0 pe khade hain, 1 raasta
-pq bhi {long long, long long},  wt bhi long long
+mod = 1e9 + 7
+for (auto &it : roads)                            u = it[0], v = it[1], w = it[2]
+    adj[u].push_back({v, w})
+    adj[v].push_back({u, w})                      dono taraf
 
-if (wt + edge < dist[v])
-    dist[v] = wt + edge,  push                    wahi purana
-    ways[v] = ways[node]                          naya sasta raasta: purani ginti phenko
-else if (wt + edge == dist[v])
-    ways[v] = (ways[v] + ways[node]) % mod        + 1 nahi: 6 tak 2 raaste the, dono 8 tak aaye. + 1 se 4
+pq = MIN-heap {dist, node},  dono long long
+vector<long long> dist(n, LLONG_MAX)
+vector<long long> ways(n, 0)
+dist[0] = 0,  ways[0] = 1                         0 pe khade hain, 1 raasta
+pq.push({0, 0})
+
+while (!pq.empty())
+    long long wt, node = top, pop
+    for (auto &it : adj[node])                    it.first = padosi,  it.second = edge
+        if (wt + it.second < dist[it.first])      naya sasta raasta
+            dist[it.first] = wt + it.second
+            ways[it.first] = ways[node]           purani ginti phenko
+            pq.push({wt + it.second, it.first})
+        else if (wt + it.second == dist[it.first])
+            ways[it.first] = (ways[it.first] + ways[node]) % mod
+                                                  + 1 nahi: 6 tak 2 raaste the, dono 8 tak aaye. + 1 se 4
                                                   push nahi, 8 heap me pehle se hai
 return ways[n - 1]
 ```
