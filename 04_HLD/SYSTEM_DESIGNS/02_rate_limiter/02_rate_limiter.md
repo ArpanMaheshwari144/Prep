@@ -186,7 +186,7 @@ refill rate (OTP: max 5, har 2 minute me 1, aam raftaar 10 min me 5, request aan
 burst allow. Sirf 2 number rakhne padte (kitne bache, aakhri baar kab).
 
 **Maan lo aur tareeke:** fixed window, sliding window, leaky bucket bhi hain; token bucket popular, burst allow, simple.
-**Asli naam:** fixed / sliding window, leaky bucket, token bucket. Sliding window me har request ka time likhna zaroori nahi, do ginti kaafi: pichhla minute 42, ye minute 18, 15 second beete to 42 x 0.75 + 18 = 49.5. *Asli company:* Cloudflare yahi karta hai, 40 crore request me sirf 0.003% galat (2017). Padh: https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
+**Asli naam:** fixed / sliding window, leaky bucket, token bucket.
 
 **Aur neeche (token bharta kaun):** Token bharne ki koi background job nahi, 10 crore dabbe kaun bharega. Request aayi tab hisaab: pichhli baar se kitna time beeta, utne token jodo (had tak), phir ek nikaalo.
 **Asli naam:** lazy refill, tokens = min(max, tokens + (abhi - pichhla) x rate).

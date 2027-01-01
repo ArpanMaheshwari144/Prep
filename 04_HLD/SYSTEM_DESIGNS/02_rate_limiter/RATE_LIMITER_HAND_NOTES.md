@@ -163,7 +163,7 @@ Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur
 
 **Arpan:** Token bucket, sliding window, fixed window, leaky bucket; par token bucket bahut popular hai.
 
-*Technical me:* fixed window (edge pe dugni, upar wali dikkat), sliding window (ghadi khisakti), leaky bucket (ek raftaar se nikalta, burst nahi), token bucket (burst allow, simple), isliye token bucket chuna. Sliding window me har request ka time likhna zaroori nahi, do ginti kaafi: pichhla minute 42, ye minute 18, 15 second beete to 42 x 0.75 + 18 = 49.5. *Asli company:* Cloudflare yahi karta hai, 40 crore request me sirf 0.003% galat (2017). Padh: https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
+*Technical me:* fixed window (edge pe dugni, upar wali dikkat), sliding window (ghadi khisakti), leaky bucket (ek raftaar se nikalta, burst nahi), token bucket (burst allow, simple), isliye token bucket chuna.
 
 **▸ Neeche gaye: token bharta kaun**
 

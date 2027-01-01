@@ -22,7 +22,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 ```
 01 URL            Grab, cache gira to DB bachao (3d)  ·  Twitter Snowflake (7)  ·  Instagram shard ID (8e)
                   Notion logical shards (8f)
-02 Rate limiter   Cloudflare do ginti (3b)  ·  Honeybadger load shedding (9)  ·  GitHub Redis limiter (11)  ·  Stripe 4 limiter (12)
+02 Rate limiter   Honeybadger load shedding (9)  ·  GitHub Redis limiter (11)  ·  Stripe 4 limiter (12)
 03 Twitter        Twitter Snowflake (7)  ·  Shopify cursor pagination (18)
 06 Payment        Airbnb Orpheus (4)  ·  Stripe idempotency key (4d)  ·  Shopify resilient payments, ULID (4d)
                   Autumn, balance Redis se Kafka (12)  ·  Razorpay, fail ke do type (5b)
@@ -50,6 +50,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 - Uber Muttloader, doosra region load jhelega ya nahi: https://www.uber.com/us/en/blog/validating-production-failovers/
 - Buildkite, Postgres ne galat index chuna: https://www.buildkitestatus.com/incidents/vm95hj4pycv7
 - Netflix, ML model kahan chalaya: https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1
+- Cloudflare, sliding window do ginti se: https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
 
 ## 02 Rate limiter
 - GitHub (Nov availability report): Actions DB naye region me, wahan rate limit counter alag scope pe gina to limit chhoti padi, services bina backoff retry karti rahi, 65% workflow run atke -> traffic ka hissa purane region wapas ("multi-region me counter kahan rakhoge? retry me backoff kyun?") (2026): https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/
