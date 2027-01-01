@@ -1074,14 +1074,15 @@ while (!pq.empty())
     node, pop
 
     for (it : adj[node])
-        if (wt + it.second < dist[it.first])      naya sasta raasta
+        if (wt + it.second < dist[it.first])      itne kam time me pehli baar aaye
             dist[it.first] = wt + it.second
-            ways[it.first] = ways[node]           purani ginti phenko
+            ways[it.first] = ways[node]           5 tak 3 raaste the, to 8 tak bhi 3
             pq.push({wt + it.second, it.first})
-        else if (wt + it.second == dist[it.first])
+
+        else if (wt + it.second == dist[it.first])        6 se bhi 8 tak wahi 4 time
             ways[it.first] = (ways[it.first] + ways[node]) % mod
-                                                  + 1 nahi: 6 tak 2 raaste the, dono 8 tak aaye. + 1 se 4
-                                                  push nahi, 8 heap me pehle se hai
+                                                  8 ne 6 se poocha: tere kitne raaste? 2. apne me jode: 3 + 2 = 5
+                                                  push nahi, {4, 8} heap me pehle se hai
 return ways[n - 1]
 ```
 
