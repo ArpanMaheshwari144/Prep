@@ -1313,9 +1313,12 @@ patthar    jodo     tukde
 har tukde me 1 bachta hai:   6 patthar - 2 tukde = 4
 ```
 
-**Upar [DSU](#t-dsu) copy kar (size n + 1 wala), bas:**
+**Upar [DSU](#t-dsu) copy kar, bas:**
 
 ```diff
+  DSU(n):   parent, rnk ka size n + 1
+            for i = 0 se n:  parent[i] = i     n bhi: aakhri node 8 chhoota to uska leader 0 ban jaata, jawab 5, sahi 4
+
   maxRow = 0,  maxCol = 0
   har patthar pe:  dono ka max nikaalo         4 aur 3, grid ka size diya nahi tha
 
