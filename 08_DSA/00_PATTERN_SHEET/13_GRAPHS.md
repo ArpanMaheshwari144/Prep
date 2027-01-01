@@ -73,7 +73,7 @@ edges :  0 - 1,  1 - 2          3 akela
 
 <a id="t-bfs"></a>
 
-> **BAAP TEMPLATE** (BFS, aage Components aur Clone me yahi copy hoga)
+> **BAAP TEMPLATE** (BFS, aage Components me yahi copy hoga)
 
 ```
 adj banao                          sadak dono taraf hai, to dono me daalo
@@ -196,19 +196,33 @@ asli :   1 --- 2                copy :   1' --- 2'
 2 nikla :   1 map me hai, naya nahi banaya.    phir bhi 2' ki list me 1' joda
 ```
 
-**Upar [PATH EXISTS ka BFS](#t-bfs) copy kar, bas `vis` ki jagah map:**
+**TEMPLATE**
 
 ```
 if (!node)  return NULL
-clone banao,  mp[node] = clone,  q.push(node)          map: purana -> uska naya
 
-while (!q.empty())
-    curr = front, pop
-    for (it : curr->neighbors)
+unordered_map<Node*, Node*> mp                         purana -> uska naya.  1 -> 1'
+queue<Node*> q
+
+Node *clone = new Node()                               STEP 1: pehle node ki copy, 1'
+clone->val = node->val
+mp[node] = clone
+q.push(node)                                           queue me PURANA jaata hai, 1
+
+while (!q.empty())                                     STEP 2: padosi ki copy banao, phir jodo
+    Node *curr = q.front()
+    q.pop()
+
+    for (auto &it : curr->neighbors)
         if (mp.count(it) == 0)                         mp[it] se mat poochho, khaali entry ban jaati
-            newClone banao,  mp[it] = newClone,  q.push(it)
-        mp[curr]->neighbors.push_back(mp[it])          if ke BAHAR: andar hota to 2' ki list khaali rehti
-return mp[node]
+            Node *newClone = new Node()                2'
+            newClone->val = it->val
+            mp[it] = newClone                          2 -> 2'
+            q.push(it)
+
+        mp[curr]->neighbors.push_back(mp[it])          1' me 2' joda.  if ke BAHAR: andar hota to 2' ki list khaali rehti
+
+return mp[node]                                        1'
 ```
 
 [CODE](../13_GRAPHS/01_BFS/04_clone_graph.cpp)
