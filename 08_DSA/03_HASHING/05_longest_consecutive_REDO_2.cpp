@@ -29,9 +29,8 @@ int longestConsecutive(vector<int> &nums)
     }
 
     int ans = INT_MIN;
-    for (int i = 0; i < nums.size(); i++)
+    for (auto &num : st) // 100
     {
-        int num = nums[i]; // 100
         if (!st.count(num - 1)) // kya 99 set me hai ya nahi; agar hai to 100 start nahi, agar nahi hai to 100 start
         {
             int currNum = num; // 100 start

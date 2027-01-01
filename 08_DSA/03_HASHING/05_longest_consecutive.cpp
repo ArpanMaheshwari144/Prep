@@ -27,11 +27,11 @@ int longestConsecutive(vector<int> &nums)
         st.insert(it);
     }
 
-    for (int i = 0; i < nums.size(); i++)
+    for (auto &num : st) // set pe, nums pe nahi: [1,1,1,2,3] me wahi chain 3 baar ginte
     {
-        if (!st.count(nums[i] - 1))
+        if (!st.count(num - 1))
         {
-            int currNum = nums[i];
+            int currNum = num;
             int currentStreak = 1;
 
             while (st.count(currNum + 1))

@@ -28,7 +28,7 @@ int longestConsecutive(vector<int> &nums)
     }
 
     int ans = INT_MIN;
-    for (auto &num : nums) //{100, 4, 200, 1, 3, 2};
+    for (auto &num : st) //{100, 4, 200, 1, 3, 2};
     {
         if (!st.count(num - 1))
         {

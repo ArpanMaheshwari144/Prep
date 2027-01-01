@@ -26,9 +26,8 @@ int longestConsecutive(vector<int> &nums)
         st.insert(it);
     }
 
-    for (int i = 0; i < nums.size(); i++)
+    for (auto &num : st)
     {
-        int num = nums[i];
         if (!st.count(num - 1))
         {
             int currNum = num;
