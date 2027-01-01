@@ -69,6 +69,7 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 | deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
 | sabse sasta, edge pe weight | min-heap | Dijkstra |
 | raaste ka SABSE BADA kadam sabse kam ho | Dijkstra, `+` ki jagah `max` | Minimum Effort |
+| sabse kam time me KITNE raaste | Dijkstra + `ways[]`, barabar pe jodo | Ways to Arrive |
 | sabse sasta + zyada se zyada k stop | Dijkstra, heap ki jagah queue | Cheapest Flights |
 | sabko jodo, kul kharcha minimum | Dijkstra, dist ki jagah vis + sum | Prim |
 | sirf 1 se bhara RECTANGLE | graph nahi, stack | Maximal Rectangle (06 STACK) |
@@ -629,7 +630,7 @@ sort(ans)                                queue se 5 6 2 4 nikla
 
 ---
 
-# PARIVAAR 4: DIJKSTRA (15 se 19)
+# PARIVAAR 4: DIJKSTRA (15 se 20)
 
 ## 15. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
@@ -889,9 +890,80 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-# PARIVAAR 5: DSU (20 se 24)
+## 20. NUMBER OF WAYS TO ARRIVE AT DESTINATION ([LC-1976](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/))
 
-## 20. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+0 se n - 1 tak sabse kam time me pahunchna hai. Us sabse kam time me KITNE raaste hain? Jawab `% 1e9 + 7`.
+
+```mermaid
+graph LR
+    N0(("0<br/>time 0<br/>1 raasta"))
+    N1(("1<br/>time 1<br/>1 raasta"))
+    N2(("2<br/>time 2<br/>1 raasta"))
+    N3(("3<br/>time 1<br/>1 raasta"))
+    N4(("4<br/>time 2<br/>1 raasta"))
+    N5(("5<br/>time 3<br/>3 RAASTE"))
+    N7(("7<br/>time 4<br/>1 raasta"))
+    N6(("6<br/>time 3<br/>2 RAASTE"))
+    N8(("8<br/>time 4<br/>3 + 2 = 5"))
+
+    N0 -->|1| N1
+    N0 -->|2| N2
+    N0 -->|1| N3
+    N0 -->|2| N4
+    N1 -->|2| N5
+    N2 -->|1| N5
+    N3 -->|2| N5
+    N3 -->|3| N7
+    N3 -->|2| N6
+    N4 -->|1| N6
+    N5 -->|1| N8
+    N7 -.->|"1, mehenga"| N8
+    N6 -->|1| N8
+
+    classDef plain fill:#eef2f7,stroke:#64748b,color:#111827
+    classDef jod fill:#fde68a,stroke:#b45309,color:#111827
+    classDef ans fill:#86efac,stroke:#15803d,color:#111827
+    class N0,N1,N2,N3,N4,N7 plain
+    class N5,N6 jod
+    class N8 ans
+```
+
+```
+8 pe:   5 se aaya   3 + 1 = 4      pehli baar          ways = 3
+        6 se aaya   3 + 1 = 4      barabar             ways = 3 + 2 = 5
+        7 se aaya   4 + 1 = 5      mehenga, chhodo                            Output: 5
+```
+
+**Upar DIJKSTRA (15) copy kar, bas:**
+
+```
+vector<long long> dist(n, LLONG_MAX), ways(n, 0)
+dist[0] = 0,  ways[0] = 1                         0 pe khade hain, 1 raasta
+pq bhi {long long, long long},  wt bhi long long
+
+if (wt + edge < dist[v])
+    dist[v] = wt + edge,  push                    wahi purana
+    ways[v] = ways[node]                          naya sasta raasta: purani ginti phenko
+else if (wt + edge == dist[v])
+    ways[v] = (ways[v] + ways[node]) % mod        + 1 nahi: 6 tak 2 raaste the, dono 8 tak aaye. + 1 se 4
+                                                  push nahi, 8 heap me pehle se hai
+return ways[n - 1]
+```
+
+**`dist` me 1e9 kyun nahi:** yahan ek sadak akeli 1e9 ki ho sakti hai.
+
+```
+0 - 1 : 1e9,   1 - 2 : 1e9
+0 + 1e9 < 1e9  jhooth, to 1 heap me gaya hi nahi          jawab 0, sahi 1
+```
+
+[CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/06_number_of_ways_to_arrive.cpp)
+
+---
+
+# PARIVAAR 5: DSU (21 se 25)
+
+## 21. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -948,7 +1020,7 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 ---
 
-## 21. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
+## 22. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 
@@ -974,7 +1046,7 @@ for i, for j:
 
 ---
 
-## 22. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+## 23. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
 
 Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
 
@@ -1003,7 +1075,7 @@ har sadak pe, jodne se PEHLE:
 
 ---
 
-## 23. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+## 24. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
 
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
@@ -1046,7 +1118,7 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 
 ---
 
-## 24. MOST STONES REMOVED ([LC-947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/))
+## 25. MOST STONES REMOVED ([LC-947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/))
 
 Patthar `[row, col]` pe rakhe hain. Ek tabhi hatega jab usi row ya usi column me koi aur bacha ho. Zyada se zyada kitne hatenge?
 
