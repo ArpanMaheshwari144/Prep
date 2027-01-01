@@ -30,7 +30,7 @@
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
   - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L272)
   - [News: "har site ka circuit breaker"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L145)
-  - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L412)
+  - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L421)
   - [BMS: "doosra PSP"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md?plain=1#L326)
 
 <br>
@@ -61,7 +61,7 @@
   - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L205)
   - [Stock: "chaabi ka taala, wahi chaabi dobara = nikal"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L143)
   - [Uber: "ID jodna bas, sab me ID jodna"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L253)
-  - [Kafka: "pakki id, dobara aaye to phenko" (idempotent consumer)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L326)
+  - [Kafka: "pakki id, dobara aaye to phenko" (idempotent consumer)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L327)
 
 <br>
 
@@ -99,7 +99,7 @@
 - **Interview me ek line:** "After a few retries, I move the bad message to a dead letter queue, so one bad message doesn't block the rest. We check it later."
 - **OUTBOX se farak:** outbox = khabar BHEJNE SE PEHLE na khoye. DLQ = khabar PAHUNCHNE KE BAAD line na roke.
 - **Tere notes:**
-  - [Kafka: "bouncer use nikaale, DLQ me daal ke investigate karo"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L391)
+  - [Kafka: "bouncer use nikaale, DLQ me daal ke investigate karo"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L400)
   - [Notification: "galat number = DLQ"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L52)
 
 <br>

@@ -31,7 +31,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
                   Facebook memcache leases (6)  ·  Slack 2-22-22, cache khaali (6f)
 11 Docs           Figma multiplayer (3)  ·  Cloudflare Artifacts, 4 crore repo (4)
 12 Kafka          Slack job queue (1)  ·  Honeycomb leaderless (2c)  ·  LinkedIn Kafkaesque days (2c)
-                  Segment exactly-once (6)  ·  PagerDuty outbox (7)  ·  Uber retry + DLQ (8)
+                  Segment exactly-once (6)  ·  PagerDuty outbox (7)  ·  Zapier, file me outbox (7c)  ·  Uber retry + DLQ (8)
                   Canva backpressure (9)  ·  Zalando 404 DLQ (9)  ·  Datadog lag (10c)  ·  Cloudflare health check (10c)
 13 Banking        Duolingo optimistic locking (3e)  ·  GitHub Oct 2026, connection pakda (3e)
                   GitHub 21 Oct 2018, do primary (21)  ·  Shopify, ek user ek hi replica (9g)
@@ -61,7 +61,6 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 - Kafka docs, design wala hissa (Kafka khud kuch nahi karta, padhne wala commit karta): https://kafka.apache.org/documentation/#design
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
-- Zapier outbox: har pod pe SQLite outbox, turant SQLITE_BUSY (SQLite me ek waqt ek writer) -> WAL + pod me 50 file, hash se chuno; peak ~15,000 event/sec ("outbox DB me ya local? ek writer ki dikkat?") (Mar 2026): https://zapier.com/blog/lessons-from-using-outbox-pattern-at-scale
 
 ## 14 Chat
 - Discord: trillions message kaise rakhe (Cassandra se ScyllaDB): https://discord.com/blog/how-discord-stores-trillions-of-messages

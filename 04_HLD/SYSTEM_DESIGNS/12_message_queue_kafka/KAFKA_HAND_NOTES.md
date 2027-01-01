@@ -51,6 +51,7 @@ saath me:
  6d  exactly once kyun nahi                        ->  Kafka EOS sirf Kafka se Kafka; SMS bahar ki cheez
  7   Order Service gate tak bhejne se pehle gira   ->  pehle vasiyat likh de (outbox, DB table) + relay
  7b  DB hi gir jaaye                               ->  outbox DB ki table hi; DB ki replica se chalega
+ 7c  Kafka 10 min band, service ka apna DB nahi    ->  apni machine ki disk pe file me likh lo, baad me bhejo
  8   galat ticket baar-baar, line atki             ->  line se hata (DLQ); gate pe hi rok (validation)
  8b  2-3 baar dekha, phir bhi wahi                 ->  backoff ke saath retry, phir DLQ (bhandara)
  8c  pay DLQ me, cancel chal gayi, order toota      ->  A2 ruka to A3 bhi ruka (same key parking)
@@ -368,6 +369,14 @@ Yahan pe outbox. Matlab wo pehle kahin likh de ki haan, main ye daal dunga. Kabh
 **Arpan:** Kafka ko khabar bhejne ke beech me hum gir gaye, to koi dikkat nahi, khabar outbox me likhi padi hai. Outbox koi alag dabba nahi, DB ki ek table hai. DB hi gir jaaye to DB ki replica hai, wahan se chal jaayega. Yahi hai kahani.
 
 *Technical me:* outbox = DB ki table, alag dabba nahi; DB gira to DB ki replica (outbox bhi usi me); relay gire to dobara uthata.
+
+**▸ Maan lo service ke paas apna DB hai hi nahi, uska kaam bas event leke Kafka me daalna hai. Kafka 10 minute band, par event aate ja rahe.**
+
+**Arpan:** Kahin na kahin to rakhna padega. Ek file me likh lo, Kafka wapas aaye to wahan se bhej do.
+
+*Technical me:* "file me likh lo" = local outbox, apni machine ki disk pe. Ek file me ek waqt ek hi likh sakta, bheed ho to kai file, hash se chuno. Nuksaan: wo disk gayi to us pe padi khabar bhi gayi.
+
+*Asli company:* Zapier ne yahi kiya, ek machine pe 50 file, sabse bheed me 15,000 event har second. Baad me hata ke Kafka na le to khabar S3 me daali (2026). Padh: https://zapier.com/blog/lessons-from-using-outbox-pattern-at-scale
 
 
 ████████████████████████████████████████████████
