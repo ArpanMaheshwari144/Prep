@@ -11,6 +11,7 @@ Greedy = har kadam pe abhi ka best chuno aur peeche mud ke mat dekho. Koi ek dha
 | wahi, par kam se kam kitni chhalaang | ek chhalaang = ek range `[l, r]` | Jump Game II |
 | string ke tukde, har akshar ek hi tukde me | har akshar ki AAKHRI jagah, end wahan tak khinchta | Partition Labels |
 | kam se kam kitne interval HATAO | START pe sort, takraav pe jiska END pehle khatam wo rakho | Non-overlapping Intervals |
+| kam se kam kitne teer / point sab interval ko chhoo lein | START pe sort, takraav pe COMMON jagah rakho (end ka `min`) | Burst Balloons |
 | gol chakkar, kahan se shuru karein | sort nahi. Tank minus hua to agle pump se naya start | Gas Station |
 | same kaam ke beech n ka gap, kul time | ginti pe sort, sabse zyada wale ke beech gadde bharo | Task Scheduler |
 | patton ke lagaatar group | `map` (apne aap sorted), har group sabse chhote patte se | Hand of Straights |
@@ -242,7 +243,49 @@ ye if na ho (hamesha purana hi rakho)  :  [1,100] baitha raha, [3,4] se bhi takr
 
 ---
 
-## 6. GAS STATION ([LC-134](https://leetcode.com/problems/gas-station/))
+## 6. MINIMUM ARROWS TO BURST BALLOONS ([LC-452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/))
+
+Gubbaara `[start, end]` tak faila hai. x pe ek teer chalao, jo bhi x ko dhakta hai sab phoot gaye. Kam se kam kitne teer?
+
+```
+x          1  2  3  4  5  6  7  8  9  10 11 12 13 14
+[1,6]      |==============|
+[2,8]         |=================|
+[7,12]                       |==============|
+[10,14]                               |===========|
+                          ^                 ^
+                        teer 1            teer 2              Output: 2
+```
+
+**TEMPLATE**
+
+```diff
+  sort(begin(points), end(points));             START pe
+  count = 1                                     pehle gubbaare ko ek teer to lagega hi
+  prev = points[0]                              prev = wo jagah jahan ye teer lag sakta hai
+
+  for i = 1 se:
+      if (currStart > prevEnd)                  >= nahi: [1,2] [2,3] me x = 2 pe ek hi teer kaafi
+          count++
+          prev = points[i]                      naya teer, nayi jagah
+      else
+          prev[0] = max(prevStart, currStart)
+-         prev[1] = min(prevEnd, currEnd)       dono me COMMON jagah
+  return count
+```
+
+**Ye laal kyun:** MERGE INTERVALS (15) me yahan `max` hota hai, haath wahi likh deta hai.
+
+```
+min    [1,6] [2,8] -> [2,6].    7 > 6, naya teer                              jawab 2
+max    [1,6] [2,8] -> [2,8].    7 > 8 nahi, sab ek hi me chipakte gaye        jawab 1, galat
+```
+
+[CODE](../18_GREEDY/12_min_arrows_burst_balloons.cpp)
+
+---
+
+## 7. GAS STATION ([LC-134](https://leetcode.com/problems/gas-station/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** N pump GOL me, `gas[i]` = pump i pe milne wala petrol, `cost[i]` = agle pump tak ka kharcha · **SHART:** poora chakkar lage · **LAUTANA:** shuru wale pump ka index, na lage to -1
 
@@ -290,7 +333,7 @@ Dobara ghoom ke jaanchna nahi padta: poora jod 0 ya zyada hai to petrol kaafi ha
 
 ---
 
-## 7. TASK SCHEDULER ([LC-621](https://leetcode.com/problems/task-scheduler/))
+## 8. TASK SCHEDULER ([LC-621](https://leetcode.com/problems/task-scheduler/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** tasks (har akshar ek kaam, 1 unit time) + n · **SHART:** same kaam ke beech kam se kam n unit ka gap · **LAUTANA:** sabse kam KUL kitne slot (khaali bhi gino), order nahi
 
@@ -332,7 +375,7 @@ A [B _] A [B _] A  B       B ne 2 slot bhare, teesra B aakhri A ke baad.   khaal
 
 ---
 
-## 8. HAND OF STRAIGHTS ([LC-846](https://leetcode.com/problems/hand-of-straights/))
+## 9. HAND OF STRAIGHTS ([LC-846](https://leetcode.com/problems/hand-of-straights/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** patton ke number + groupSize · **SHART:** har group me theek groupSize patte, number LAGAATAAR (2, 3, 4), koi patta na bache · **LAUTANA:** saare bant sakte? haan / na
 
@@ -372,7 +415,7 @@ return true;
 
 ---
 
-## 9. UPGRADES: budget me sabse zyada fayda (OA)
+## 10. UPGRADES: budget me sabse zyada fayda (OA)
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `upgradeCosts[i]` + `budget`, i-th upgrade ka fayda `2^i` · **SHART:** har upgrade ek hi baar, total cost <= budget · **LAUTANA:** sabse zyada fayda, EK number, `% 1000000007`
 
@@ -420,7 +463,7 @@ peeche se   50 liya, 20 bacha.   40 nahi aaya.   14 liya        16 + 4    = 20
 
 ---
 
-## 10. SMALLEST STRING WITH A GIVEN NUMERIC VALUE ([LC-1663](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/))
+## 11. SMALLEST STRING WITH A GIVEN NUMERIC VALUE ([LC-1663](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `n` = kitne akshar, `k` = kul daam (a = 1, b = 2 ... z = 26) · **SHART:** theek n akshar, daam ka jod theek k · **LAUTANA:** EK string, jo dictionary me sabse PEHLE aaye
 
@@ -461,7 +504,7 @@ i    k     aage khaali    sabse mehenga jo chale      bacha
 
 ---
 
-## 11. TWO CITY SCHEDULING ([LC-1029](https://leetcode.com/problems/two-city-scheduling/))
+## 12. TWO CITY SCHEDULING ([LC-1029](https://leetcode.com/problems/two-city-scheduling/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `costs[i] = [aCost, bCost]`, i-th aadmi ka sheher A aur B ka kiraya · **SHART:** theek aadhe A, theek aadhe B · **LAUTANA:** kul kiraya kam se kam
 
