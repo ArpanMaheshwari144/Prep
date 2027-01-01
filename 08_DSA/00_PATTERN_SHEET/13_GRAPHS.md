@@ -73,7 +73,7 @@ edges :  0 - 1,  1 - 2          3 akela
 
 <a id="t-bfs"></a>
 
-> **BAAP TEMPLATE** (BFS, aage Components, Bipartite, Clone me yahi copy hoga)
+> **BAAP TEMPLATE** (BFS, aage Components aur Clone me yahi copy hoga)
 
 ```
 adj banao                          sadak dono taraf hai, to dono me daalo
@@ -150,25 +150,36 @@ Logon ko do team me baanto, laal aur neeli. Jinke beech line hai wo ALAG team me
 
 <ins>**TRICK: `vis` ki jagah `color`.**</ins> Sirf "dekha ya nahi" kaafi nahi, kaunsa rang diya wo bhi yaad rakhna hai.
 
-**Upar [CONNECTED COMPONENTS](#t-components) copy kar, bas:**
+**TEMPLATE**
 
 ```
-color sab -1                           -1 = abhi rang nahi
-for i = 0 se n - 1
-    if (color[i] == -1)
-        q.push(i),  color[i] = 0       rang pehle do, warna padosi ka 1 - (-1) = 2 ban jaata
-        while (!q.empty())
-            node = front, pop
-            for (it : graph[node])                 adj nahi banani, graph khud padosi deta hai
-                if (color[it] == -1)
-                    color[it] = 1 - color[node]    ulta rang: 0 ka 1, 1 ka 0
-                    q.push(it)
-                else if (color[it] == color[node])
-                    return false                   judi hain, phir bhi same team
-return true
-```
+isBipartite(graph):
+    vector<int> color(m, -1)                       -1 = abhi rang nahi
 
-BFS ko alag function banao to `color` `&` se bhejna, warna rang copy me lagega.
+    for (int i = 0; i < m; i++)                    har tukde pe, jaise CONNECTED COMPONENTS
+        if (color[i] == -1)
+            if (BFS(graph, color, i) == false)
+                return false                       ek bhi tukda fail, to poora false
+    return true
+
+
+BFS(graph, &color, node):                          color & se, warna rang copy me lagega
+    queue<int> q
+    q.push(node)
+    color[node] = 0                                rang pehle do, warna padosi ka 1 - (-1) = 2 ban jaata
+
+    while (!q.empty())
+        int curr = q.front()
+        q.pop()
+
+        for (auto &it : graph[curr])               adj nahi banani, graph khud padosi deta hai
+            if (color[it] == -1)
+                color[it] = 1 - color[curr]        ulta rang: 0 ka 1, 1 ka 0
+                q.push(it)
+            else if (color[it] == color[curr])
+                return false                       judi hain, phir bhi same team
+    return true
+```
 
 [CODE](../13_GRAPHS/01_BFS/03_is_bipartite.cpp)
 
