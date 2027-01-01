@@ -357,11 +357,11 @@ Pench: paise dena (SMS company) aur parchi (hamara DB) do alag jagah hain, ek jh
 
 **▸ Arpan ka jawab**
 
-Yahan pe outbox. Matlab wo pehle kahin likh de ki haan, main ye daal dunga. Kabhi koi mar bhi jaaye, to wo cheez ek jagah mil jaaye. Jaise real life me hota hai: baap marne se pehle apni sampatti likh ke chala jaata hai.
+Yahan pe outbox. Matlab wo pehle kahin likh de ki haan, main ye daal dunga. Kabhi koi mar bhi jaaye, to wo cheez ek jagah mil jaaye. Jaise real life me hota hai: baap marne se pehle apni sampatti likh ke chala jaata hai. Kafka hi band ho to bhi yahi: kahin na kahin to rakhna padega. Service ka apna DB na ho to ek file me likh lo, Kafka wapas aaye to wahan se bhej do.
 
-*Technical me:* "pehle kahin likh de" = outbox (hamare DB ki table; khabar order ke saath usi DB transaction me, server gire to bhi row bachi), "baap ki vasiyat, baad me mil jaaye" = relay outbox se utha ke Kafka ko bhejta hai.
+*Technical me:* "pehle kahin likh de" = outbox (hamare DB ki table; khabar order ke saath usi DB transaction me, server gire to bhi row bachi), "baap ki vasiyat, baad me mil jaaye" = relay outbox se utha ke Kafka ko bhejta hai. "File me likh lo" = wahi outbox, apni machine ki disk pe; bheed ho to kai file, hash se chuno; nuksaan: disk gayi to us pe padi khabar bhi gayi.
 
-*Asli company:* PagerDuty ka poora Kafka gira (galti se har request pe naya producer ban raha tha). Outbox tha, isliye khabar bach gayi aur baad me publish hui (2025). Padh: https://www.pagerduty.com/eng/august-28-kafka-outages-what-happened-and-how-were-improving/ · Zapier ki us service ka DB hi nahi tha, to outbox apni machine ki file me (2026): https://zapier.com/blog/lessons-from-using-outbox-pattern-at-scale
+*Asli company:* PagerDuty ka poora Kafka gira (galti se har request pe naya producer ban raha tha). Outbox tha, isliye khabar bach gayi aur baad me publish hui (2025). Padh: https://www.pagerduty.com/eng/august-28-kafka-outages-what-happened-and-how-were-improving/ · Zapier ki us service ka DB hi nahi tha, to outbox apni machine ki file me, ek machine pe 50 file, 15,000 event har second (2026): https://zapier.com/blog/lessons-from-using-outbox-pattern-at-scale
 
 **▸ Maan lo DB hi gir jaaye (outbox usi DB ki ek table hai)**
 
