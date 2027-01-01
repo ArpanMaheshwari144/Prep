@@ -1064,17 +1064,22 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ```
 mod = 1e9 + 7
-pq, wt aur dist sab long long,  dist sab LLONG_MAX
-ways (long long) sab 0
+pq me {long long, long long}
+vector<long long> dist(n, LLONG_MAX)
+vector<long long> ways(n, 0)
 dist[0] = 0,  ways[0] = 1                         0 pe khade hain, 1 raasta
 
-padosi wale for ke ANDAR:
-    if (wt + it.second < dist[it.first])          naya sasta raasta
-        dist[it.first] = wt + it.second
-        ways[it.first] = ways[node]               purani ginti phenko
-        pq.push({wt + it.second, it.first})
-    else if (wt + it.second == dist[it.first])
-        ways[it.first] = (ways[it.first] + ways[node]) % mod
+while (!pq.empty())
+    long long wt = pq.top().first                 int nahi: 10^9 ki 3 sadak = 3 * 10^9, int me nahi aata
+    node, pop
+
+    for (it : adj[node])
+        if (wt + it.second < dist[it.first])      naya sasta raasta
+            dist[it.first] = wt + it.second
+            ways[it.first] = ways[node]           purani ginti phenko
+            pq.push({wt + it.second, it.first})
+        else if (wt + it.second == dist[it.first])
+            ways[it.first] = (ways[it.first] + ways[node]) % mod
                                                   + 1 nahi: 6 tak 2 raaste the, dono 8 tak aaye. + 1 se 4
                                                   push nahi, 8 heap me pehle se hai
 return ways[n - 1]
