@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 # PATTERN 13: GRAPHS
 
 # **CONNECTED / COMPONENTS KI BAAT AAYI = SEEDHA GRAPH ME KOODO. AUR KAHIN NAHI.**
@@ -69,7 +71,9 @@ edges :  0 - 1,  1 - 2          3 akela
 0 se 3 :   0, 1, 2 ghoom liye, 3 nahi mila          na
 ```
 
-**TEMPLATE** (BFS, aage Components, Bipartite, Clone me yahi copy hoga)
+<a id="t-bfs"></a>
+
+> **BAAP TEMPLATE** (BFS, aage Components, Bipartite, Clone me yahi copy hoga)
 
 ```
 adj banao                          sadak dono taraf hai, to dono me daalo
@@ -114,7 +118,9 @@ i = 3 :      vis nahi,   count = 2,   BFS ne 3, 4 mark kar diye
 i = 4 :      vis hai,    chhodo
 ```
 
-**Upar PATH EXISTS ka BFS copy kar, bas uske bahar loop:**
+<a id="t-components"></a>
+
+**Upar [PATH EXISTS ka BFS](#t-bfs) copy kar, bas uske bahar loop:**
 
 ```
 for i = 0 se n - 1                     sirf 0 se chalte to 3, 4 dikhte hi nahi
@@ -144,7 +150,7 @@ Logon ko do team me baanto, laal aur neeli. Jinke beech line hai wo ALAG team me
 
 <ins>**TRICK: `vis` ki jagah `color`.**</ins> Sirf "dekha ya nahi" kaafi nahi, kaunsa rang diya wo bhi yaad rakhna hai.
 
-**Upar CONNECTED COMPONENTS copy kar, bas:**
+**Upar [CONNECTED COMPONENTS](#t-components) copy kar, bas:**
 
 ```
 color sab -1                           -1 = abhi rang nahi
@@ -179,7 +185,7 @@ asli :   1 --- 2                copy :   1' --- 2'
 2 nikla :   1 map me hai, naya nahi banaya.    phir bhi 2' ki list me 1' joda
 ```
 
-**Upar PATH EXISTS ka BFS copy kar, bas `vis` ki jagah map:**
+**Upar [PATH EXISTS ka BFS](#t-bfs) copy kar, bas `vis` ki jagah map:**
 
 ```
 if (!node)  return NULL
@@ -324,7 +330,13 @@ return 0
 
 [CODE](../13_GRAPHS/01_BFS/07_word_ladder.cpp)
 
+<br>
+
+<p align="center"><b>BFS KHATAM</b> (1 se 7) &nbsp;·&nbsp; <a href="#top">upar wali table</a></p>
+
 ---
+
+<br><br>
 
 <a id="dfs"></a>
 
@@ -353,7 +365,9 @@ aage badhe      :   (0,1), (1,0) ab 0 hain,         dobara nahi gine
 (2,2) pe 1 mila :   DFS,                            count = 2
 ```
 
-**TEMPLATE** (aage Max Area me yahi copy hoga)
+<a id="t-dfs"></a>
+
+> **BAAP TEMPLATE** (aage Max Area me yahi copy hoga)
 
 ```
 for har cell
@@ -383,7 +397,7 @@ Wahi naksha. Sabse BADE island me kitne khaane?
 0 0 1          akela            1                    jawab 3
 ```
 
-**Upar ISLANDS copy kar, bas:**
+**Upar [ISLANDS](#t-dfs) copy kar, bas:**
 
 ```
 ans = 0                                island hi na ho to 0 lautana hai
@@ -489,7 +503,13 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
 
 [CODE](../13_GRAPHS/02_DFS_GRID/04_pacific_atlantic.cpp)
 
+<br>
+
+<p align="center"><b>DFS KHATAM</b> (8 se 11) &nbsp;·&nbsp; <a href="#top">upar wali table</a></p>
+
 ---
+
+<br><br>
 
 <a id="topo"></a>
 
@@ -526,7 +546,9 @@ shuru       0  1  1  2      0                           shuru     1  1       que
 topo me 4 course, 4 == 4, haan
 ```
 
-**TEMPLATE** (KAHN, aage Build Order me yahi copy hoga)
+<a id="t-topo"></a>
+
+> **BAAP TEMPLATE** (KAHN, aage Build Order, Safe States, Alien me yahi copy hoga)
 
 ```
 for (it : prerequisites)
@@ -567,7 +589,7 @@ queue :   2, 3, 1         1 line me sabse peeche laga          0 2 3 1        ga
 heap  :   1, 2, 3         sabse chhota upar                    0 1 2 3        sahi
 ```
 
-**Upar COURSE SCHEDULE copy kar, bas:**
+**Upar [COURSE SCHEDULE](#t-topo) copy kar, bas:**
 
 ```
 u = it[0],  v = it[1]              yahan 0 -> 1 seedha likha hai, pehle wala it[0] pe
@@ -614,7 +636,7 @@ ulti indegree    2  2  1  1  1  0  0       5, 6           terminal: shuru se 0
 4 liya           1  1     1                khaali         0, 1, 3 gol me, kabhi 0 nahi hue
 ```
 
-**Upar COURSE SCHEDULE copy kar, bas:**
+**Upar [COURSE SCHEDULE](#t-topo) copy kar, bas:**
 
 ```
 adj banao graph se                       do loop, upar "ADJ KAISE BANEGA"
@@ -657,7 +679,7 @@ d liya       0     1         a
 a liya             0         c                          b d a c
 ```
 
-**TEMPLATE**
+**TEMPLATE** (`while` wala hissa upar [COURSE SCHEDULE](#t-topo) se)
 
 ```
 adj
@@ -698,7 +720,13 @@ warna                        ->  return ans    b d a c
 
 [CODE](../13_GRAPHS/03_TOPO/04_alien_dictionary.cpp)
 
+<br>
+
+<p align="center"><b>TOPO KHATAM</b> (12 se 15) &nbsp;·&nbsp; <a href="#top">upar wali table</a></p>
+
 ---
+
+<br><br>
 
 <a id="dijkstra"></a>
 
@@ -734,7 +762,9 @@ Output: [0, 3, 1, 4]
 **Pehchaan:** edge pe WEIGHT + "sabse sasta". Kam edge ka matlab sasta nahi: 0 -> 1 seedha 4 ka, ghoom ke 0 -> 2 -> 1 = 3 ka.
 Isliye queue nahi, min-heap: jo sabse sasta hai wo pehle nikle.
 
-**TEMPLATE** (yahi aage Cheapest Flights aur Prim me copy hoga)
+<a id="t-dijkstra"></a>
+
+> **BAAP TEMPLATE** (is parivaar ke paanchon bhai me yahi copy hoga)
 
 ```
 for (auto &it : edges)                       u = it[0], v = it[1], w = it[2]
@@ -811,7 +841,7 @@ kab pahuncha  1    0    1    2          Output: 2
 
 **Jod kyun nahi, MAX kyun?** Signal 1 aur 3 ki taraf ek saath nikla, baari-baari nahi. To poora kaam tab khatam jab **sabse aakhri** wale (4) tak pahunche, 2 second me. Jod `1 + 1 + 2 = 4` galat hai.
 
-**Upar DIJKSTRA copy kar, bas:**
+**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas:**
 
 ```
 adj[u].push_back({v, w})            taar ek taraf hai, ulta wala push nahi
@@ -844,7 +874,7 @@ Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kada
 1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
 ```
 
-Upar DIJKSTRA copy kar, bas:
+**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas:**
 
 ```
 adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
@@ -877,7 +907,7 @@ k = 0 :   0 -> 2 = 500           200 wala sasta hai, par ek stop leta hai
 
 **Heap nahi, QUEUE kyun?** Ab order stops ka chahiye. Stops har baar sirf +1 badhta hai, to queue me apne aap 0, 1, 2 ke order me lagta hai. Heap bhi yahi order deta, sorting ka kharcha faltu.
 
-**Upar DIJKSTRA copy kar, bas `stops` saath me:**
+**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas `stops` saath me:**
 
 ```
 adj[u].push_back({v, w})                    ek hi taraf
@@ -925,7 +955,7 @@ for (int i = 0; i < n; i++)
         adj[j].push_back({i, d});
 ```
 
-**STEP 2: upar DIJKSTRA copy kar, bas `dist` ki jagah `vis` + `sum`:**
+**STEP 2: upar [DIJKSTRA](#t-dijkstra) copy kar, bas `dist` ki jagah `vis` + `sum`:**
 
 ```
 pq.push({0, 0}),  sum = 0
@@ -984,7 +1014,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
         7 se aaya   4 + 1 = 5      mehenga, chhodo                            Output: 5
 ```
 
-**Upar DIJKSTRA copy kar, bas:**
+**Upar [DIJKSTRA](#t-dijkstra) copy kar, bas:**
 
 ```
 vector<long long> dist(n, LLONG_MAX), ways(n, 0)
@@ -1009,7 +1039,13 @@ return ways[n - 1]
 
 [CODE](../13_GRAPHS/04_DIJKSTRA_PRIM/06_number_of_ways_to_arrive.cpp)
 
+<br>
+
+<p align="center"><b>DIJKSTRA KHATAM</b> (16 se 21) &nbsp;·&nbsp; <a href="#top">upar wali table</a></p>
+
 ---
+
+<br><br>
 
 <a id="dsu"></a>
 
@@ -1034,7 +1070,9 @@ Output: 2
 
 **Pehchaan:** group banane hain, edge ek-ek aati hai aur do group ko jodti hai. Har group ka ek LEADER.
 
-**TEMPLATE**
+<a id="t-dsu"></a>
+
+> **BAAP TEMPLATE** (is parivaar ke chaaron bhai me yahi copy hoga)
 
 ```
 DSU(n):
@@ -1094,7 +1132,7 @@ Output: 2
     2   0 0 1        2 bola: main bas khud se        0 - 1    2    ->  2
 ```
 
-Upar DSU copy kar, bas edges ki jagah register:
+**Upar [DSU](#t-dsu) copy kar, bas edges ki jagah register:**
 
 ```
 for i, for j:
@@ -1119,7 +1157,7 @@ Output: [1,4]
 4 --- 3        5            [1,4] aane se PEHLE hi 1 - 2 - 3 - 4 jude the
 ```
 
-Upar DSU copy kar, bas do badlaav:
+**Upar [DSU](#t-dsu) copy kar, bas do badlaav:**
 
 ```
 DSU(n):   parent, rnk ka size n + 1            gaon 1 se n hain, 0 se nahi. size n me parent[n] bahar
@@ -1152,7 +1190,7 @@ tukde         {0,1,2}  {3}         2 tukde, unhe jodne ko                       
                                    1 >= 1, ho jaayega.  [1,2] nikaal ke 1-3 pe laga do
 ```
 
-Upar DSU copy kar (naam 0 se hain, size n), bas:
+**Upar [DSU](#t-dsu) copy kar (naam 0 se hain, size n), bas:**
 
 ```diff
   har taar pe:
@@ -1211,7 +1249,7 @@ patthar    jodo     tukde
 har tukde me 1 bachta hai:   6 patthar - 2 tukde = 4
 ```
 
-Upar DSU copy kar (size n + 1 wala), bas:
+**Upar [DSU](#t-dsu) copy kar (size n + 1 wala), bas:**
 
 ```diff
   maxRow = 0,  maxCol = 0
