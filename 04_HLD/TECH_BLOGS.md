@@ -22,7 +22,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 ```
 01 URL            Grab, cache gira to DB bachao (3d)  ·  Twitter Snowflake (7)  ·  Instagram shard ID (8e)
                   Notion logical shards (8f)
-02 Rate limiter   Honeybadger load shedding (9)  ·  GitHub Redis limiter (11)  ·  Stripe 4 limiter (12)
+02 Rate limiter   Cloudflare do ginti (3b)  ·  Honeybadger load shedding (9)  ·  GitHub Redis limiter (11)  ·  Stripe 4 limiter (12)
 03 Twitter        Twitter Snowflake (7)  ·  Shopify cursor pagination (18)
 06 Payment        Airbnb Orpheus (4)  ·  Stripe idempotency key (4d)  ·  Shopify resilient payments, ULID (4d)
                   Autumn, balance Redis se Kafka (12)  ·  Razorpay, fail ke do type (5b)
@@ -53,7 +53,6 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 
 ## 02 Rate limiter
 - GitHub (Nov availability report): Actions DB naye region me, wahan rate limit counter alag scope pe gina to limit chhoti padi, services bina backoff retry karti rahi, 65% workflow run atke -> traffic ka hissa purane region wapas ("multi-region me counter kahan rakhoge? retry me backoff kyun?") (2026): https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/
-- Cloudflare sliding window: har request ka log rakhna mehenga -> sirf do counter, pichhle minute ka bacha hissa jodo (42 x 0.75 + 18 = 49.5); 40 crore request pe sirf 0.003% galat, kyunki traffic window me lagbhag barabar faila hota ("log vs do counter, memory vs accuracy?") (Jun 2017): https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
 
 ## 12 Kafka
 - Kafka kaise bana: asli paper 2011, LinkedIn (7 page, dikkat -> hal; pehle ye): https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf
