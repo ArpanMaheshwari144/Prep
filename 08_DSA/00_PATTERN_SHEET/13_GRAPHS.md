@@ -66,6 +66,7 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 | har khaane se sabse PAAS wala X kitni door | saare X pehle queue me, BFS | 01 Matrix |
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
 | har raasta kahin jaake rukta hai? / gol me na phase | graph ulta + indegree | Safe States |
+| sorted words diye, akshar ka order maanga | do padosi word ka pehla farak = teer, phir indegree | Alien Dictionary |
 | deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
 | sabse sasta, edge pe weight | min-heap | Dijkstra |
 | raaste ka SABSE BADA kadam sabse kam ho | Dijkstra, `+` ki jagah `max` | Minimum Effort |
@@ -500,7 +501,7 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
 
 ---
 
-# PARIVAAR 3: TOPO, pehle ye phir wo (12 se 14)
+# PARIVAAR 3: TOPO, pehle ye phir wo (12 se 15)
 
 ## 12. COURSE SCHEDULE ([LC-207](https://leetcode.com/problems/course-schedule/))
 
@@ -630,9 +631,76 @@ sort(ans)                                queue se 5 6 2 4 nikla
 
 ---
 
-# PARIVAAR 4: DIJKSTRA (15 se 20)
+## 15. ALIEN DICTIONARY (LC-269 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/alien-dictionary/1))
 
-## 15. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
+Words alien ke order me sorted diye hain. Akshar ka order batao. Ban hi na sake to `""`.
+
+```
+baa
+abcd        pehla farak   b a        b -> a
+abca        pehla farak   d a        d -> a
+cab         pehla farak   a c        a -> c
+cad         pehla farak   b d        b -> d             jawab   b d a c
+```
+
+![b se a, a se c, b se d, d se a](images/alien_dictionary.svg)
+
+<ins>**SAWAAL ASAL ME YE HAI: DO PADOSI WORD KA PEHLA FARAK = EK TEER. PHIR TOPO.**</ins>
+
+```
+node         a  b  c  d      queue
+inDegree     2  0  1  1      b
+b liya       1     1  0      d
+d liya       0     1         a
+a liya             0         c                          b d a c
+```
+
+**TEMPLATE**
+
+```
+adj
+inDegree(26, 0)
+exists(26, false)                              ye GFG me pehle k tha
+
+for (word : words)
+    for (ch : word)
+        exists[ch - 'a'] = true                jo words me hain unhi ke saath khelna hai, aur koi nahi
+
+for (i = 0;  i < words.size() - 1;  i++)
+    s1 = words[i]                              baa
+    s2 = words[i + 1]                          abcd
+    len = min(s1.size(), s2.size())            3
+
+    j = 0
+    while (j < len && s1[j] == s2[j])          same hai, koi dikkat nahi, aage badho
+        j++
+
+    if (j < len)                               farak mila:  b aur a
+        u = s1[j] - 'a'                        b
+        v = s2[j] - 'a'                        a
+        adj[u].push_back(v)                    b -> a
+        inDegree[v]++
+    else if (s1.size() > s2.size())            abcd, abc :  sab same, par lamba pehle. Ban hi nahi sakta
+        return ""
+
+for (i = 0;  i < 26;  i++)
+    if (inDegree[i] == 0 && exists[i])         q me jaayega b.   z words me hai hi nahi, use kyun daalein
+        q.push(i)
+
+while (!q.empty())                             poora COURSE SCHEDULE wala, bas topo ki jagah:
+    ans += (char)(node + 'a')                  number se wapas akshar
+
+kisi ki inDegree 0 nahi hui  ->  return ""     wo ans me aaya hi nahi, cycle me phasa hai  (z, x, z)
+warna                        ->  return ans    b d a c
+```
+
+[CODE](../13_GRAPHS/03_TOPO/04_alien_dictionary.cpp)
+
+---
+
+# PARIVAAR 4: DIJKSTRA (16 se 21)
+
+## 16. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
@@ -716,7 +784,7 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ---
 
-## 16. NETWORK DELAY TIME ([LC-743](https://leetcode.com/problems/network-delay-time/))
+## 17. NETWORK DELAY TIME ([LC-743](https://leetcode.com/problems/network-delay-time/))
 
 `n` computer hain, 1 se n. Taar ek hi taraf jaata hai, har taar ka apna time hai. Computer `k` se ek signal chhoda, wo saare raaston pe **ek saath** badhta hai. Kitne second me har computer tak pahunch jaayega? Koi ek bhi chhoot jaaye to -1.
 
@@ -751,7 +819,7 @@ while loop ke BAAD:
 
 ---
 
-## 17. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
+## 18. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
 
 Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
 
@@ -784,7 +852,7 @@ har padosi pe:
 
 ---
 
-## 18. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
+## 19. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
 
 Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
@@ -819,7 +887,7 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ---
 
-## 19. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
+## 20. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
@@ -890,7 +958,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-## 20. NUMBER OF WAYS TO ARRIVE AT DESTINATION ([LC-1976](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/))
+## 21. NUMBER OF WAYS TO ARRIVE AT DESTINATION ([LC-1976](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/))
 
 0 se n - 1 tak sabse kam time me pahunchna hai. Us sabse kam time me KITNE raaste hain? Jawab `% 1e9 + 7`.
 
@@ -929,9 +997,9 @@ return ways[n - 1]
 
 ---
 
-# PARIVAAR 5: DSU (21 se 25)
+# PARIVAAR 5: DSU (22 se 26)
 
-## 21. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+## 22. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -988,7 +1056,7 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 ---
 
-## 22. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
+## 23. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 
@@ -1014,7 +1082,7 @@ for i, for j:
 
 ---
 
-## 23. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+## 24. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
 
 Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
 
@@ -1043,7 +1111,7 @@ har sadak pe, jodne se PEHLE:
 
 ---
 
-## 24. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+## 25. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
 
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
@@ -1086,7 +1154,7 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 
 ---
 
-## 25. MOST STONES REMOVED ([LC-947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/))
+## 26. MOST STONES REMOVED ([LC-947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/))
 
 Patthar `[row, col]` pe rakhe hain. Ek tabhi hatega jab usi row ya usi column me koi aur bacha ho. Zyada se zyada kitne hatenge?
 
