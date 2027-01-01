@@ -34,7 +34,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
                   Segment exactly-once (6)  ·  PagerDuty outbox (7)  ·  Uber retry + DLQ (8)
                   Canva backpressure (9)  ·  Zalando 404 DLQ (9)  ·  Datadog lag (10c)  ·  Cloudflare health check (10c)
 13 Banking        Duolingo optimistic locking (3e)  ·  GitHub Oct 2026, connection pakda (3e)
-                  GitHub 21 Oct 2018, do primary (21)
+                  GitHub 21 Oct 2018, do primary (21)  ·  Shopify, ek user ek hi replica (9g)
 14 Chat           Discord Cassandra, channel + 10 din (2b)  ·  WhatsApp 2M connections (3)  ·  Twitter Snowflake (12)
 21 Inventory      Shopify reservation, SKIP LOCKED (1b)
 ```
@@ -65,9 +65,6 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
 - Zapier outbox: har pod pe SQLite outbox, turant SQLITE_BUSY (SQLite me ek waqt ek writer) -> WAL + pod me 50 file, hash se chuno; peak ~15,000 event/sec ("outbox DB me ya local? ek writer ki dikkat?") (Mar 2026): https://zapier.com/blog/lessons-from-using-outbox-pattern-at-scale
-
-## 13 Banking system
-- Shopify replica read: related query alag replica pe, lag alag, ek table me row hai doosri me nahi -> ek consistent_read_id (UUID) ka hash, hamesha wahi replica (monotonic read) ("replica lag me user ko ulta data kaise na dikhe?") (Feb 2021): https://shopify.engineering/read-consistency-database-replicas
 
 ## 14 Chat
 - Discord: trillions message kaise rakhe (Cassandra se ScyllaDB): https://discord.com/blog/how-discord-stores-trillions-of-messages

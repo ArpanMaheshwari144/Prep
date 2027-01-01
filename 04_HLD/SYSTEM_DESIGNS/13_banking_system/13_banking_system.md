@@ -58,6 +58,7 @@ saath me:
  9d  khud bataye ya chhotu poochhe                 ->  dono sahi: khud = kam kadam, atki to chup; chhotu = turant pata
  9e  photocopy ki jagah Redis                      ->  likhne pe cache khaali, phir DB, phir naya balance; TTL 30 sec
  9f  "Redis ki zaroorat hi nahi"                   ->  30 lakh sirf dekhte; replica bhi sahi; kaatna hamesha DB se
+ 9g  refresh pe 80,000, phir 30,000, phir 80,000   ->  ek user hamesha ek hi photocopy pe (sticky, ladies wali line)
 10   haath se 100 ko 600 kar diya                  ->  ledger se milao (reconciliation), ledger = sach
 10b  milaan me farak mila                          ->  raat ki job replica pe, jod = 0; farak = alert + account roko
 11   5 saal ki line roz jodna bhaari               ->  mahine-mahine tod do (partition) + mahine ka total (snapshot)
@@ -503,6 +504,14 @@ flowchart TB
 *Technical me:* Redis vs read replica = dono read scaling ke raaste (trade-off, galat koi nahi) · replica = failover + read.
 
 *Ek baat pakki:* paisa KAATTE waqt balance Redis se kabhi nahi; "600 hai ya nahi" DB me lock ke saath (kadam 3). Redis sirf app pe balance DIKHANE ke liye. Is scale pe akela read replica (kadam 8) bhi chal jaata; Redis us ke upar ek parat.
+
+**Maan lo Arpan ne kuch likha hi nahi, salary aayi aur wo sirf refresh kar raha: pehle 80,000, phir 30,000, phir wapas 80,000. Har baar alag photocopy pe gaya, koi 0 second peeche, koi 20:**
+
+**Arpan:** Same user ko hamesha same line me bhejo, jaise ladies hamesha ladies wali line me jaati hain.
+
+*Technical me:* "same user same line" = sticky: user id ke hash se hamesha wahi replica. Balance thoda purana ho sakta hai, par ek baar 80,000 dikha to peeche nahi jaata, kyunki ek replica sirf aage badhti hai (monotonic read). Nuksaan: wo replica giri to doosri pe jaana padega, aur wo zyada peeche hui to ek baar purana dikh sakta hai.
+
+*Asli company:* Shopify judi hui saari read ko ek hi id deta hai, usi ke hash se hamesha wahi replica (2021). Padh: https://shopify.engineering/read-consistency-database-replicas
 
 ## 10. Haath se balance 100 se 600 (diary se milao)
 
