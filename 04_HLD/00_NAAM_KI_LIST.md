@@ -28,7 +28,7 @@
 - **Notes ki kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
 - **Tere notes:**
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
-  - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L263)
+  - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L272)
   - [News: "har site ka circuit breaker"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L145)
   - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L412)
   - [BMS: "doosra PSP"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md?plain=1#L326)
@@ -58,7 +58,7 @@
 - **Matlab (ek line):** ek hi kaam kitni bhi baar aaye (retry, double click, Kafka se dobara), asar sirf EK baar. Client har request ke saath ek pakki ID bhejta, server pehle ID dekhta: mili to purana result lautao, nahi mili to kaam karo + ID likh lo.
 - **Interview me ek line:** "Har payment request pe client ek idempotency key bhejega; server pehle key dekhega, mili to purana result lautayega, dobara charge nahi." Kafka me yahi = idempotent consumer.
 - **Tere notes:**
-  - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L204)
+  - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L205)
   - [Stock: "chaabi ka taala, wahi chaabi dobara = nikal"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L143)
   - [Uber: "ID jodna bas, sab me ID jodna"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L253)
   - [Kafka: "pakki id, dobara aaye to phenko" (idempotent consumer)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L326)
@@ -285,7 +285,7 @@ WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya,
 - **Webhook ke do dhyaan:** wahi khabar do baar aa sakti hai (IDEMPOTENCY KEY), koi nakli POST bhej sakta hai (SIGNATURE check).
 - **Bolna ho to:** "A WebSocket is a persistent two-way connection between client and server. A webhook is a one-off HTTP callback from one server to another when an event happens."
 - **Tere notes (webhook):**
-  - [Payment: "PSP ka event" = webhook, pakka jawab ke teen raaste](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L170)
+  - [Payment: "PSP ka event" = webhook, pakka jawab ke teen raaste](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L171)
   - [Notification: "ek time ke baad company batayegi, sent ya fail" = webhook](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L300)
 
 ---
@@ -341,7 +341,7 @@ WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya,
 - **Iska naam:** SAGA = har kadam ka ULTA kadam (compensating action): ICICI FAILED -> wallet me 500 wapas + ledger me ulti line. 2PC (TWO-PHASE COMMIT) = pehle "taiyaar?" (prepare), sab haan bolein tabhi "karo" (commit); ek dheema / gira to sab ruke (blocking). Bahar ka bank hamare "taiyaar?" ka jawab deta bhi nahi, isliye payment me SAGA.
 - **Notes ki kahani:** "wallet se kata, ICICI ne FAILED bola -> sab ulta" + "slow dost se mera paper chhoota (2PC nahi)".
 - **Tere notes:**
-  - [Payment: "Alag-alag server hain to saga hi hamare paas hai"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L322)
+  - [Payment: "Alag-alag server hain to saga hi hamare paas hai"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L331)
 
 ---
 

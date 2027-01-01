@@ -25,7 +25,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 02 Rate limiter   Honeybadger load shedding (9)  ·  GitHub Redis limiter (11)  ·  Stripe 4 limiter (12)
 03 Twitter        Twitter Snowflake (7)  ·  Shopify cursor pagination (18)
 06 Payment        Airbnb Orpheus (4)  ·  Stripe idempotency key (4d)  ·  Shopify resilient payments, ULID (4d)
-                  Autumn, balance Redis se Kafka (12)
+                  Autumn, balance Redis se Kafka (12)  ·  Razorpay, fail ke do type (5b)
 09 BookMyShow     Shopify flash sale, line wala page (4)
 10 Cache          Uber CacheFront (5)  ·  Groww ETag, commit ke baad kaato (5c)  ·  RevenueCat (5c)
                   Facebook memcache leases (6)  ·  Slack 2-22-22, cache khaali (6f)
@@ -54,9 +54,6 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 ## 02 Rate limiter
 - GitHub (Nov availability report): Actions DB naye region me, wahan rate limit counter alag scope pe gina to limit chhoti padi, services bina backoff retry karti rahi, 65% workflow run atke -> traffic ka hissa purane region wapas ("multi-region me counter kahan rakhoge? retry me backoff kyun?") (2026): https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/
 - Cloudflare sliding window: har request ka log rakhna mehenga -> sirf do counter, pichhle minute ka bacha hissa jodo (42 x 0.75 + 18 = 49.5); 40 crore request pe sirf 0.003% galat, kyunki traffic window me lagbhag barabar faila hota ("log vs do counter, memory vs accuracy?") (Jun 2017): https://blog.cloudflare.com/counting-things-a-lot-of-different-things/
-
-## 06 Payment
-- Razorpay: UPI payment fail kyun hote -> business decline (galat PIN, balance kam) vs technical decline (bank down, der se jawab), doosra raasta sirf technical pe kaam ka ("payment fail ho to retry / doosra PSP kab?") (2024): https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
 
 ## 12 Kafka
 - Kafka kaise bana: asli paper 2011, LinkedIn (7 page, dikkat -> hal; pehle ye): https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf

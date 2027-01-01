@@ -49,6 +49,7 @@ saath me:
  4d  net atka, Pay do baar dabaya          ->  phone ki key, server reject (client idempotency key)
  4e  ek key ki do request ek saath         ->  key pe unique constraint, ek hi jeete (atomic check then act)
  5   PSP-1 poora band                      ->  PSP-2 pe bhejo (fallback PSP); PSP-1 pe atke wahin PENDING
+ 5b  har "fail" pe dobara bheja, 4 message ->  balance kam: khatam; bank band: baad me; PSP band: tabhi PSP-2
  6   PSP-1 chup, mara ya dheema pata nahi  ->  "process ho raha"; down pakka pata ho tabhi PSP-2 (circuit OPEN)
  6b  PSP-2 pe bheja to do baar katega?     ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
  6c  ek aur raasta: PSP 3-4 baar chup      ->  dead mark (circuit breaker), "3-5 din me wapas"; sale pe 3-4 PSP
@@ -233,6 +234,14 @@ server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
 PSP-1 band ho gaya to unka payment alag PSP-2 pe bhej do. Hamare paas fallback tareeka hoga na koi, unhe intezaar kyun karwana. Aur maan lo PSP-1 band hai lekin kuch log apna status jaanna chah rahe, to unhe thodi der rok do: "bhai abhi thoda down hai, aate-jaate hum tumhe bata denge."
 
 *Technical me:* "PSP-2 pe bhej do, fallback tareeka" = fallback PSP, "status wale ko thodi der rok do" = PSP-1 pe atke payment wahin PENDING, PSP-2 pe dobara nahi; "thodi der" kitni = kadam 6b dekho.
+
+**▸ Maan lo PSP-1 theek hai aur saaf jawab de raha, par hamara code har "fail" pe dobara bhejta hai. Priya ke paas 200, bill 500: chaar baar bheja, chaar message "payment failed".**
+
+**Arpan:** PSP-1 ne jawab de diya ki balance kam hai, to khatam, PSP-2 pe bhejna hi kyun. Bank ka server busy hai to bhi PSP-1, PSP-2 ka matlab nahi, dono usi bank pe jaayenge; bol do "bank busy hai, baad me try karna". PSP khud fail ho tab PSP-2 pe bhejo, wo jawab dega aur paisa kat jaayega. Har baar sirf "fail" nahi dikhana.
+
+*Technical me:* balance kam / galat PIN = business decline (retry nahi) · bank band = technical decline (baad me) · PSP band = failover PSP-2 pe. PSP ka error code dekho, sirf "failed" nahi.
+
+*Asli company:* Razorpay UPI fail ko inhi do hisson me baant-ta hai, aur bank ke error code ko saaf wajah me badal ke dukaan ko deta hai (2024). Padh: https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
 
 
 ████████████████████████████████████████████████
