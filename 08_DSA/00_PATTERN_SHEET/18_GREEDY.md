@@ -269,9 +269,26 @@ x          1  2  3  4  5  6  7  8  9  10 11 12 13 14
           count++
           prev = points[i]                      naya teer, nayi jagah
       else
-          prev[0] = max(prevStart, currStart)
--         prev[1] = min(prevEnd, currEnd)       dono me COMMON jagah
+          prev[0] = max(prevStart, currStart)   dono start me bada
+-         prev[1] = min(prevEnd, currEnd)       dono end me chhota
   return count
+```
+
+**`prev` ko badla kyun:**
+
+```
+x        1  2  3  4  5  6  7  8
+prev     |==============|                 [1,6]
+curr        |=================|           [2,8]
+            |<--------->|
+            2           6                 2 se 6 ke beech teer maaro, dono ek saath phoot gaye
+
+prev = [1,6] kaat ke [2,6]                aage wala gubbaara bhi 2 se 6 me aaye, to isi teer se phoot jaayega
+
+2 kahan se aaya    start 1 aur 2, bada  = 2        prev[0] = max
+6 kahan se aaya    end 6 aur 8, chhota  = 6        prev[1] = min
+
+agla [7,12]        7 > 6, 2 se 6 me nahi aaya      naya teer, prev = [7,12]
 ```
 
 **Ye laal kyun:** MERGE INTERVALS (15) me yahan `max` hota hai, haath wahi likh deta hai.
