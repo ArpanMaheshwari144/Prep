@@ -1105,7 +1105,7 @@ return ways[n - 1]
 
 <a id="dsu"></a>
 
-# PARIVAAR 5: DSU (22 se 26)
+# PARIVAAR 5: DSU (22 se 27)
 
 ```
 edge ek-ek aati, kaun kiske group me      DSU, Provinces           Provinces ka matrix register hai:
@@ -1113,6 +1113,7 @@ edge ek-ek aati, kaun kiske group me      DSU, Provinces           Provinces ka 
 faltu edge / kisne chakkar banaya         Redundant                jodne se pehle leader dekho
 sab jodne me kitni baar, naya taar nahi   Network Connected        faltu gino, leader - 1
 same row ya same column = juda            Most Stones              row aur column khud node
+same email = ek hi insaan                 Accounts Merge           account ka index node, map (mail -> index)
 ```
 
 ## 22. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
@@ -1128,7 +1129,7 @@ Output: 2
 
 <a id="t-dsu"></a>
 
-> **BAAP TEMPLATE** (is parivaar ke chaaron bhai me yahi copy hoga)
+> **BAAP TEMPLATE** (is parivaar ke paanchon bhai me yahi copy hoga)
 
 ```
 DSU(n):
@@ -1329,3 +1330,63 @@ har tukde me 1 bachta hai:   6 patthar - 2 tukde = 4
 ```
 
 [CODE](../13_GRAPHS/05_DSU/05_most_stones_removed.cpp)
+
+---
+
+## 27. ACCOUNTS MERGE ([LC-721](https://leetcode.com/problems/accounts-merge/))
+
+Har account me naam, phir uski email. Ek bhi email same = ek hi insaan. Uske saare account jod do, email SORTED. Naam same hona kaafi nahi.
+
+```
+0   John   j1 j2 j3              John   j1 j2 j3 j5        0 aur 3 me j1 same
+1   John   j4                    John   j4                 naam same, par email koi nahi milti
+2   Raj    r1 r2         ->      Raj    r1 r2 r3           2 aur 4 me r2 same
+3   John   j1 j5                 Mary   m1
+4   Raj    r2 r3
+5   Mary   m1
+```
+
+**Email node nahi, ACCOUNT KA INDEX node hai.** Same email do index ko jodti hai.
+
+```
+STEP 1   map: mail -> index                STEP 2   har mail apne LEADER ki list me
+
+j1 -> 0                                    0 | j1 j2 j3 j5      j5 ka index 3, 3 ka leader 0
+j2 -> 0                                    1 | j4
+j3 -> 0                                    2 | r1 r2 r3         r3 ka index 4, 4 ka leader 2
+j4 -> 1                                    3 | khaali
+r1 -> 2                                    4 | khaali
+r2 -> 2                                    5 | m1
+j1 phir aaya, 3 pe    ->  unite(3, 0)
+j5 -> 3                                    STEP 3   khaali chhodo, baaki sort karo,
+r2 phir aaya, 4 pe    ->  unite(4, 2)               aage naam lagao
+r3 -> 4
+m1 -> 5
+```
+
+Leader 0 ki jagah 3 bhi ban sakta hai. Farak nahi, naam dono ka John.
+
+**Upar [DSU](#t-dsu) copy kar, phir teen step:**
+
+```
+DSU ds(n)                                        n = accounts.size()
+
+STEP 1   unordered_map<string, int> mp           mail -> kis index pe pehli baar dikhi
+         har account i,  j = 1 se                j = 0 pe naam hai, naam se jodna nahi
+             mail = accounts[i][j]
+             mp me nahi hai    mp[mail] = i
+             pehle se hai      ds.unite(i, mp[mail])
+
+STEP 2   vector<string> mergeMail[n]             n list, har index ki apni, shuru me saari khaali
+         mp ke har (mail, index) pe:
+             node = ds.find(index)               find hataya to j5 akela 3 pe, r3 akela 4 pe: 4 ki jagah 6 account
+             mergeMail[node].push_back(mail)
+
+STEP 3   har i pe:
+             mergeMail[i] khaali  ->  continue   3 aur 4 kisi aur me mil gaye
+             sort(mergeMail[i])
+             temp = naam accounts[i][0], phir saari mail
+             ans.push_back(temp)
+```
+
+[CODE](../13_GRAPHS/05_DSU/06_accounts_merge.cpp)
