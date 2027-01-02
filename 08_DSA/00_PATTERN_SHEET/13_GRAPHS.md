@@ -1338,30 +1338,60 @@ har tukde me 1 bachta hai:   6 patthar - 2 tukde = 4
 Har account me naam, phir uski email. Ek bhi email same = ek hi insaan. Uske saare account jod do, email SORTED. Naam same hona kaafi nahi.
 
 ```
-0   John   j1 j2 j3              John   j1 j2 j3 j5        0 aur 3 me j1 same
-1   John   j4                    John   j4                 naam same, par email koi nahi milti
-2   Raj    r1 r2         ->      Raj    r1 r2 r3           2 aur 4 me r2 same
-3   John   j1 j5                 Mary   m1
-4   Raj    r2 r3
-5   Mary   m1
+Input:
+{"John", "j1@com", "j2@com", "j3@com"}   -> 0
+{"John", "j4@com"}                       -> 1       naam same, par mail kisi se nahi milti = alag John
+{"Raj",  "r1@com", "r2@com"}             -> 2
+{"John", "j1@com", "j5@com"}             -> 3       j1@com 0 me bhi hai = 0 wala hi John
+{"Raj",  "r2@com", "r3@com"}             -> 4       r2@com 2 me bhi hai = 2 wala hi Raj
+{"Mary", "m1@com"}                       -> 5
+
+Output:
+{"John", "j1@com", "j2@com", "j3@com", "j5@com"}
+{"John", "j4@com"}
+{"Raj",  "r1@com", "r2@com", "r3@com"}
+{"Mary", "m1@com"}
 ```
 
 **Email node nahi, ACCOUNT KA INDEX node hai.** Same email do index ko jodti hai.
 
-```
-STEP 1   map: mail -> index                STEP 2   har mail apne LEADER ki list me
+**STEP 1: map (mail -> index), same mail dikhi to jodo**
 
-j1 -> 0                                    0 | j1 j2 j3 j5      j5 ka index 3, 3 ka leader 0
-j2 -> 0                                    1 | j4
-j3 -> 0                                    2 | r1 r2 r3         r3 ka index 4, 4 ka leader 2
-j4 -> 1                                    3 | khaali
-r1 -> 2                                    4 | khaali
-r2 -> 2                                    5 | m1
-j1 phir aaya, 3 pe    ->  unite(3, 0)
-j5 -> 3                                    STEP 3   khaali chhodo, baaki sort karo,
-r2 phir aaya, 4 pe    ->  unite(4, 2)               aage naam lagao
-r3 -> 4
-m1 -> 5
+```
+j1@com -> 0
+j2@com -> 0
+j3@com -> 0
+j4@com -> 1
+r1@com -> 2
+r2@com -> 2
+j1@com            3 pe phir dikhi, map me 0 hai      ->   unite(3, 0)
+j5@com -> 3
+r2@com            4 pe phir dikhi, map me 2 hai      ->   unite(4, 2)
+r3@com -> 4
+m1@com -> 5
+
+shuru me      (0)   (1)   (2)   (3)   (4)   (5)      sab akele
+
+ab             0     1     2     5
+               |           |
+               3           4
+```
+
+**STEP 2: har mail apne LEADER ki list me**
+
+```
+mergeMail[0]   j1@com  j2@com  j3@com  j5@com        j5@com -> 3, aur 3 ka leader 0
+mergeMail[1]   j4@com
+mergeMail[2]   r1@com  r2@com  r3@com                r3@com -> 4, aur 4 ka leader 2
+mergeMail[3]   khaali
+mergeMail[4]   khaali
+mergeMail[5]   m1@com
+```
+
+**STEP 3: khaali chhodo, baaki sort karo, aage naam lagao**
+
+```
+mergeMail[0]   ->   {"John", "j1@com", "j2@com", "j3@com", "j5@com"}        naam = accounts[0][0]
 ```
 
 Leader 0 ki jagah 3 bhi ban sakta hai. Farak nahi, naam dono ka John.
@@ -1379,7 +1409,7 @@ STEP 1   unordered_map<string, int> mp           mail -> kis index pe pehli baar
 
 STEP 2   vector<string> mergeMail[n]             n list, har index ki apni, shuru me saari khaali
          mp ke har (mail, index) pe:
-             node = ds.find(index)               find hataya to j5 akela 3 pe, r3 akela 4 pe: 4 ki jagah 6 account
+             node = ds.find(index)               find hataya to j5@com akeli 3 pe, r3@com akeli 4 pe: 4 ki jagah 6 account
              mergeMail[node].push_back(mail)
 
 STEP 3   har i pe:
